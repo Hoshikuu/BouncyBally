@@ -7,18 +7,18 @@ Distro version:          #139-Ubuntu SMP PREEMPT_DYNAMIC Sat Aug  1 03:52:05 UTC
 Kernel version:          6.8.0-139-generic
 Architecture:            x86_64
 Available memory:        31804 MB
-Date:                    2026-12-16T09:17:00Z
+Date:                    2026-12-16T09:36:10Z
 [Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-usuari-mati" at "2026-12-16T09:17:00.517695Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-usuari-mati" at "2026-12-16T09:36:10.672317Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.18.3+d7ffd15
-  Session Id:              174ef9184e544987ae1b385f4835f77a
+  Session Id:              09de13c2e49340c88187eb9dac60cc32
   Correlation Id:          7394e20ed1093235854f8d1e7cf5f10c
-  External correlation Id: 1766367870860340267
+  External correlation Id: 9048886277746513036
   Machine Id:              PBfslzCGj3XDXh96AHqdGvRuB7g=
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-usuari-mati" (connect: 0.00s, validation: 0.00s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-usuari-mati-notifications" at "2026-12-16T09:17:00.518748Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-usuari-mati-notifications" at "2026-12-16T09:36:10.673093Z"
 [Licensing::Module] Licensing Background thread has ended after 0.00s
 Selected window backend: (null) 
 Desktop is 1920 x 1080 @ 60 Hz
@@ -36,9 +36,9 @@ AssetImportWorker0
 -logFile
 Logs/AssetImportWorker0.log
 -srvPort
-35131
+45719
 -parentPid
-25830
+37977
 -analyticsCloudUserId
 20066448333075
 -analyticsCloudProjectId
@@ -97,14 +97,14 @@ Successfully changed project path to: /home/usuari-mati/Unity/Projects/BouncyBal
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [136307692616512]  Target information:
+Player connection [137982993398592]  Target information:
 
-Player connection [136307692616512]  * "[IP] 192.168.96.68 [Port] 0 [Flags] 2 [Guid] 1269235855 [EditorId] 1269235855 [Version] 1048832 [Id] LinuxEditor(16,192.168.96.68) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+Player connection [137982993398592]  * "[IP] 192.168.96.68 [Port] 0 [Flags] 2 [Guid] 525565512 [EditorId] 525565512 [Version] 1048832 [Id] LinuxEditor(16,192.168.96.68) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
 
-Player connection [136307692616512]  * "[IP] 192.168.122.1 [Port] 0 [Flags] 2 [Guid] 1269235855 [EditorId] 1269235855 [Version] 1048832 [Id] LinuxEditor(16,192.168.96.68) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+Player connection [137982993398592]  * "[IP] 192.168.122.1 [Port] 0 [Flags] 2 [Guid] 525565512 [EditorId] 525565512 [Version] 1048832 [Id] LinuxEditor(16,192.168.96.68) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
 
-Player connection [136307692616512] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [136307692616512] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [137982993398592] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [137982993398592] Host joined alternative multi-casting on [225.0.0.222:34997]...
 JobSystem: Creating JobQueue using job-worker-count value 9
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
@@ -116,7 +116,7 @@ Library Redirect Path: Library/
 [Physics::Module] SDK Version: 4.1.2
 [Physics::Module] Integration Version: 1.0.0
 [Physics::Module] Threading Mode: Multi-Threaded
-Refreshing native plugins compatible for Editor in 0,71 ms, found 1 plugins.
+Refreshing native plugins compatible for Editor in 0,73 ms, found 1 plugins.
 Preloading 0 native plugins for Editor in 0,00 ms.
 Initialize engine version: 6000.3.24f1 (4e7b9b5b6244)
 [Subsystems] Discovering subsystems at path /home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/Resources/UnitySubsystems
@@ -139,17 +139,17 @@ blend_equation_advanced_coherent GL_NVX_blend_equation_advanced_multi_draw_buffe
 der_passthrough GL_NV_gpu_program4 GL_NV_internalformat_sample_query GL_NV_gpu_program4_1 GL_NV_gpu_program5 GL_NV_gpu_program5_mem_extended GL_NV_gpu_program_fp64 GL_NV_gpu_program_multiview GL_NV_gpu_shader5 GL_NV_half_float GL_NV_light_max_exponent GL_NV_memory_attachment GL_NV_mesh_shader GL_NV_multisample_coverage GL_NV_multisample_filter_hint GL_NV_occlusion_query GL_NV_packed_depth_stencil GL_NV_parameter_buffer_object GL_NV_parameter_buffer_object2 GL_NV_path_rendering GL_NV_path_rendering_shared_edge GL_NV_pixel_data_range GL_NV_point_sprite GL_NV_primitive_restart GL_NV_query_resource GL_NV_query_resource_tag GL_NV_register_combiners GL_NV_register_combiners2 GL_NV_representative_fragment_test GL_NV_sample_locations GL_NV_sample_mask_override_coverage GL_NV_scissor_exclusive GL_NV_shader_atomic_counters GL_NV_shader_atomic_float GL_NV_shader_atomic_float64 GL_NV_shader_atomic_fp16_vector GL_NV_shader_atomic_int64 GL_NV_shader_buffer_load GL_NV_shader_storage_buffer_object GL_NV_shader_subgroup_part
 itioned GL_NV_shader_texture_footprint GL_NV_shading_rate_image GL_NV_stereo_view_rendering GL_NV_texgen_reflection GL_NV_texture_barrier GL_NV_texture_compression_vtc GL_NV_texture_env_combine4 GL_NV_texture_multisample GL_NV_texture_rectangle GL_NV_texture_rectangle_compressed GL_NV_texture_shader GL_NV_texture_shader2 GL_NV_texture_shader3 GL_NV_transform_feedback GL_NV_transform_feedback2 GL_NV_uniform_buffer_unified_memory GL_NV_uniform_buffer_std430_layout GL_NV_vdpau_interop GL_NV_vdpau_interop2 GL_NV_vertex_array_range GL_NV_vertex_array_range2 GL_NV_vertex_attrib_integer_64bit GL_NV_vertex_buffer_unified_memory GL_NV_vertex_program GL_NV_vertex_program1_1 GL_NV_vertex_program2 GL_NV_vertex_program2_option GL_NV_vertex_program3 GL_NV_viewport_array2 GL_NV_viewport_swizzle GL_NVX_conditional_render GL_NV_gpu_multicast GL_NVX_progress_fence GL_NVX_gpu_memory_info GL_NVX_nvenc_interop GL_NV_shader_thread_group GL_NV_shader_thread_shuffle GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_cohe
 rent GL_OVR_multiview GL_OVR_multiview2 GL_SGIS_generate_mipmap GL_SGIS_texture_lod GL_SGIX_depth_texture GL_SGIX_shadow GL_SUN_slice_accum
-OPENGL LOG: Creating OpenGL 4.5 graphics device ; Context level  <OpenGL 4.5> ; Context handle -208715928
+OPENGL LOG: Creating OpenGL 4.5 graphics device ; Context level  <OpenGL 4.5> ; Context handle 576432376
 Initialize mono
 Mono path[0] = '/home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/Managed'
 Mono path[1] = '/home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux'
 Mono config path = '/home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56026
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56190
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: /home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport/UnityEditor.LinuxStandalone.Extensions.dll
-Registered in 0,000897 seconds.
-- Loaded All Assemblies, in  0,247 seconds
+Registered in 0,000916 seconds.
+- Loaded All Assemblies, in  0,245 seconds
 Native extension for LinuxStandalone target not found
 Package Manager log level set to [2]
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
@@ -160,35 +160,35 @@ Package Manager log level set to [2]
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0,305 seconds
-Domain Reload Profiling: 552ms
+- Finished resetting the current domain, in  0,314 seconds
+Domain Reload Profiling: 559ms
 	BeginReloadAssembly (55ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (0ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (1ms)
+		CreateAndSetChildDomain (0ms)
 	RebuildCommonClasses (27ms)
 	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (36ms)
-	LoadAllAssembliesAndSetupDomain (121ms)
-		LoadAssemblies (55ms)
+	initialDomainReloadingComplete (37ms)
+	LoadAllAssembliesAndSetupDomain (120ms)
+		LoadAssemblies (54ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (119ms)
-			TypeCache.Refresh (118ms)
-				TypeCache.ScanAssembly (108ms)
+		AnalyzeDomain (118ms)
+			TypeCache.Refresh (117ms)
+				TypeCache.ScanAssembly (107ms)
 			BuildScriptInfoCaches (0ms)
 			ResolveRequiredComponents (0ms)
-	FinalizeReload (305ms)
+	FinalizeReload (314ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (271ms)
+		SetupLoadedEditorAssemblies (279ms)
 			LogAssemblyErrors (0ms)
 			InitializePlatformSupportModulesInManaged (37ms)
-			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (65ms)
-			ProcessInitializeOnLoadAttributes (110ms)
-			ProcessInitializeOnLoadMethodAttributes (55ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (68ms)
+			ProcessInitializeOnLoadAttributes (112ms)
+			ProcessInitializeOnLoadMethodAttributes (56ms)
 			AfterProcessingInitializeOnLoad (0ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -205,73 +205,1401 @@ Worker process is ready to serve import requests
 Import Worker Mode flag is 0x00
 Begin MonoManager ReloadAssembly
 Symbol file LoadedFromMemory is not a mono symbol file
-- Loaded All Assemblies, in  0,593 seconds
-Refreshing native plugins compatible for Editor in 0,33 ms, found 1 plugins.
+- Loaded All Assemblies, in  0,569 seconds
+Refreshing native plugins compatible for Editor in 0,34 ms, found 1 plugins.
 Native extension for LinuxStandalone target not found
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
-Refreshing native plugins compatible for Editor in 0,40 ms, found 1 plugins.
+Refreshing native plugins compatible for Editor in 0,39 ms, found 1 plugins.
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0,676 seconds
-Domain Reload Profiling: 1267ms
+- Finished resetting the current domain, in  0,674 seconds
+Domain Reload Profiling: 1242ms
 	BeginReloadAssembly (90ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (4ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (20ms)
+		CreateAndSetChildDomain (21ms)
 	RebuildCommonClasses (27ms)
 	RebuildNativeTypeToScriptingClass (6ms)
 	initialDomainReloadingComplete (51ms)
-	LoadAllAssembliesAndSetupDomain (418ms)
-		LoadAssemblies (215ms)
+	LoadAllAssembliesAndSetupDomain (393ms)
+		LoadAssemblies (190ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (241ms)
-			TypeCache.Refresh (192ms)
-				TypeCache.ScanAssembly (178ms)
-			BuildScriptInfoCaches (41ms)
+		AnalyzeDomain (240ms)
+			TypeCache.Refresh (191ms)
+				TypeCache.ScanAssembly (176ms)
+			BuildScriptInfoCaches (42ms)
 			ResolveRequiredComponents (5ms)
-	FinalizeReload (676ms)
+	FinalizeReload (675ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (582ms)
+		SetupLoadedEditorAssemblies (579ms)
 			LogAssemblyErrors (0ms)
 			InitializePlatformSupportModulesInManaged (2ms)
 			SetLoadedEditorAssemblies (3ms)
-			BeforeProcessingInitializeOnLoad (94ms)
-			ProcessInitializeOnLoadAttributes (395ms)
-			ProcessInitializeOnLoadMethodAttributes (86ms)
+			BeforeProcessingInitializeOnLoad (97ms)
+			ProcessInitializeOnLoadAttributes (390ms)
+			ProcessInitializeOnLoadMethodAttributes (85ms)
 			AfterProcessingInitializeOnLoad (2ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (2ms)
+		AwakeInstancesAfterBackupRestoration (3ms)
 AutoLocale: current locale expects 'C' but got 'ca_ES.UTF-8'Launched and connected shader compiler UnityShaderCompiler after 0.01 seconds
-Refreshing native plugins compatible for Editor in 0.38 ms, found 1 plugins.
+Refreshing native plugins compatible for Editor in 0.39 ms, found 1 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Curl error 3: URL rejected: Error
 Unloading 35 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6205 unused Assets / (7.6 MB). Loaded Objects now: 7015.
-Memory consumption went from 181.0 MB to 173.4 MB.
-Total: 11.630041 ms (FindLiveObjects: 0.434469 ms CreateObjectMapping: 0.863597 ms MarkObjects: 6.053936 ms  DeleteObjects: 4.277280 ms)
+Unloading 6205 unused Assets / (8.2 MB). Loaded Objects now: 7015.
+Memory consumption went from 178.9 MB to 170.8 MB.
+Total: 11.952871 ms (FindLiveObjects: 0.514976 ms CreateObjectMapping: 0.658063 ms MarkObjects: 5.951274 ms  DeleteObjects: 4.827514 ms)
 
 ========================================================================
 Received Import Request.
-  Time since last request: 7551.203444 seconds.
-  path: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
-  artifactKey: Guid(93b439a37f63240aca3dd4e01d978a9f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Settings/UniversalRenderPipelineGlobalSettings.asset using Guid(93b439a37f63240aca3dd4e01d978a9f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c624b5f748c5c9a039c6d345a1e118f8') in 0.015731717 seconds
+  Time since last request: 8701.388968 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Commands/MethodReloadCommands.cs
+  artifactKey: Guid(33ec6e594cb07434cb51fbc751ca37f2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Commands/MethodReloadCommands.cs using Guid(33ec6e594cb07434cb51fbc751ca37f2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '21600611c9b536f4ce58ef997047bdd9') in 0.049982696 seconds
 Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
 
 ========================================================================
 Received Import Request.
-  Time since last request: 20.850358 seconds.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Skills/Effects/Unlock Dupliball.asset
+  artifactKey: Guid(a1000000000000000000000000000111) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Effects/Unlock Dupliball.asset using Guid(a1000000000000000000000000000111) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a9915bb392f3d508b22ed3491bc456b1') in 0.039829426 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 39
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Capture
+  artifactKey: Guid(87f4434ff2c6ed6419e6982345ffe0ef) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Capture using Guid(87f4434ff2c6ed6419e6982345ffe0ef) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0fb3549a0ef6ccdef69a9e9a769295a3') in 0.00134793 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Skills/Main/Pin Mult III.asset
+  artifactKey: Guid(a2000000000000000000000000000010) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Pin Mult III.asset using Guid(a2000000000000000000000000000010) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f709b33bde3cbd0c62e020ae16d9d646') in 0.004243862 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 34
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Third Party Notices.md
+  artifactKey: Guid(31c7851e2d2b498f938be27e1a7138a9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Third Party Notices.md using Guid(31c7851e2d2b498f938be27e1a7138a9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8ed52350eae4fbba8353d32cc1a3a5b3') in 0.001325003 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Effects/Overclock Buildup.asset
+  artifactKey: Guid(a1000000000000000000000000000118) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Effects/Overclock Buildup.asset using Guid(a1000000000000000000000000000118) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd9935dbbd858fdb7e21cc498cd012ce7') in 0.003618204 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 33
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/ProjectAudit/ProjectAuditCommands.cs
+  artifactKey: Guid(16350a6f8b1204eeea6649d939abc4b8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/ProjectAudit/ProjectAuditCommands.cs using Guid(16350a6f8b1204eeea6649d939abc4b8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2179e751858519bab39d849fa51bde93') in 0.001499462 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/CommandFailure.cs
+  artifactKey: Guid(12019a10844f46e29685293706a02545) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/CommandFailure.cs using Guid(12019a10844f46e29685293706a02545) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6f8c6a72d42c89c7ea36e465b7413650') in 0.001566313 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Skills/Steel Ball/Unlock Steel Ball.asset
+  artifactKey: Guid(db04cfe4eba447ffb2f194f33e879741) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Steel Ball/Unlock Steel Ball.asset using Guid(db04cfe4eba447ffb2f194f33e879741) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0739092971343f17501ebba20d8a72c0') in 0.003291503 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 26
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/PipelineService/EndpointsRegistry/PipelineEndpoints.cs
+  artifactKey: Guid(b9397710ccf3148abadfb1ba15895c3b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/PipelineService/EndpointsRegistry/PipelineEndpoints.cs using Guid(b9397710ccf3148abadfb1ba15895c3b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ebac8f0c6461130c82fe51f88e734e72') in 0.00150294 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/EditorQuitCommand.cs
+  artifactKey: Guid(1cf5ecae740d0f348b6b13a926321fa8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/EditorQuitCommand.cs using Guid(1cf5ecae740d0f348b6b13a926321fa8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0cc7b676375fe8408602af118cfd281f') in 0.001483296 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Modifiers/Nova.asset
+  artifactKey: Guid(b2000000000000000000000000000006) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Modifiers/Nova.asset using Guid(b2000000000000000000000000000006) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9c2a0c2635ebfe85380b34c330f478f4') in 0.003637655 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Scripts/UI/SkillTreeLines.cs
+  artifactKey: Guid(41ad7a25219249eda9d201f401f8ca8b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/UI/SkillTreeLines.cs using Guid(41ad7a25219249eda9d201f401f8ca8b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7b7997e3713d0320d072b556ea8d1a79') in 0.001389423 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Skills/Main/Rapid Recharge.asset
+  artifactKey: Guid(a1000000000000000000000000000002) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Rapid Recharge.asset using Guid(a1000000000000000000000000000002) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e4df559401737bfd85a029cc66ed7734') in 0.003098929 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 18
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/CODEOWNERS
+  artifactKey: Guid(cbc57dbad3c6f114d94ced75a1f9737d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/CODEOWNERS using Guid(cbc57dbad3c6f114d94ced75a1f9737d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8212611043786445ff9fc0d50465ae8e') in 0.001378802 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Skills/Chemical Ball/Chemical Pin Bonus.asset
+  artifactKey: Guid(a1000000000000000000000000000123) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Chemical Ball/Chemical Pin Bonus.asset using Guid(a1000000000000000000000000000123) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'afb014c85f965590db052ed62e434801') in 0.003879617 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 45
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor
+  artifactKey: Guid(5144d7ecd5530424ab66f205802d8c9e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor using Guid(5144d7ecd5530424ab66f205802d8c9e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6986ba978dca0115029b2a7d0200bd19') in 0.00122769 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Reflection.Metadata.dll
+  artifactKey: Guid(2a346c3b5d0947ab9798b51d995639c2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Reflection.Metadata.dll using Guid(2a346c3b5d0947ab9798b51d995639c2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5349258bcd1ced8af4479130ce402c48') in 0.005808834 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Packages/com.unity.pipeline/Runtime/CommandExecution/CommandQueue/NestedRun.cs
+  artifactKey: Guid(26cf3712412848d3a859624940e7517f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/CommandExecution/CommandQueue/NestedRun.cs using Guid(26cf3712412848d3a859624940e7517f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ca489c7388cc65cb616c6170fab8aec1') in 0.001528273 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Rewards
+  artifactKey: Guid(fbefdbc39b944912b3938a0c117ac0a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards using Guid(fbefdbc39b944912b3938a0c117ac0a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '01b2aedbe0869c006dc13749be86b674') in 0.001288864 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Rewards/Reward_Cooldown1.asset
+  artifactKey: Guid(e1000000000000000000000000000009) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_Cooldown1.asset using Guid(e1000000000000000000000000000009) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c55ada07d620d2fda0a433f4e1827329') in 0.005037956 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Models/ConsoleGroundTruth.cs
+  artifactKey: Guid(10d7f65f989380a4aa80b77361180394) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Models/ConsoleGroundTruth.cs using Guid(10d7f65f989380a4aa80b77361180394) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cb6908c6de014d2fd9fd312b6e746df6') in 0.001467573 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Balls/Behaviors/Ghost Behavior.asset
+  artifactKey: Guid(f639ae7d0d264db6a1789325f41c2d26) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Balls/Behaviors/Ghost Behavior.asset using Guid(f639ae7d0d264db6a1789325f41c2d26) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1b17c6578922b09eea56a7ff59ad272f') in 0.002846737 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Baking/BakeSceneGuard.cs
+  artifactKey: Guid(cf05be2261cb475c9cf3d7fccbf65ff5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Baking/BakeSceneGuard.cs using Guid(cf05be2261cb475c9cf3d7fccbf65ff5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '176299adf70fe2b641b42f4b93269462') in 0.001444877 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll
+  artifactKey: Guid(b5a1f47d969a4054bbbf0bc7cc231ee5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll using Guid(b5a1f47d969a4054bbbf0bc7cc231ee5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e2f138e411fd9a7b360461258e8e553c') in 0.001633172 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Resources/ExtraBalls
+  artifactKey: Guid(ea75c325528443e1b4db8c9487483c29) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Resources/ExtraBalls using Guid(ea75c325528443e1b4db8c9487483c29) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '888c963c051b038fb146af39bb3dba10') in 0.001276096 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Baking
+  artifactKey: Guid(758dc2e598a448e5b80e66443fede0d9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Baking using Guid(758dc2e598a448e5b80e66443fede0d9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5aee30c168a72755869cf971b9cbaeea') in 0.00126878 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Authoring/AuthoringUndoScope.cs
+  artifactKey: Guid(6ef72626627670a4eadfccdab20cd9ba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Authoring/AuthoringUndoScope.cs using Guid(6ef72626627670a4eadfccdab20cd9ba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '243d05a5b09ebc6e307f6d9d1c6ea466') in 0.001464853 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Attributes/CommandContext/ICommandHost.cs
+  artifactKey: Guid(76cdecba241944578b91f9bc254cc907) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Attributes/CommandContext/ICommandHost.cs using Guid(76cdecba241944578b91f9bc254cc907) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '53b8805ad68cd85ab87bc8114f0d6284') in 0.001458809 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/ProfilerSessionCommands.cs
+  artifactKey: Guid(b778f4571109fd44a9ad67c9986bcbac) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/ProfilerSessionCommands.cs using Guid(b778f4571109fd44a9ad67c9986bcbac) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cdccdf849b4435eebabf235cb3f4086c') in 0.001405161 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/TestCommands.cs
+  artifactKey: Guid(00cbe51faaafd2d488d88f72394a97d3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/TestCommands.cs using Guid(00cbe51faaafd2d488d88f72394a97d3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9bc07ea5f5565063a4349e90ad6262c1') in 0.001397806 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Collections.Immutable.dll
+  artifactKey: Guid(2a581fdd99e04866a8975c1241663b25) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Collections.Immutable.dll using Guid(2a581fdd99e04866a8975c1241663b25) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4e45fbf8ca02383236aec44e2e214405') in 0.00161974 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Analyzers
+  artifactKey: Guid(a83ffb4c25f355a419ba91b8fc12ca48) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Analyzers using Guid(a83ffb4c25f355a419ba91b8fc12ca48) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '39e41b88788417cf378c2bf7a391377b') in 0.001156843 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/ProfilerRecordCommands.cs
+  artifactKey: Guid(9019ba51fae9e40ca8354e8c46a5c304) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/ProfilerRecordCommands.cs using Guid(9019ba51fae9e40ca8354e8c46a5c304) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1d8b6c304128d44133e531a904e3f9da') in 0.001405118 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
   path: Assets/TextMesh Pro/Resources/Fonts & Materials/Roboto-Bold SDF.asset
   artifactKey: Guid(5302535af1044152a457ed104f1f4b91) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Roboto-Bold SDF.asset using Guid(5302535af1044152a457ed104f1f4b91) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6ecb045e6278b8331845799c4190f486') in 0.096478265 seconds
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Roboto-Bold SDF.asset using Guid(5302535af1044152a457ed104f1f4b91) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fa2e762ef804eb10d59eff19611e1687') in 0.034893535 seconds
 Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 5
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Scripts/Progression/RewardCollection.cs
+  artifactKey: Guid(ce21ad0b21b14453bb7641d8589b61a1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Progression/RewardCollection.cs using Guid(ce21ad0b21b14453bb7641d8589b61a1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cdac313e29425937e7f103f56f832c0a') in 0.001399514 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.349039 seconds.
+  path: Assets/Scripts/Balls/BallBase.cs
+  artifactKey: Guid(12d599c7e680875be91d62244fc2959f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Balls/BallBase.cs using Guid(12d599c7e680875be91d62244fc2959f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c3e1bd101feda0d24d5d45f4a948b566') in 0.001400811 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/MethodReload/MethodReloadBaseline.cs
+  artifactKey: Guid(9844e60b4d0144ffa632f3433a159737) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/MethodReload/MethodReloadBaseline.cs using Guid(9844e60b4d0144ffa632f3433a159737) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ffe3b3f890c98b124c4683cb0bae63a4') in 0.001481117 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Runtime/CommandExecution/CommandExecutor/BoundedTeeWriter.cs
+  artifactKey: Guid(8aac02d5e16ea1e4c925ecd618d87875) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/CommandExecution/CommandExecutor/BoundedTeeWriter.cs using Guid(8aac02d5e16ea1e4c925ecd618d87875) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '28331cfe960c005ad7a3eca1cb8a7398') in 0.001467249 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Balls/Behaviors/Gambler Behavior.asset
+  artifactKey: Guid(3bdbad2e031142a1b826cd1613bc38ee) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Balls/Behaviors/Gambler Behavior.asset using Guid(3bdbad2e031142a1b826cd1613bc38ee) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c3ef81348932ca5173f8ca32558f8669') in 0.00214398 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Packages/com.unity.nuget.newtonsoft-json/Runtime
+  artifactKey: Guid(de1c7164adaf49d47b5de31c140713c9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.nuget.newtonsoft-json/Runtime using Guid(de1c7164adaf49d47b5de31c140713c9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a517fb4904ae6b723b124db043a6f787') in 0.001279537 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Skills/Ghost Ball/Ghost Cooldown.asset
+  artifactKey: Guid(a1000000000000000000000000000131) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Ghost Ball/Ghost Cooldown.asset using Guid(a1000000000000000000000000000131) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bd17258c546aedd889d8e57fb4daf11b') in 0.005504076 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 41
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/ScenePreview/ContentArchiveManifest.cs
+  artifactKey: Guid(fa7702ce9d62427aaa3f72b17229862f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/ScenePreview/ContentArchiveManifest.cs using Guid(fa7702ce9d62427aaa3f72b17229862f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '00f76fbcf1ecf1435e8285838d625718') in 0.001365263 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/CommandExecution/CommandExecutor
+  artifactKey: Guid(e9eeeb5ad0f64eb78a87116b26083e69) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/CommandExecution/CommandExecutor using Guid(e9eeeb5ad0f64eb78a87116b26083e69) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b27100c512b0b2de6e451df8174d3f8c') in 0.001248536 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Chemical Ball/Unlock Chemical Ball.asset
+  artifactKey: Guid(58906e535de14bdaa965f715a7005d57) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Chemical Ball/Unlock Chemical Ball.asset using Guid(58906e535de14bdaa965f715a7005d57) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '71b19c09a1563adf53668e08bfd5c5cc') in 0.003753193 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 43
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Main/Fortune Core II.asset
+  artifactKey: Guid(a1000000000000000000000000000102) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Fortune Core II.asset using Guid(a1000000000000000000000000000102) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd1c8c60ba312518e07c9841d20dc3f2d') in 0.003795561 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 29
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+  artifactKey: Guid(2e498d1c8094910479dc3e1b768306a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset using Guid(2e498d1c8094910479dc3e1b768306a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '431632eb0d87de7ad56fd19096ae7cea') in 0.006213166 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 5
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Rewards/Reward_SlotBonus1.asset
+  artifactKey: Guid(c3000000000000000000000000000010) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_SlotBonus1.asset using Guid(c3000000000000000000000000000010) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f1d8abcfb561b01eea29ac8339fd5421') in 0.001747545 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/AGENTS.md
+  artifactKey: Guid(0941d6c500acd6b4a9d0659af0fdce0b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/AGENTS.md using Guid(0941d6c500acd6b4a9d0659af0fdce0b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1aaee67f893e285a1d9269b43c36f0bc') in 0.001213783 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Modifiers/Magnet.asset
+  artifactKey: Guid(b2000000000000000000000000000005) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Modifiers/Magnet.asset using Guid(b2000000000000000000000000000005) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '49e9f0f75e8ac46a7064b0d1f61bbb4a') in 0.001883381 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Scripts/ScriptTypeResolver.cs
+  artifactKey: Guid(6b1131a6a27648b1829e78c8c0bd69a7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Scripts/ScriptTypeResolver.cs using Guid(6b1131a6a27648b1829e78c8c0bd69a7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e7d64a7f79a9db29d5c211f2619aa82c') in 0.001411235 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/CHECKSUMS
+  artifactKey: Guid(b61d5dbe422f84644aa94e10778b9e94) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/CHECKSUMS using Guid(b61d5dbe422f84644aa94e10778b9e94) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c0cbe28fa96f5d76afb1ce0546768964') in 0.001228996 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Assets/Goals/Goal_05_BatchValue100.asset
+  artifactKey: Guid(e5000000000000000000000000000005) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_05_BatchValue100.asset using Guid(e5000000000000000000000000000005) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4c0d19e76813b75a59cc5b22f49bdb0d') in 0.004893614 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Scripts/Balls/BallSpawner.cs
+  artifactKey: Guid(849d52121738a6a09a87f6049237b0a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Balls/BallSpawner.cs using Guid(849d52121738a6a09a87f6049237b0a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a716519c9f1c7b768aac1f0b30a4990d') in 0.001292436 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/CommandExecution/CommandExecutor/Requester.cs
+  artifactKey: Guid(e04f571e5a7d488389942ad6a5a420f7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/CommandExecution/CommandExecutor/Requester.cs using Guid(e04f571e5a7d488389942ad6a5a420f7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '462849c491b6561e72a64eae375ac9d2') in 0.001372226 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Skills/Sticky Ball/Sticky Value.asset
+  artifactKey: Guid(4118be46f688b364daa34fe17013ba4e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Sticky Ball/Sticky Value.asset using Guid(4118be46f688b364daa34fe17013ba4e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fc847c12316a15ab311ecae981dac33e') in 0.00398337 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 46
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.347040 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling
+  artifactKey: Guid(72dd04a7381e4496aa29876b5b9b55d9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling using Guid(72dd04a7381e4496aa29876b5b9b55d9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '872f445a5a4817861b2a0fb1b6f0b242') in 0.006315159 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Previews/ScenePreview/ScenePreviewSettings.cs
+  artifactKey: Guid(7869cee17b384a5787208afdf9216b65) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Previews/ScenePreview/ScenePreviewSettings.cs using Guid(7869cee17b384a5787208afdf9216b65) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '13a927b3f9d169f3da9ec2c209b59667') in 0.001425102 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs
+  artifactKey: Guid(dbc6cf6acd0a44c585ea9c343e369db9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs using Guid(dbc6cf6acd0a44c585ea9c343e369db9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5e0bd811f7b31a4bcd800af14a3acaf6') in 0.001327726 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Authoring/AuthoringConfigCommands.cs
+  artifactKey: Guid(c4429604fb18e8347a2e2efdefc49663) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Authoring/AuthoringConfigCommands.cs using Guid(c4429604fb18e8347a2e2efdefc49663) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '86779d45a426bcdc218a8236433ace7e') in 0.001416036 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Effects
+  artifactKey: Guid(ef0000000000000000000000000000f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Effects using Guid(ef0000000000000000000000000000f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'eb27661636105df0ce48b4ded94ad8f4') in 0.001190765 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Models/CommandExecutionRequest.cs
+  artifactKey: Guid(cb08d2e5232819b43bbec0549c02a689) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Models/CommandExecutionRequest.cs using Guid(cb08d2e5232819b43bbec0549c02a689) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dec2fe9fc83b2eff1c7a92bbcd931c71') in 0.001388283 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Goals/Goal_31_EdgeMaster.asset
+  artifactKey: Guid(f1000000000000000000000000000031) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_31_EdgeMaster.asset using Guid(f1000000000000000000000000000031) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a9803cf62db11cf177ee544f69fce9b5') in 0.00179836 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Goals/Goal_17_Earn15000.asset
+  artifactKey: Guid(e5000000000000000000000000000017) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_17_Earn15000.asset using Guid(e5000000000000000000000000000017) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5cb6eb7eded2d836a73eb26c8fc5f1aa') in 0.001870544 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/ScenePreview/Unity.Pipeline.ScenePreview.asmdef
+  artifactKey: Guid(00a888d422ec4e9bb553cf6c99f49115) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/ScenePreview/Unity.Pipeline.ScenePreview.asmdef using Guid(00a888d422ec4e9bb553cf6c99f49115) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '599ef794c522a4abec2f90749e9f6b5d') in 0.002474489 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Common
+  artifactKey: Guid(c9f4a11d82a4dd54d93200f6c3aa4678) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Common using Guid(c9f4a11d82a4dd54d93200f6c3aa4678) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd1513e940a31865efb86cf326cca1f42') in 0.001246915 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Assets/Skills/Basic Ball
+  artifactKey: Guid(ba9a8e9c8813ecb7bef78e4f0ae31bfa) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Basic Ball using Guid(ba9a8e9c8813ecb7bef78e4f0ae31bfa) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '779446cf1df224ca400fee086ebc9a27') in 0.001264044 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Sticky Ball/Sticky Luck II.asset
+  artifactKey: Guid(a2000000000000000000000000000015) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Sticky Ball/Sticky Luck II.asset using Guid(a2000000000000000000000000000015) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2960ce3f0a5f1549d222c78e4654f122') in 0.003725599 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 45
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/MarkerDescriptions.cs
+  artifactKey: Guid(ed249d60f873b664e82deda2b0c06374) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/MarkerDescriptions.cs using Guid(ed249d60f873b664e82deda2b0c06374) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'beb1387576e0a854a41290aeb235323e') in 0.001339677 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Skills/Auto Batch/Auto Batch Count.asset
+  artifactKey: Guid(a1000000000000000000000000000109) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Auto Batch/Auto Batch Count.asset using Guid(a1000000000000000000000000000109) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a8730cec1742afc613b0ef3f20b21c34') in 0.003127503 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 28
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/PlayModeScenarioCommands63.cs
+  artifactKey: Guid(fc7a83fe9e8b84ca18912905807846d2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/PlayModeScenarioCommands63.cs using Guid(fc7a83fe9e8b84ca18912905807846d2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9e57a64d7ff8d19595cfb34a9f722188') in 0.001395552 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Common/CommandNames.cs
+  artifactKey: Guid(3a56e65f0a88825469f7330bb5de6290) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Common/CommandNames.cs using Guid(3a56e65f0a88825469f7330bb5de6290) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0cc86e0f8d1f7ffff54dd3fecf902ec7') in 0.001370733 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Skills/Auto Batch/Auto Batch Value II.asset
+  artifactKey: Guid(a200000000000000000000000000000a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Auto Batch/Auto Batch Value II.asset using Guid(a200000000000000000000000000000a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0a48ae2929e13f4b6bf78c31507d2fba') in 0.003164048 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 29
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Resources/ExtraBalls/Beach Ball.asset
+  artifactKey: Guid(02cdd2eaf2274e5c997b25dab342aa44) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Resources/ExtraBalls/Beach Ball.asset using Guid(02cdd2eaf2274e5c997b25dab342aa44) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ccf935408d24a146a4903bc1857dd781') in 0.003720309 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 11
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Skills/Special Balls/Unlock Golden Ball.asset
+  artifactKey: Guid(69d806e769e84ccb97f8b7c25045b527) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Special Balls/Unlock Golden Ball.asset using Guid(69d806e769e84ccb97f8b7c25045b527) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '233b867c6da264f7cc36baca05a7cb21') in 0.003031357 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 24
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Models/BaseResponse.cs
+  artifactKey: Guid(00ec05951f34dac4494abb6eb6c90026) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Models/BaseResponse.cs using Guid(00ec05951f34dac4494abb6eb6c90026) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1f72868b4e923c7296e4242b70862025') in 0.001426508 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Goals/Goal_29_PinArchitect.asset
+  artifactKey: Guid(f1000000000000000000000000000029) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_29_PinArchitect.asset using Guid(f1000000000000000000000000000029) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '367911860159cc524c381be6ed7a8111') in 0.001857293 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Previews/Preview2DRenderer.cs
+  artifactKey: Guid(812b2b6bf09d4c618de398e56eb3e5b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Previews/Preview2DRenderer.cs using Guid(812b2b6bf09d4c618de398e56eb3e5b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd53e7deb5fa7fb39c1c0b2befa10cc10') in 0.001452544 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Skills/Ghost Ball/Ghost Value.asset
+  artifactKey: Guid(26efb8c7b354bbf26b590256aa9a71f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Ghost Ball/Ghost Value.asset using Guid(26efb8c7b354bbf26b590256aa9a71f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0ee482b87bbe4b2163a9277fd6a687c6') in 0.00345338 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 38
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/TagsLayersCommands.cs
+  artifactKey: Guid(2c6cb0f1d0a407f498fc141814f2d329) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/TagsLayersCommands.cs using Guid(2c6cb0f1d0a407f498fc141814f2d329) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1c056741c13104c0e05ca6c1541bd5dc') in 0.001388782 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.nuget.newtonsoft-json/link.xml
+  artifactKey: Guid(a8a90c35b04530c4f971aaef6fdf3612) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.nuget.newtonsoft-json/link.xml using Guid(a8a90c35b04530c4f971aaef6fdf3612) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2fa5d6d74e4b18e63808aa0dfe909c31') in 0.003211368 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.nuget.newtonsoft-json/Runtime/Newtonsoft.Json.xml
+  artifactKey: Guid(fed01095b990a354289891ead909238f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.nuget.newtonsoft-json/Runtime/Newtonsoft.Json.xml using Guid(fed01095b990a354289891ead909238f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '57b31c1ba84eeb02ef285b43cee05451') in 0.001531362 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Main/Fortune Core III.asset
+  artifactKey: Guid(a200000000000000000000000000000e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Fortune Core III.asset using Guid(a200000000000000000000000000000e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8024f9e8745bb508dd7a4007a4e82e48') in 0.003408304 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 34
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Sticky Ball/Unlock Sticky Ball.asset
+  artifactKey: Guid(0ea595f0945b45af8c023c131b717d93) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Sticky Ball/Unlock Sticky Ball.asset using Guid(0ea595f0945b45af8c023c131b717d93) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '61b516c4905b3d1667db9a1e4b93d3a9') in 0.005114046 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 40
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Scripts/UI/SkillNodeUI.cs
+  artifactKey: Guid(412e5affd3174c0789a92d0f34b813d7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/UI/SkillNodeUI.cs using Guid(412e5affd3174c0789a92d0f34b813d7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c5f1dacf8757dcff86be0fd36c60fa1e') in 0.001336576 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/PlayerSupport
+  artifactKey: Guid(4a339d7263cb1ac4f879d79c8e7fe3ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/PlayerSupport using Guid(4a339d7263cb1ac4f879d79c8e7fe3ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ead6dc768af4fc8999d0afbe79684114') in 0.001218915 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/EditorDialogStateMirror.cs
+  artifactKey: Guid(eebd91c94b7a4f5494390874c6beb9e9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/EditorDialogStateMirror.cs using Guid(eebd91c94b7a4f5494390874c6beb9e9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5daf1933bc07e35c96e378a4cf2e87e0') in 0.001294293 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Commands/VisualElementCaptureSupport.cs
+  artifactKey: Guid(3e2225ea88f5b5a4c9be3afc9c5d9f4e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Commands/VisualElementCaptureSupport.cs using Guid(3e2225ea88f5b5a4c9be3afc9c5d9f4e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '28ebdeb9f1b6f92c1a8701d2b301aeab') in 0.00129124 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.065185 seconds.
+  path: Packages/com.unity.pipeline/Editor/Console/EditorConsoleEntries.cs
+  artifactKey: Guid(39378305cb7fde44aaae3a307420ac51) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Console/EditorConsoleEntries.cs using Guid(39378305cb7fde44aaae3a307420ac51) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd10ca9b39a3cb998497e6fd4d5f339b9') in 0.002112219 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Common/StatusFileReader.cs
+  artifactKey: Guid(e985350473fef0144a439fe570dca15d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Common/StatusFileReader.cs using Guid(e985350473fef0144a439fe570dca15d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6c0419f90bf7bc3772a77446f44a8fce') in 0.001543898 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Goals/Goal_18_Modules6.asset
+  artifactKey: Guid(e5000000000000000000000000000018) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_18_Modules6.asset using Guid(e5000000000000000000000000000018) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f70807d95823156c2c7e4b86d03ceec9') in 0.001832861 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Scripts/UI/UIButtonMotion.cs
+  artifactKey: Guid(79caaafab7d0462eb08a5393ec85c7ff) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/UI/UIButtonMotion.cs using Guid(79caaafab7d0462eb08a5393ec85c7ff) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e59845fad1f53c18e6f438b4ecfb120b') in 0.001413508 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/IlInterpreter/VmEngine.cs
+  artifactKey: Guid(b14fe6feb7a4ab04e913f44be3fef0a5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/IlInterpreter/VmEngine.cs using Guid(b14fe6feb7a4ab04e913f44be3fef0a5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5ee7dca6da0b82add1403c1fa9ffabb4') in 0.00141841 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/GameObjects/TypeResolver.cs
+  artifactKey: Guid(f033287d429f4957bfcfd6795f731b48) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/GameObjects/TypeResolver.cs using Guid(f033287d429f4957bfcfd6795f731b48) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c72806ff2e9ef2da32e302468ac40532') in 0.001401686 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/PipelineService/PipelineProtocolTransport/FrameOutput.cs
+  artifactKey: Guid(46b2a845f88c4cf2bcd5cc5ee07941e2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/PipelineService/PipelineProtocolTransport/FrameOutput.cs using Guid(46b2a845f88c4cf2bcd5cc5ee07941e2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '95b5876ebb5bfd7d8c3623e1e07e5237') in 0.00141103 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Baking/LightingBakeCommands.cs
+  artifactKey: Guid(dd7529c9d1f14ff98b9eb3e9a1e8ba5b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Baking/LightingBakeCommands.cs using Guid(dd7529c9d1f14ff98b9eb3e9a1e8ba5b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8da0c902104cadf9e30d4fef62f9ecf1') in 0.001454242 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Resources/ExtraBalls/Golden Ball.asset
+  artifactKey: Guid(61e3083f30c646cf89125ec3252360bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Resources/ExtraBalls/Golden Ball.asset using Guid(61e3083f30c646cf89125ec3252360bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8edb3c679e2f0d59127311ad0dead0fc') in 0.002473382 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 11
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Goals/Goal_35_AscensionLegend.asset
+  artifactKey: Guid(f1000000000000000000000000000035) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_35_AscensionLegend.asset using Guid(f1000000000000000000000000000035) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6ba51ff9cba574045f7abed8cf51b422') in 0.001792254 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/MethodReload
+  artifactKey: Guid(c29607a31a43d7149b8296de99b81d8e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/MethodReload using Guid(c29607a31a43d7149b8296de99b81d8e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6b4a2970c1b858c0bbce0ba58735cec7') in 0.001252612 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Prefab/Golden Ball.prefab
+  artifactKey: Guid(c2000000000000000000000000000007) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Prefab/Golden Ball.prefab using Guid(c2000000000000000000000000000007) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8db7f197f6217515353e1f0eec1bede4') in 0.019276701 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Rewards/Reward_Luck1.asset
+  artifactKey: Guid(e1000000000000000000000000000008) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_Luck1.asset using Guid(e1000000000000000000000000000008) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b19e46ede1a1ee92deb4ce5b27216c26') in 0.001688601 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Commands/RuntimeApplicationCommand.cs
+  artifactKey: Guid(e508f97d464c66347816d5281c68e276) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Commands/RuntimeApplicationCommand.cs using Guid(e508f97d464c66347816d5281c68e276) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9fd2c95dd99cb0d45c3143f04cb6a17d') in 0.001426802 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Special Balls/Unlock Gambler Ball.asset
+  artifactKey: Guid(50469115dec444c29a2853b3103016fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Special Balls/Unlock Gambler Ball.asset using Guid(50469115dec444c29a2853b3103016fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '76606c9f2d4143918a3b23ac14a00517') in 0.003853476 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 49
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/MultiplayerRolesSettingsCommands.cs
+  artifactKey: Guid(4fdca8d6eb3e414e9ab68a1b48a3ce17) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/MultiplayerRolesSettingsCommands.cs using Guid(4fdca8d6eb3e414e9ab68a1b48a3ce17) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd8d729a429a49c7f8a97998144138cbc') in 0.001274019 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Trick Ball/Trick Pin Bonus.asset
+  artifactKey: Guid(a1000000000000000000000000000135) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Trick Ball/Trick Pin Bonus.asset using Guid(a1000000000000000000000000000135) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c14b7b59cdc112c474f12aa8723e1299') in 0.003730034 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 45
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Main/Pin Tweaker.asset
+  artifactKey: Guid(b7bff4970bd640bdb582fbdd3d347afd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Pin Tweaker.asset using Guid(b7bff4970bd640bdb582fbdd3d347afd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7521736ce9a354e431d71dd146644310') in 0.002732621 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 18
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Terrains/TerrainCommandUtility.cs
+  artifactKey: Guid(4817c57c33254d02ba3acdbdffe7882e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Terrains/TerrainCommandUtility.cs using Guid(4817c57c33254d02ba3acdbdffe7882e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5707233363f10c13ccb35c13ad6372c3') in 0.001268729 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Goals/Goal_21_Earn100000.asset
+  artifactKey: Guid(e5000000000000000000000000000021) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_21_Earn100000.asset using Guid(e5000000000000000000000000000021) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '270b1d50b8bb558e467d961498be9199') in 0.001695699 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Attributes/CommandContext/ExitCode.cs
+  artifactKey: Guid(e0004d0f565b4cab9f509b4de177b1d5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Attributes/CommandContext/ExitCode.cs using Guid(e0004d0f565b4cab9f509b4de177b1d5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '32c9bff2529effa7ddb7491b635b9052') in 0.001273973 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/PlayerSupport/RuntimePipelineBuildInfo.cs
+  artifactKey: Guid(bffff28fa8e3a084d86374beef94b84d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/PlayerSupport/RuntimePipelineBuildInfo.cs using Guid(bffff28fa8e3a084d86374beef94b84d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '39f6b847dbd93c0038768afd2fa52fe1') in 0.001412902 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/PipelineService/PipelineServiceDescriptor/PipelineDescriptorPublisher.cs
+  artifactKey: Guid(174592a6479a9403191dd5d560c00fb5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/PipelineService/PipelineServiceDescriptor/PipelineDescriptorPublisher.cs using Guid(174592a6479a9403191dd5d560c00fb5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0c714b8a70aa2a5c6f68f138dfbb6300') in 0.001494455 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Build/BuildConfigCommands.cs
+  artifactKey: Guid(e65c0b78842b492d8f9363ec749bc370) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Build/BuildConfigCommands.cs using Guid(e65c0b78842b492d8f9363ec749bc370) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '99255ac44fd501926eb9fd3573a7ad2a') in 0.001437288 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Attributes/AssemblyInfo.cs
+  artifactKey: Guid(de71039f552048a2a535f663c6e74b53) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Attributes/AssemblyInfo.cs using Guid(de71039f552048a2a535f663c6e74b53) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dabac71b61168a04a6c99dbef6d072a9') in 0.001362543 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Skills/Special Balls/Unlock Constructor Ball.asset
+  artifactKey: Guid(137851d745e846bba3abfe0840dfb685) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Special Balls/Unlock Constructor Ball.asset using Guid(137851d745e846bba3abfe0840dfb685) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '95967642def60d1074fe1993124ef4a0') in 0.003448442 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 39
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/InputSettingsCommands.cs
+  artifactKey: Guid(27a9903daaf869948aa6dd45e9735f6f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/InputSettingsCommands.cs using Guid(27a9903daaf869948aa6dd45e9735f6f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '671eb2fcbae093815350b663bb755471') in 0.001337458 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Runtime/IlInterpreter/HostBinding.cs
+  artifactKey: Guid(47a7b8492a07c4348a96952a3f0ea322) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/IlInterpreter/HostBinding.cs using Guid(47a7b8492a07c4348a96952a3f0ea322) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c7a255581a10a4a9e34808eb82b0e3a8') in 0.001478457 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Runtime/IlInterpreter/Vm.cs
+  artifactKey: Guid(95648017851331b429ece1d370bdee8a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/IlInterpreter/Vm.cs using Guid(95648017851331b429ece1d370bdee8a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f4f7ec61f7f932715659d67bdb884765') in 0.001429126 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/GpuTrust.cs
+  artifactKey: Guid(3b1f6a52c8e94d17a0d5e7c24f9b8a63) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/GpuTrust.cs using Guid(3b1f6a52c8e94d17a0d5e7c24f9b8a63) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '208c54d3d2cb8277816f283a597e50b7') in 0.001455498 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.027282 seconds.
+  path: Packages/com.unity.pipeline/Runtime/IlInterpreter/Value.cs
+  artifactKey: Guid(617b9a71d914e1842b16719af056ad77) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/IlInterpreter/Value.cs using Guid(617b9a71d914e1842b16719af056ad77) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ebb4086d32ec8f46f08d1d3d7910906e') in 0.001912007 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/IlInterpreter/ScriptEnumerator.cs
+  artifactKey: Guid(2bc4e4aa52414750ab81e831065292cd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/IlInterpreter/ScriptEnumerator.cs using Guid(2bc4e4aa52414750ab81e831065292cd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8a253ce07a7594fbff39e7c291102b43') in 0.001497428 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Common/LenientAnalyticDataConverter.cs
+  artifactKey: Guid(e0140ca0ea004644ab3bf50bbd1a36df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Common/LenientAnalyticDataConverter.cs using Guid(e0140ca0ea004644ab3bf50bbd1a36df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '35334013d44d7c2c2bdf15921bac8146') in 0.00148086 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/CodeGen
+  artifactKey: Guid(8b1d193bfb6e52d44975ae298a3c060a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/CodeGen using Guid(8b1d193bfb6e52d44975ae298a3c060a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fa3a834969324cbd7fd1ee091f6b403f') in 0.00129714 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Build/SwitchBuildTargetCommand.cs
+  artifactKey: Guid(5b3d3b7a26bf4a5c8f5522cbfdd0574b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Build/SwitchBuildTargetCommand.cs using Guid(5b3d3b7a26bf4a5c8f5522cbfdd0574b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a1d9649f3e2b2c74229232e804ec900a') in 0.003083452 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Packages/com.unity.pipeline/Runtime/CommandExecution/CommandExecutor/ResultWriter.cs
+  artifactKey: Guid(64fd6eaf2d004618939b7c7ff80ada24) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/CommandExecution/CommandExecutor/ResultWriter.cs using Guid(64fd6eaf2d004618939b7c7ff80ada24) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3cb546f42925dd86f10dc23455f07b8b') in 0.001409468 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Rewards/Reward_Midas.asset
+  artifactKey: Guid(c3000000000000000000000000000014) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_Midas.asset using Guid(c3000000000000000000000000000014) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6ffc190593599c77e7f5acf6eb1f0b1d') in 0.00199404 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Trick Ball
+  artifactKey: Guid(846026f63d641baa97b6381494ace938) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Trick Ball using Guid(846026f63d641baa97b6381494ace938) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0eb555c08bb528d03fc1e75028a7b728') in 0.001260005 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/AnalysisSlicer.cs
+  artifactKey: Guid(e59d685d71208ba43babebdf6bcd725e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/AnalysisSlicer.cs using Guid(e59d685d71208ba43babebdf6bcd725e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '10acff3c3bc1e4f5566494f57bd8f656') in 0.001441026 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Previews/ScenePreview/PreviewBuildProfileSetup.cs
+  artifactKey: Guid(3ba1ae81023a462a8ed771e6cde287a1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Previews/ScenePreview/PreviewBuildProfileSetup.cs using Guid(3ba1ae81023a462a8ed771e6cde287a1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3e13ad77efec96e1673b0887d26d6252') in 0.001499059 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Goals/Goal_02_Launch3Batches.asset
+  artifactKey: Guid(e5000000000000000000000000000002) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_02_Launch3Batches.asset using Guid(e5000000000000000000000000000002) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9a8ccffe337f559e91bc6792d1d6e73a') in 0.001832814 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Materials/MaterialResults.cs
+  artifactKey: Guid(52b9d1506e9b4a95982ff554d70179b3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Materials/MaterialResults.cs using Guid(52b9d1506e9b4a95982ff554d70179b3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '358a2cbc198d6941124b0f99b6498591') in 0.001478933 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Skills/Special Balls
+  artifactKey: Guid(50fb8cde40df1e62a3fe3aeba23e2be9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Special Balls using Guid(50fb8cde40df1e62a3fe3aeba23e2be9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '35d4bd5711d29d387d0873a7b9971849') in 0.001311404 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Rewards/Reward_Jackpot.asset
+  artifactKey: Guid(e100000000000000000000000000000c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_Jackpot.asset using Guid(e100000000000000000000000000000c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5437902cfa876072e76d71b555574bfd') in 0.001911972 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/FocusEditorCommand.cs
+  artifactKey: Guid(f146c518ed01a1b4a9be8a546cdfbde5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/FocusEditorCommand.cs using Guid(f146c518ed01a1b4a9be8a546cdfbde5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2d6361eff1955a1cae7a7e54505799a6') in 0.001388154 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/RawCallTree.cs
+  artifactKey: Guid(8b8fb596c5350594e88d5505eb2ec7ce) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/RawCallTree.cs using Guid(8b8fb596c5350594e88d5505eb2ec7ce) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd87dd79479675149fffbad1f94fc006a') in 0.001408705 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Basic Ball/Basic Ball Value.asset
+  artifactKey: Guid(9d5f719e3ea28169680f9a3cb185a9ea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Basic Ball/Basic Ball Value.asset using Guid(9d5f719e3ea28169680f9a3cb185a9ea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f0d975ed8c94311af64525b57e7b3ad9') in 0.002666219 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 11
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Compilation/UnityApiCollector.cs
+  artifactKey: Guid(1e0643bd84c8c5045bf42d4655613f2c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Compilation/UnityApiCollector.cs using Guid(1e0643bd84c8c5045bf42d4655613f2c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b701703de128c288c5ada70f70db3f2d') in 0.001389949 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Batch
+  artifactKey: Guid(2b9ea99052584c228968a32f1c614458) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Batch using Guid(2b9ea99052584c228968a32f1c614458) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1e7f8fafa6abd73f9da4e685b93f2c5c') in 0.001256452 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Skills/Main/Pin Mult I.asset
+  artifactKey: Guid(6deffe341bf484c6ea0f7675ebe701ee) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Pin Mult I.asset using Guid(6deffe341bf484c6ea0f7675ebe701ee) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '61f512cc88795e16de3ddb038a7dc057') in 0.002666918 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 12
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Rewards/Reward_SlotBonus2.asset
+  artifactKey: Guid(e1000000000000000000000000000004) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_SlotBonus2.asset using Guid(e1000000000000000000000000000004) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ef436c2592dad8cc12c53c973035a9c0') in 0.001830644 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Packages/com.unity.pipeline/Runtime/MethodReload/AccessibilityValidator.cs
+  artifactKey: Guid(1bdaafa6e8d172648a57310104db179a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/MethodReload/AccessibilityValidator.cs using Guid(1bdaafa6e8d172648a57310104db179a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '194ee4621434a619206e75d83424e0cb') in 0.001452129 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Compilation/MethodReloadCompiler.cs
+  artifactKey: Guid(29ede4b57fcc6c64b84e5f6ee75df373) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Compilation/MethodReloadCompiler.cs using Guid(29ede4b57fcc6c64b84e5f6ee75df373) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '439c3375c018f590fa5b84f91c9236db') in 0.001406744 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Resources/ExtraBalls/Gambler Ball.asset
+  artifactKey: Guid(a28bbb7a57c44c64a3df03f64376ba11) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Resources/ExtraBalls/Gambler Ball.asset using Guid(a28bbb7a57c44c64a3df03f64376ba11) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '443dfa55417f3eadbfd3ce6dee22e817') in 0.00249993 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 11
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Compilation/RoslynCompilationService.cs
+  artifactKey: Guid(957feb25e68236e45b15cd5e9f095c31) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Compilation/RoslynCompilationService.cs using Guid(957feb25e68236e45b15cd5e9f095c31) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e6647706ae0afedd3f18782443d327f3') in 0.001394299 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Art/Materials
+  artifactKey: Guid(fc4363bfbf3c59e40aebefdc61199715) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Art/Materials using Guid(fc4363bfbf3c59e40aebefdc61199715) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4c0955ffe73c3abbbf50a4768f6ca423') in 0.001250924 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/RuntimePipelineSettingsCommands.cs
+  artifactKey: Guid(0bb9e7729ec0e2045a5e1501a5fbfe8c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/ProjectSettings/RuntimePipelineSettingsCommands.cs using Guid(0bb9e7729ec0e2045a5e1501a5fbfe8c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a0f3e1f5efd13e676b4f9535d3900e82') in 0.001439946 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Basket Ball/Basket Count.asset
+  artifactKey: Guid(a3d224e10e9b2e949aa2ce1acafffe4a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Basket Ball/Basket Count.asset using Guid(a3d224e10e9b2e949aa2ce1acafffe4a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5334d92d20347b2708ca2d84d99e72e4') in 0.003862459 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 52
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Skills/Main/Batch 2.asset
+  artifactKey: Guid(c066470712cb4b84ba2082a6c3be7bdc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Main/Batch 2.asset using Guid(c066470712cb4b84ba2082a6c3be7bdc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8be0e147b6d88d6998682ff7ac913ea1') in 0.002562532 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 14
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Balls/Behaviors
+  artifactKey: Guid(451e9c96472c405faccf13c3a4e9741a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Balls/Behaviors using Guid(451e9c96472c405faccf13c3a4e9741a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'af8ec5488518b00d7181563ac1ff11c8') in 0.001209859 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/ScenePreview/ContentArchiveLoader.cs
+  artifactKey: Guid(0077fcfe1c9c40cf8846ab8b4fc580e0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/ScenePreview/ContentArchiveLoader.cs using Guid(0077fcfe1c9c40cf8846ab8b4fc580e0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e01ddcf53ea6ac462e8bf7da334d034a') in 0.001374631 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Assets/Skills/Sticky Ball/Sticky Count.asset
+  artifactKey: Guid(63bfe020d35fc1d0db8966d6f368767c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Sticky Ball/Sticky Count.asset using Guid(63bfe020d35fc1d0db8966d6f368767c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7346beb81fac4a5610d23a9129289f9e') in 0.003608036 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 42
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Rewards/Reward_Magnet.asset
+  artifactKey: Guid(e1000000000000000000000000000001) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Rewards/Reward_Magnet.asset using Guid(e1000000000000000000000000000001) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a95a94f935cc454e4e79b03ee540629f') in 0.001833769 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Telemetry
+  artifactKey: Guid(114afe9c22f14d80babb5231767c7d61) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Telemetry using Guid(114afe9c22f14d80babb5231767c7d61) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b763948f8fcb8bed467f767956104520') in 0.001217715 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/CommandExecution/CommandRegistry
+  artifactKey: Guid(606199f1c7e545f6b976ab067d5bdde8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/CommandExecution/CommandRegistry using Guid(606199f1c7e545f6b976ab067d5bdde8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2ac871adaa6b0d88e1633d28f59c401b') in 0.001273755 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Scripts/UI/GaltonTheme.cs
+  artifactKey: Guid(e0f97d4308534242a081aa836a6a551e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/UI/GaltonTheme.cs using Guid(e0f97d4308534242a081aa836a6a551e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '56bb6f4fede599cad6b689a254a9ab06') in 0.001362874 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/Profiling/RawSampleTree.cs
+  artifactKey: Guid(f4016763ff0a2e947b0314c8c399f098) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/Profiling/RawSampleTree.cs using Guid(f4016763ff0a2e947b0314c8c399f098) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '07b80e0d325e1c1733bb9f3ab92e308a') in 0.00302281 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/MppmReflection.cs
+  artifactKey: Guid(7af888678e4e4c61b68a98d570d9e858) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/MppmReflection.cs using Guid(7af888678e4e4c61b68a98d570d9e858) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '261dd125094da8aa988d1cb8e28e9a71') in 0.00135653 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Goals/Goal_07_UnlockBalls3.asset
+  artifactKey: Guid(e5000000000000000000000000000007) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_07_UnlockBalls3.asset using Guid(e5000000000000000000000000000007) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e228f94f5173edfb6f53c0b4fc8d44fb') in 0.001798714 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Assets/Balls/Behaviors/Marble Behavior.asset
+  artifactKey: Guid(d59bc5c16c754c04bdfe783cd579c7ad) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Balls/Behaviors/Marble Behavior.asset using Guid(d59bc5c16c754c04bdfe783cd579c7ad) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1a670fe403dc7704f3d84a4892d8db5d') in 0.002035014 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/MethodReload/PushEnvelope.cs
+  artifactKey: Guid(3f7a1c92be504d8fa2617e0c4b9d5a21) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/MethodReload/PushEnvelope.cs using Guid(3f7a1c92be504d8fa2617e0c4b9d5a21) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a9ccd8f9bf32b68c22f1ebef570af9eb') in 0.001385575 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Editor/Commands/RecompileCommand.cs
+  artifactKey: Guid(c0ded562e1968c342b40922dbb32f3f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Editor/Commands/RecompileCommand.cs using Guid(c0ded562e1968c342b40922dbb32f3f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b0fc5ce34102efc8b20d0b9f84f52c8d') in 0.001365927 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Art/Materials/GaltonSparks.mat
+  artifactKey: Guid(a9b2a7e4707dcdc4e8641aaff36423aa) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Art/Materials/GaltonSparks.mat using Guid(a9b2a7e4707dcdc4e8641aaff36423aa) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '43e638ecefbc523ee56d80c064172db5') in 0.008961757 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Common/PipelinePackageVersion.cs
+  artifactKey: Guid(afb69f891b9d40bf9f8b6ab0ecaa4898) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Common/PipelinePackageVersion.cs using Guid(afb69f891b9d40bf9f8b6ab0ecaa4898) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f4cc6905221954481246bbeb687d303c') in 0.001395033 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Models/EvalResponse.cs
+  artifactKey: Guid(7f93e07b346878148b61c36fd3ece752) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Models/EvalResponse.cs using Guid(7f93e07b346878148b61c36fd3ece752) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '36342208b03d03317082882a9be55578') in 0.001480894 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Skills/Ghost Ball/Unlock Ghost Ball.asset
+  artifactKey: Guid(adf69bef87c448c6a29c412a86817e70) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Skills/Ghost Ball/Unlock Ghost Ball.asset using Guid(adf69bef87c448c6a29c412a86817e70) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '75fc834286ef3654d8b295bd36c2e989') in 0.003518538 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 36
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000008 seconds.
+  path: Assets/Goals/Goal_30_EdgeSniper.asset
+  artifactKey: Guid(f1000000000000000000000000000030) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Goals/Goal_30_EdgeSniper.asset using Guid(f1000000000000000000000000000030) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '39581412d050dee6f77e55bb77b9dcae') in 0.001748686 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000007 seconds.
+  path: Assets/Modifiers/Streak.asset
+  artifactKey: Guid(e12e8affd77d46f68c06c11f79c1f057) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Modifiers/Streak.asset using Guid(e12e8affd77d46f68c06c11f79c1f057) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '45f2aa8a3c467360fb79f4fffa2e503d') in 0.001787654 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000009 seconds.
+  path: Packages/com.unity.pipeline/Runtime/Commands/PipelineCommands.cs
+  artifactKey: Guid(2ca83027940a434792493fc13c0e8afb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Packages/com.unity.pipeline/Runtime/Commands/PipelineCommands.cs using Guid(2ca83027940a434792493fc13c0e8afb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3b34b6f8d7edcff616296a227993169a') in 0.001451533 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Modifiers/Vortex.asset
+  artifactKey: Guid(b2000000000000000000000000000009) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Modifiers/Vortex.asset using Guid(b2000000000000000000000000000009) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ad4cdaf9c252101597475302ccd4b4f4') in 0.00187489 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
 

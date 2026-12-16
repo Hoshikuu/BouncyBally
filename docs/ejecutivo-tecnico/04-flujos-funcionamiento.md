@@ -27,9 +27,9 @@ flowchart LR
 
 ## 2. Ciclo de Progresión, Prestigio y Persistencia
 
-1. **Economía inmediata:** El dinero financia los **107 nodos** de `SkillTreeController` (desbloqueo de bolas, `SplitBatch`, `AutoBatch`, `BoardRows`, `Workshop`, `PinTweaker` y efectos de tanda) y las mejoras directas de pines en el tablero o `PinWorkshopUI` (`SinglePin`, `SmartFive`, `WholeRow`, `MaxBoard`).
-2. **Progresión cruzada (Workshop / Metas / Gacha):** Las bolas `Constructor` generan `BallPlans` para potenciar módulos equipados en `PinModuleInventory`; las **37 metas** de `ProgressionSystem` otorgan *Cores* que abren las **6 cápsulas** de `RewardCollection` (sorteo criptográfico sin reemplazo ponderado por `Luck`).
-3. **Ascensión (Prestigio):** A partir de `$2,500` ganados en la *run*, `GameManager.TryPrestige()` reinicia la economía, tablero y habilidades manteniendo módulos poseídos, *Cores*, *Shards*, hitos acumulados (`1..5+` ascensiones) y 4 mejoras permanentes de Prestigio. *(Con la salvedad conocida del bug en recompensas Gacha no-módulo).*
+1. **Economía inmediata:** El dinero financia los **109 nodos** de `SkillTreeController` (desbloqueo de bolas, `SplitBatch`, `AutoBatch`, `BoardRows`, `Workshop`, `PinTweaker` y efectos de tanda) y las mejoras directas de pines en el tablero o `PinWorkshopUI` (`SmartFive`, `SinglePin`, `WholeRow`, `MaxBoard`).
+2. **Progresión cruzada (Workshop / Metas / Gacha):** Las bolas `Constructor` generan `BallPlans` para potenciar módulos equipados en `PinModuleInventory`; las **37 metas** de `ProgressionSystem` otorgan *Cores* que abren las **6 cápsulas** de `RewardCollection` (sorteo sin reemplazo ponderado por `Luck`).
+3. **Ascensión (Prestigio):** Exige **4 requisitos simultáneos** (`RunEarned >= PrestigeRunThreshold` desde `$50,000`, `RunSkillLevelsPurchased >= 35..220`, `UnlockedBallCount >= 3..10` y `CurrentBoardRows >= 5..7`). `GameManager.TryPrestige()` otorga *Shards* y *Bonus Cores*, actualiza rango/multiplicadores (`GlobalMult` y `PrestigeCostMultiplier`), conserva mejoras permanentes de Prestigio e hitos (`1..5+`) y reinicia run, árbol, pines, inventario, metas y gachas para la nueva ascensión.
 4. **Persistencia automática:** `SaveSystem` escucha 8 eventos de dominio para guardar en JSON a los `3s` de inactividad, cada `30s`, o al pausar/salir, restaurando todos los módulos en orden estricto al reiniciar en `GamePresentation.Start()`.
 
 ```mermaid
@@ -42,8 +42,8 @@ sequenceDiagram
 
     Loop->>Tree: Dinero y BallPlans mejoran arbol, filas y pines
     Loop->>Gacha: Metas completadas otorgan Cores -> Capsulas Gacha
-    Gacha->>Tree: Desbloquea modulos unicos y bonos
-    Loop->>Pres: RunEarned >= 2500 -> Shards + Bonus Cores + Hitos
-    Pres->>Tree: Resetea tablero/arbol/run conservando Prestigio y Modulos
+    Gacha->>Tree: Desbloquea modulos unicos y bonos de run
+    Loop->>Pres: 4 requisitos cumplidos -> Shards + Bonus Cores + Hitos
+    Pres->>Tree: Resetea run/arbol/pines/metas/gachas conservando Prestigio y Upgrades
     Tree-->>Save: Eventos de dominio -> Debounce 3s / Autosave 30s
 ```
