@@ -1,132 +1,211 @@
-using System.Linq;
+using System;
 using System.Collections.Generic;
-using UnityEngine.UI;
+using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Object=UnityEngine.Object;
+using UnityEngine.UI;
+using TMPro;
+using Object = UnityEngine.Object;
 
-/// <summary>Sincroniza catálogos y vistas de habilidades durante la edición.</summary>
+/// <summary>Sincroniza ScriptableObjects del proyecto con BouncyBallySettings y la escena activa, y limpia referencias al borrar.</summary>
 public static class GaltonSceneBuilder
 {
-    public static T FindInScene<T>() where T:Component=>Object.FindObjectsByType<T>(FindObjectsInactive.Include,FindObjectsSortMode.None).FirstOrDefault(x=>x.gameObject.scene==SceneManager.GetActiveScene());
-    public static T[] Load<T>() where T:Object=>AssetDatabase.FindAssets("t:"+typeof(T).Name,new[]{"Assets"}).Select(AssetDatabase.GUIDToAssetPath).OrderBy(x=>x,System.StringComparer.Ordinal).Select(AssetDatabase.LoadAssetAtPath<T>).Where(x=>x!=null).Distinct().ToArray();
+    public const string SettingsPath = "Assets/Resources/BouncyBallySettings.asset";
+
+    [MenuItem("Tools/Bouncy Bally/Sync All")]
     public static void Sync()
     {
-        if(EditorApplication.isPlayingOrWillChangePlaymode)return;
-        BouncyBallySettings config=AssetDatabase.LoadAssetAtPath<BouncyBallySettings>("Assets/Resources/BouncyBallySettings.asset");
-        if(config==null){EditorUtility.DisplayDialog("Bouncy Bally","Missing settings asset.","OK");return;}
-        BallDefinition[] balls=Load<BallDefinition>();
-        CreateMissingBallChoices(balls);
-        Undo.RecordObject(config,"Sync Bouncy Bally catalogs");
-        config.balls=balls;config.skills=Load<SkillDefinition>();config.modifiers=Load<PinModifierDefinition>();config.challenges=Load<ChallengeDefinition>();config.gachas=Load<GachaDefinition>();
-        EditorUtility.SetDirty(config);
-        SkillTreeController tree=FindInScene<SkillTreeController>();
-        if(tree!=null)
-        {
-            SerializedObject data=new SerializedObject(tree);
-            SetArray(data,"balls",config.balls);SetArray(data,"skills",config.skills);
-            RectTransform graph=data.FindProperty("graph").objectReferenceValue as RectTransform;
-            SerializedProperty registered=data.FindProperty("nodeViews");
-            var nodes=new List<SkillNodeUI>();
-            for(int i=0;i<registered.arraySize;i++)
-            {
-                var node=registered.GetArrayElementAtIndex(i).objectReferenceValue as SkillNodeUI;
-                if(node!=null && node.gameObject.activeSelf && node.HasSceneReferences && node.Rect!=null &&
-                    graph!=null && node.transform.IsChildOf(graph) && config.skills.Contains(node.Skill) && !nodes.Contains(node))
-                    nodes.Add(node);
-            }
-            SkillNodeUI template=nodes.FirstOrDefault();
-            if(template!=null)
-            {
-                foreach(SkillDefinition skill in config.skills)
-                    if(skill!=null && !nodes.Any(n=>n.Skill==skill))
-                    {
-                        GameObject copy=Object.Instantiate(template.gameObject,template.transform.parent);
-                        copy.name=skill.name;
-                        Undo.RegisterCreatedObjectUndo(copy,"Create skill node");
-                        SkillNodeUI node=copy.GetComponent<SkillNodeUI>();
-                        Assign(node,"skill",skill);
-                        nodes.Add(node);
-                    }
-            }
-            else if(config.skills.Length>0)
-                Debug.LogWarning("Cannot create skill views: nodeViews needs an active, complete registered template under the graph.",tree);
-            SetArray(data,"nodeViews",nodes.ToArray());data.ApplyModifiedProperties();
-            foreach(SkillNodeUI node in nodes)
-            {
-                if(node.Skill==null || node.Rect==null)continue;
-                Undo.RecordObject(node.Rect,"Move existing skill node");
-                node.Rect.anchorMin=node.Rect.anchorMax=node.Skill.Position;
-                node.Rect.anchoredPosition=Vector2.zero;
-                node.Rect.sizeDelta=Vector2.one*config.nodeSize;
-            }
-            if(graph!=null){Undo.RecordObject(graph,"Resize existing tree");graph.sizeDelta=config.graphSize;}
-            EditorSceneManager.MarkSceneDirty(tree.gameObject.scene);
-        }
-        AssetDatabase.SaveAssets();
-    }
-    /// <summary>Duplica una opción existente en edición para cada bola nueva.</summary>
-    public static void CreateMissingBallChoices(BallDefinition[] balls)
-    {
-        var configuration=FindInScene<BatchConfigurationUI>();
-        if(configuration==null) return;
-        var data=new SerializedObject(configuration);
-        var choices=data.FindProperty("choices");
-        if(choices==null || choices.arraySize==0) return;
-        var first=choices.GetArrayElementAtIndex(0);
-        var template=first.FindPropertyRelative("button").objectReferenceValue as Button;
-        var label=first.FindPropertyRelative("label").objectReferenceValue as TMPro.TMP_Text;
-        var identity=first.FindPropertyRelative("identity").objectReferenceValue as Image;
-        if(template==null || label==null || identity==null || !label.transform.IsChildOf(template.transform) || !identity.transform.IsChildOf(template.transform)) return;
-        string labelPath=AnimationUtility.CalculateTransformPath(label.transform,template.transform);
-        string identityPath=AnimationUtility.CalculateTransformPath(identity.transform,template.transform);
-        var existing=new HashSet<BallDefinition>();
-        for(int i=0;i<choices.arraySize;i++)
-        {
-            var item=choices.GetArrayElementAtIndex(i).FindPropertyRelative("ball").objectReferenceValue as BallDefinition;
-            if(item!=null) existing.Add(item);
-        }
-        foreach(var ball in balls)
-        {
-            if(ball==null || ball.RandomOnly || existing.Contains(ball)) continue;
-            var clone=Object.Instantiate(template.gameObject,template.transform.parent);
-            clone.name=ball.name+" Choice";
-            Undo.RegisterCreatedObjectUndo(clone,"Create ball choice");
-            var clonedLabel=(string.IsNullOrEmpty(labelPath)?clone.transform:clone.transform.Find(labelPath));
-            var clonedIdentity=(string.IsNullOrEmpty(identityPath)?clone.transform:clone.transform.Find(identityPath));
-            int index=choices.arraySize;
-            choices.InsertArrayElementAtIndex(index);
-            var row=choices.GetArrayElementAtIndex(index);
-            row.FindPropertyRelative("ball").objectReferenceValue=ball;
-            row.FindPropertyRelative("button").objectReferenceValue=clone.GetComponent<Button>();
-            row.FindPropertyRelative("label").objectReferenceValue=clonedLabel!=null?clonedLabel.GetComponent<TMPro.TMP_Text>():null;
-            row.FindPropertyRelative("identity").objectReferenceValue=clonedIdentity!=null?clonedIdentity.GetComponent<Image>():null;
-            var rect=clone.transform as RectTransform;
-            if(rect!=null && template.transform is RectTransform original)
-                rect.anchoredPosition=original.anchoredPosition+new Vector2((rect.rect.width+14)*(index%4),-(rect.rect.height+10)*(index/4));
-            existing.Add(ball);
-        }
-        data.ApplyModifiedProperties();
-        EditorSceneManager.MarkSceneDirty(configuration.gameObject.scene);
-    }
-    /// <summary>Evita cambiar el catálogo si la escena no dispone de una opción completa por bola.</summary>
-    public static void CreateSkillNode(SkillDefinition skill)
-    {
-        if (skill == null) return;
-        SkillTreeController tree = FindInScene<SkillTreeController>();
-        if (tree == null) { Debug.LogWarning("Skill created. Open the scene with its SkillTreeController to add its node."); return; }
-        Sync();
+        BouncyBallySettings settings = LoadOrCreateSettings();
+        RepairIds();
+        BallDefinition[] balls = Load<BallDefinition>();
+        SkillDefinition[] skills = Load<SkillDefinition>();
+        PinModifierDefinition[] modifiers = Load<PinModifierDefinition>();
+        ChallengeDefinition[] challenges = Load<ChallengeDefinition>();
+        GachaDefinition[] gachas = Load<GachaDefinition>();
+        BatchEffectDefinition[] effects = Load<BatchEffectDefinition>();
 
+        Assign(settings, o =>
+        {
+            SetArray(o, "balls", balls); SetArray(o, "skills", skills); SetArray(o, "modifiers", modifiers);
+            SetArray(o, "challenges", challenges); SetArray(o, "gachas", gachas); SetArray(o, "batchEffects", effects);
+        });
+        SyncSkillTree(settings, balls, skills);
+        SyncBatchChoices(balls, effects);
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.IsValid()) EditorSceneManager.MarkSceneDirty(scene);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
     }
-    /// <summary>Valida componentes y referencias ya existentes; no modifica la escena.</summary>
-    private static void SetArray<T>(SerializedObject data,string field,T[] values)where T:Object
-    {SerializedProperty list=data.FindProperty(field);list.arraySize=values.Length;for(int i=0;i<values.Length;i++)list.GetArrayElementAtIndex(i).objectReferenceValue=values[i];}
-    public static void Assign(Object target,params object[] fields)
+
+    public static BouncyBallySettings LoadOrCreateSettings()
     {
-        Undo.RecordObject(target,"Link Bouncy Bally references");SerializedObject data=new SerializedObject(target);
-        for(int i=0;i<fields.Length;i+=2){SerializedProperty field=data.FindProperty((string)fields[i]);if(field!=null)field.objectReferenceValue=fields[i+1]as Object;}
-        data.ApplyModifiedProperties();
+        BouncyBallySettings s = AssetDatabase.LoadAssetAtPath<BouncyBallySettings>(SettingsPath);
+        if (s != null) return s;
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath));
+        s = ScriptableObject.CreateInstance<BouncyBallySettings>();
+        AssetDatabase.CreateAsset(s, SettingsPath);
+        AssetDatabase.SaveAssets();
+        return s;
     }
+
+    public static T[] Load<T>() where T : ScriptableObject =>
+        AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { "Assets" })
+            .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<T>)
+            .Where(a => a != null).OrderBy(a => a.name, StringComparer.OrdinalIgnoreCase).ToArray();
+
+    public static void RepairIds()
+    {
+        var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        void Ensure<T>(Func<T, string> get, Action<T, string> set) where T : ScriptableObject
+        {
+            foreach (T item in Load<T>())
+            {
+                string id = get(item);
+                if (!string.IsNullOrWhiteSpace(id) && used.Add(id)) continue;
+                string next;
+                do { next = GUID.Generate().ToString().Substring(0, 8); } while (!used.Add(next));
+                Undo.RecordObject(item, "Repair ID");
+                set(item, next);
+                EditorUtility.SetDirty(item);
+            }
+        }
+        Ensure<PinModifierDefinition>(x => x.id, (x, v) => x.id = v);
+        Ensure<ChallengeDefinition>(x => x.id, (x, v) => x.id = v);
+        Ensure<GachaDefinition>(x => x.id, (x, v) => x.id = v);
+        Ensure<RewardDefinition>(x => x.id, (x, v) => x.id = v);
+        Ensure<BatchEffectDefinition>(x => x.id, (x, v) => x.id = v);
+    }
+
+    public static void SyncNodeRect(SkillNodeUI node, SkillDefinition skill, BouncyBallySettings settings)
+    {
+        if (node == null || skill == null || node.Rect == null) return;
+        node.Rect.anchorMin = node.Rect.anchorMax = skill.Position;
+        node.Rect.anchoredPosition = Vector2.zero;
+        if (settings != null) node.Rect.sizeDelta = new Vector2(settings.nodeSize, settings.nodeSize);
+        node.gameObject.name = string.IsNullOrWhiteSpace(skill.Title) ? skill.name : skill.Title;
+        Assign(node, o => o.FindProperty("skill").objectReferenceValue = skill);
+    }
+
+    public static void DeleteAsset(Object asset)
+    {
+        if (asset == null) return;
+        foreach (SkillDefinition s in Load<SkillDefinition>().Where(x => x != asset))
+            Assign(s, o => { ClearRef(o.FindProperty("prerequisite"), asset); ClearRef(o.FindProperty("unlockBall"), asset); ClearRef(o.FindProperty("unlockEffect"), asset); ClearRef(o.FindProperty("targetEffect"), asset); RemoveArrayRef(o.FindProperty("targetBalls"), asset); });
+        foreach (ChallengeDefinition c in Load<ChallengeDefinition>().Where(x => x != asset && x.requiredSkill == asset))
+            Assign(c, o => o.FindProperty("requiredSkill").objectReferenceValue = null);
+        foreach (GachaDefinition g in Load<GachaDefinition>().Where(x => x != asset))
+            Assign(g, o => { ClearRef(o.FindProperty("requiredSkill"), asset); RemoveArrayRef(o.FindProperty("rewards"), asset); });
+        foreach (RewardDefinition r in Load<RewardDefinition>().Where(x => x != asset))
+            Assign(r, o => { ClearRef(o.FindProperty("modifier"), asset); ClearRef(o.FindProperty("ball"), asset); });
+
+        if (asset is BallDefinition ball && ball.Prefab != null && !ball.Prefab.name.Equals("Basic", StringComparison.OrdinalIgnoreCase))
+        {
+            string prefabPath = AssetDatabase.GetAssetPath(ball.Prefab);
+            if (!Load<BallDefinition>().Any(b => b != ball && b.Prefab == ball.Prefab) && !string.IsNullOrEmpty(prefabPath))
+                AssetDatabase.MoveAssetToTrash(prefabPath);
+        }
+        string path = AssetDatabase.GetAssetPath(asset);
+        if (!string.IsNullOrEmpty(path)) AssetDatabase.MoveAssetToTrash(path);
+        Sync();
+    }
+
+    private static void SyncSkillTree(BouncyBallySettings settings, BallDefinition[] balls, SkillDefinition[] skills)
+    {
+        SkillTreeController tree = FindInScene<SkillTreeController>();
+        if (tree == null) return;
+        SerializedObject so = new SerializedObject(tree);
+        SetArray(so, "balls", balls); SetArray(so, "skills", skills);
+        RectTransform graph = so.FindProperty("graph").objectReferenceValue as RectTransform;
+        if (graph != null)
+        {
+            if (settings != null) graph.sizeDelta = settings.graphSize;
+            SkillNodeUI[] existing = graph.GetComponentsInChildren<SkillNodeUI>(true);
+            SkillNodeUI template = existing.FirstOrDefault(n => n.HasSceneReferences);
+            var map = new Dictionary<SkillDefinition, SkillNodeUI>();
+            var valid = new HashSet<SkillDefinition>(skills);
+            foreach (SkillNodeUI n in existing)
+            {
+                if (n.Skill == null || !valid.Contains(n.Skill) || map.ContainsKey(n.Skill)) Object.DestroyImmediate(n.gameObject);
+                else map[n.Skill] = n;
+            }
+            if (template != null || existing.Length > 0)
+            {
+                foreach (SkillDefinition s in skills)
+                {
+                    if (!map.TryGetValue(s, out SkillNodeUI node))
+                    {
+                        SkillNodeUI src = template != null ? template : graph.GetComponentInChildren<SkillNodeUI>(true);
+                        if (src == null) break;
+                        node = Object.Instantiate(src.gameObject, graph).GetComponent<SkillNodeUI>();
+                        map[s] = node;
+                    }
+                    SyncNodeRect(node, s, settings);
+                }
+            }
+            SetArray(so, "nodeViews", skills.Where(map.ContainsKey).Select(s => map[s]).ToArray());
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(tree);
+    }
+
+    private static void SyncBatchChoices(BallDefinition[] balls, BatchEffectDefinition[] effects)
+    {
+        BatchConfigurationUI ui = FindInScene<BatchConfigurationUI>();
+        if (ui == null) return;
+        SerializedObject so = new SerializedObject(ui);
+        BallDefinition[] selectableBalls = balls.Where(b => b != null && !b.RandomOnly).ToArray();
+        SyncChoiceList(so.FindProperty("choices"), "ball", selectableBalls, (el, item) => el.FindPropertyRelative("ball").objectReferenceValue = item);
+        SyncChoiceList(so.FindProperty("effectChoices"), "effect", effects, (el, item) => el.FindPropertyRelative("effect").objectReferenceValue = item);
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(ui);
+    }
+
+    private static void SyncChoiceList<T>(SerializedProperty list, string refField, T[] items, Action<SerializedProperty, T> bind) where T : ScriptableObject
+    {
+        if (list == null) return;
+        Button templateBtn = null; string idSubPath = null;
+        var spares = new List<(Button btn, TMP_Text lbl, Image id)>();
+        var map = new Dictionary<T, (Button btn, TMP_Text lbl, Image id)>();
+        for (int i = 0; i < list.arraySize; i++)
+        {
+            SerializedProperty el = list.GetArrayElementAtIndex(i);
+            T key = el.FindPropertyRelative(refField).objectReferenceValue as T;
+            Button btn = el.FindPropertyRelative("button").objectReferenceValue as Button;
+            TMP_Text lbl = el.FindPropertyRelative("label").objectReferenceValue as TMP_Text;
+            Image id = el.FindPropertyRelative("identity").objectReferenceValue as Image;
+            if (templateBtn == null && btn != null) { templateBtn = btn; if (id != null && id.transform != btn.transform) idSubPath = AnimationUtility.CalculateTransformPath(id.transform, btn.transform); }
+            if (key != null && Array.IndexOf(items, key) >= 0 && !map.ContainsKey(key)) map[key] = (btn, lbl, id);
+            else if (btn != null) spares.Add((btn, lbl, id));
+        }
+        list.arraySize = items.Length;
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (!map.TryGetValue(items[i], out var row))
+            {
+                if (spares.Count > 0) { row = spares[0]; spares.RemoveAt(0); row.btn.gameObject.name = items[i].name; }
+                else if (templateBtn != null)
+                {
+                    GameObject go = Object.Instantiate(templateBtn.gameObject, templateBtn.transform.parent);
+                    go.name = items[i].name;
+                    row = (go.GetComponent<Button>(), go.GetComponentInChildren<TMP_Text>(true),
+                        !string.IsNullOrEmpty(idSubPath) ? go.transform.Find(idSubPath)?.GetComponent<Image>() : go.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.gameObject != go));
+                }
+            }
+            SerializedProperty el = list.GetArrayElementAtIndex(i);
+            bind(el, items[i]);
+            el.FindPropertyRelative("button").objectReferenceValue = row.btn;
+            el.FindPropertyRelative("label").objectReferenceValue = row.lbl;
+            el.FindPropertyRelative("identity").objectReferenceValue = row.id;
+        }
+        foreach (var s in spares) if (s.btn != null && (items.Length > 0 || s.btn != templateBtn)) Object.DestroyImmediate(s.btn.gameObject);
+    }
+
+    public static T FindInScene<T>() where T : Component => Object.FindFirstObjectByType<T>(FindObjectsInactive.Include);
+    private static void Assign(Object t, Action<SerializedObject> edit) { if (t == null) return; var o = new SerializedObject(t); edit(o); o.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(t); }
+    private static void SetArray<T>(SerializedObject o, string name, T[] v) where T : Object { SerializedProperty p = o.FindProperty(name); if (p == null) return; p.arraySize = v.Length; for (int i = 0; i < v.Length; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = v[i]; }
+    private static void ClearRef(SerializedProperty p, Object target) { if (p != null && p.objectReferenceValue == target) p.objectReferenceValue = null; }
+    private static void RemoveArrayRef(SerializedProperty p, Object target) { if (p != null && p.isArray) for (int i = p.arraySize - 1; i >= 0; i--) if (p.GetArrayElementAtIndex(i).objectReferenceValue == target) p.DeleteArrayElementAtIndex(i); }
 }

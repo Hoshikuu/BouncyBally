@@ -14,6 +14,12 @@ public class BouncyBallySettings : ScriptableObject
     public PinModifierDefinition[] modifiers;
     public ChallengeDefinition[] challenges;
     [FormerlySerializedAs("capsules")] public GachaDefinition[] gachas;
+    public BatchEffectDefinition[] batchEffects;
+    [Header("Auto Batch (5th Slot)")]
+    [Min(0.1f)] public double autoBatchBaseValue = 1d;
+    [Range(1, 250)] public int autoBatchBaseCount = 2;
+    [Min(0.1f)] public float autoBatchBaseSpeed = 0.45f;
+    [Min(1f)] public float autoBatchBaseCooldown = 7.0f;
     [Header("Inicio y tablero")]
     [Min(0)] public double startingMoney;
     [Range(1, 8)] public int startingRows = 6;
@@ -28,7 +34,7 @@ public class BouncyBallySettings : ScriptableObject
     [Range(0.01f, 2f)] public float payoutMultiplier = .65f;
     [Range(1, 500)] public int maxActiveBalls = 250;
     public bool rechargeDuringFlight = true;
-    [Header("Árbol e interfaz")]
+    [Header("Tree and UI")]
     public Vector2 graphSize = new Vector2(4000, 2800);
     [Range(100, 240)] public float nodeSize = 170;
     [Range(.15f, 1f)] public float minimumZoom = .22f;
@@ -41,9 +47,11 @@ public class BouncyBallySettings : ScriptableObject
     [Min(1)] public double tuningFirstCost = 50000;
     [Range(1.01f, 1.5f)] public float tuningExponent = 1.1f;
     [Min(.1f)] public float pulseDuration = 2f;
-    [Range(1, 12)] public int startingModuleSlots = 3;
     [Header("Efectos")]
     [Range(0, 3)] public float effectIntensity = 1.7f;
     [Range(0, .5f)] public float shakeDistance = .035f;
     [Range(64, 1600)] public int particleBudget = 900;
+    [Header("Shared Sprites")]
+    public Sprite discSprite;
+    public Sprite glowSprite;
 }

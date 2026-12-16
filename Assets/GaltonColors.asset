@@ -15,11 +15,11 @@ MonoBehaviour:
   pinLevelAtWhite: 30
   pinColors:
     serializedVersion: 2
-    key0: {r: 1, g: 0.83, b: 0.2, a: 1}
-    key1: {r: 0.2, g: 1, b: 0.72, a: 1}
-    key2: {r: 0.15, g: 0.75, b: 1, a: 0}
-    key3: {r: 0.85, g: 0.4, b: 1, a: 0}
-    key4: {r: 1, g: 0.48, b: 0.25, a: 0}
+    key0: {r: 0.94, g: 0.78, b: 0.42, a: 1}
+    key1: {r: 0.22, g: 0.80, b: 0.56, a: 1}
+    key2: {r: 0.95, g: 0.55, b: 0.20, a: 0}
+    key3: {r: 0.90, g: 0.30, b: 0.32, a: 0}
+    key4: {r: 1, g: 0.93, b: 0.68, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
@@ -46,11 +46,11 @@ MonoBehaviour:
   ballCycleValue: 170000000
   ballColors:
     serializedVersion: 2
-    key0: {r: 0.83, g: 1, b: 1, a: 1}
-    key1: {r: 0.24, g: 0.94, b: 1, a: 1}
-    key2: {r: 0.7, g: 0.4, b: 1, a: 0}
-    key3: {r: 1, g: 0.4, b: 0.7, a: 0}
-    key4: {r: 1, g: 0.85, b: 0.35, a: 0}
+    key0: {r: 0.98, g: 0.94, b: 0.84, a: 1}
+    key1: {r: 0.96, g: 0.65, b: 0.18, a: 1}
+    key2: {r: 0.92, g: 0.36, b: 0.24, a: 0}
+    key3: {r: 0.20, g: 0.82, b: 0.56, a: 0}
+    key4: {r: 0.98, g: 0.82, b: 0.28, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
@@ -77,11 +77,11 @@ MonoBehaviour:
   trailStepsToEnd: 4
   trailColors:
     serializedVersion: 2
-    key0: {r: 0.22, g: 0.92, b: 1, a: 1}
-    key1: {r: 0.4, g: 0.5, b: 1, a: 1}
-    key2: {r: 0.72, g: 0.3, b: 1, a: 0}
-    key3: {r: 1, g: 0.35, b: 0.65, a: 0}
-    key4: {r: 1, g: 0.8, b: 0.3, a: 0}
+    key0: {r: 0.96, g: 0.62, b: 0.18, a: 1}
+    key1: {r: 0.91, g: 0.41, b: 0.22, a: 1}
+    key2: {r: 0.88, g: 0.28, b: 0.30, a: 0}
+    key3: {r: 0.20, g: 0.78, b: 0.54, a: 0}
+    key4: {r: 1, g: 0.88, b: 0.44, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
@@ -108,12 +108,12 @@ MonoBehaviour:
   slotMultiplierAtWhite: 32
   slotColors:
     serializedVersion: 2
-    key0: {r: 0.48, g: 0.61, b: 0.74, a: 1}
-    key1: {r: 0.25, g: 0.58, b: 1, a: 1}
-    key2: {r: 0.25, g: 0.86, b: 0.51, a: 0}
-    key3: {r: 0.72, g: 0.43, b: 1, a: 0}
-    key4: {r: 1, g: 0.55, b: 0.24, a: 0}
-    key5: {r: 1, g: 0.83, b: 0.28, a: 0}
+    key0: {r: 0.34, g: 0.32, b: 0.30, a: 1}
+    key1: {r: 0.18, g: 0.52, b: 0.46, a: 1}
+    key2: {r: 0.16, g: 0.78, b: 0.50, a: 0}
+    key3: {r: 0.95, g: 0.55, b: 0.18, a: 0}
+    key4: {r: 0.88, g: 0.28, b: 0.34, a: 0}
+    key5: {r: 0.96, g: 0.78, b: 0.23, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0

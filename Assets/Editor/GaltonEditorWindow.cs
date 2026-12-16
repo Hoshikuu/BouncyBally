@@ -3,905 +3,412 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-/// <summary>Autoría de catálogos y balance; el gráfico no depende de vistas de escena.</summary>
+/// <summary>Editor unificado de Bouncy Bally para ajustar parametros, crear assets (Bolas, Skills, Pines, Efectos, Logros, Gachas, Recompensas) y editar el Skill Tree.</summary>
 public class GaltonEditorWindow : EditorWindow
 {
-    private const string SettingsPath = "Assets/Resources/BouncyBallySettings.asset";
-    private static readonly string[] Tabs = { "Settings", "Balls", "Skills", "Tree", "Pins", "Goals", "Gachas", "Rewards", "Scene" };
-    private static readonly Type[] SceneTypes = { typeof(GameManager), typeof(GaltonBoard), typeof(BallSpawner), typeof(GaltonEffects) };
+    private enum Tab { Settings, Balls, Skills, Tree, Pins, Effects, Goals, Gachas, Rewards }
+    private static readonly string[] Tabs = { "Settings", "Balls", "Skills", "Tree", "Pins", "Effects", "Goals", "Gachas", "Rewards" };
 
-    private sealed class Catalog
-    {
-        public readonly Type Type;
-        public readonly string Field;
-        public Catalog(Type type, string field) { Type = type; Field = field; }
-    }
-
-    private static readonly Catalog[] Catalogs = {
-        new Catalog(typeof(BallDefinition), "balls"), new Catalog(typeof(SkillDefinition), "skills"),
-        new Catalog(typeof(PinModifierDefinition), "modifiers"), new Catalog(typeof(ChallengeDefinition), "challenges"),
-        new Catalog(typeof(GachaDefinition), "gachas"), new Catalog(typeof(RewardDefinition), "rewards")
-    };
-
-    private sealed class Node
-    {
-        public SkillDefinition Asset, Prerequisite;
-        public BallDefinition[] Targets;
-        public string Title, Key, TargetKey, RootKey, Branch;
-        public int Levels, Depth;
-        public Vector2 Position;
-    }
-
-
-    [SerializeField] private int tab;
-    [SerializeField] private Object selected;
-    [SerializeField] private Vector2 graphScroll;
-    [SerializeField] private float zoom = .75f;
-    [SerializeField] private bool snap;
-    private Vector2 listScroll, inspectorScroll;
-    private string newName = "New Ball", search = "";
+    private Tab tab;
+    private string search = "";
+    private int branchFilter;
+    private Object selected;
+    private Editor cachedEditor;
+    private Vector2 listScroll, inspectorScroll, treePan = new Vector2(80, 60);
+    private float treeZoom = 1f;
+    private bool snapGrid = true, pickingPrereq, panning;
+    private SkillDefinition draggingNode;
     private BouncyBallySettings settings;
-    private UnityEditor.Editor sceneInspector;
-    private readonly Dictionary<Type, Object[]> assetCache = new Dictionary<Type, Object[]>();
-    private SkillDefinition dragging, connectChild;
-    private Vector2 dragOffset;
-    private int dragUndoGroup = -1, dragControl;
-    private GUIStyle nodeStyle;
+    private BallDefinition[] balls = Array.Empty<BallDefinition>();
+    private SkillDefinition[] skills = Array.Empty<SkillDefinition>();
+    private PinModifierDefinition[] pins = Array.Empty<PinModifierDefinition>();
+    private BatchEffectDefinition[] effects = Array.Empty<BatchEffectDefinition>();
+    private ChallengeDefinition[] goals = Array.Empty<ChallengeDefinition>();
+    private GachaDefinition[] gachas = Array.Empty<GachaDefinition>();
+    private RewardDefinition[] rewards = Array.Empty<RewardDefinition>();
 
     [MenuItem("Tools/Bouncy Bally/Editor")]
-    public static void Open()
-    {
-        var window = GetWindow<GaltonEditorWindow>("Bouncy Bally Editor");
-        window.minSize = new Vector2(900, 560);
-        window.Show();
-    }
+    public static void Open() => GetWindow<GaltonEditorWindow>("Bouncy Bally Editor").minSize = new Vector2(880, 560);
 
-    private void OnEnable()
-    {
-        titleContent = new GUIContent("Bouncy Bally Editor");
-        minSize = new Vector2(900, 560);
-        Undo.undoRedoPerformed += Refresh;
-        EditorApplication.projectChanged += Refresh;
-        EditorApplication.hierarchyChanged += Repaint;
-        Refresh();
-    }
-
-    private void OnDisable()
-    {
-        FinishDrag();
-        Undo.undoRedoPerformed -= Refresh;
-        EditorApplication.projectChanged -= Refresh;
-        EditorApplication.hierarchyChanged -= Repaint;
-        if (sceneInspector != null) DestroyImmediate(sceneInspector);
-    }
+    private void OnEnable() => Refresh();
+    private void OnProjectChange() => Refresh();
+    private void OnDisable() { if (cachedEditor != null) DestroyImmediate(cachedEditor); }
 
     private void Refresh()
     {
-        assetCache.Clear();
-        settings = AssetDatabase.LoadAssetAtPath<BouncyBallySettings>(SettingsPath);
+        settings = GaltonSceneBuilder.LoadOrCreateSettings();
+        balls = GaltonSceneBuilder.Load<BallDefinition>();
+        skills = GaltonSceneBuilder.Load<SkillDefinition>();
+        pins = GaltonSceneBuilder.Load<PinModifierDefinition>();
+        effects = GaltonSceneBuilder.Load<BatchEffectDefinition>();
+        goals = GaltonSceneBuilder.Load<ChallengeDefinition>();
+        gachas = GaltonSceneBuilder.Load<GachaDefinition>();
+        rewards = GaltonSceneBuilder.Load<RewardDefinition>();
         Repaint();
-    }
-
-    private Object[] FindAssets(Type type)
-    {
-        if (!assetCache.TryGetValue(type, out Object[] assets))
-        {
-            assets = AssetDatabase.FindAssets("t:" + type.Name, new[] { "Assets" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath(AssetDatabase.GUIDToAssetPath(guid), type))
-                .Where(asset => asset != null).Distinct()
-                .OrderBy(asset => AssetDatabase.GetAssetPath(asset), StringComparer.Ordinal).ToArray();
-            assetCache[type] = assets;
-        }
-        return assets;
-    }
-
-    private static Catalog TabCatalog(int index)
-    {
-        switch (index)
-        {
-            case 1: return Catalogs[0];
-            case 2: return Catalogs[1];
-            case 4: return Catalogs[2];
-            case 5: return Catalogs[3];
-            case 6: return Catalogs[4];
-            case 7: return Catalogs[5];
-            default: return null;
-        }
     }
 
     private void OnGUI()
     {
-        bool locked = EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling;
-        if (locked) FinishDrag();
-        using (new EditorGUI.DisabledScope(locked))
-        {
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
-            {
-                GUILayout.Label("Bouncy Bally Editor", EditorStyles.boldLabel);
-                GUILayout.FlexibleSpace();
-                if (GUILayout.Button("Sync catalogs", EditorStyles.toolbarButton)) SyncCatalogs();
-                if (GUILayout.Button("Save assets", EditorStyles.toolbarButton)) AssetDatabase.SaveAssets();
-            }
-            int next = GUILayout.SelectionGrid(tab, Tabs, position.width < 1200 ? 5 : 10, EditorStyles.toolbarButton);
-            if (next != tab)
-            {
-                FinishDrag();
-                connectChild = null;
-                tab = next;
-                listScroll = inspectorScroll = Vector2.zero;
-                if (TabCatalog(tab) != null) newName = "New " + Singular(Tabs[tab]);
-            }
-            if (GaltonScriptTemplates.HasPending)
-            {
-                EditorGUILayout.HelpBox("An optional script is waiting for compilation and linking.", MessageType.Info);
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    if (GUILayout.Button("Retry linking")) GaltonScriptTemplates.CompletePending();
-                    if (GUILayout.Button("Cancel pending link")) GaltonScriptTemplates.CancelPending();
-                }
-            }
-            if (tab == 0) DrawSettings();
-            else if (tab == 3) DrawTree();
-            else if (tab == 8) DrawScene();
-            else DrawAssets(TabCatalog(tab));
-        }
-        if (locked) EditorGUILayout.HelpBox("Stop Play mode and wait for compilation to edit.", MessageType.Info);
+        if (settings == null) Refresh();
+        DrawToolbar();
+        if (tab == Tab.Settings) DrawInspectorPanel(settings);
+        else if (tab == Tab.Tree) DrawTreeTab();
+        else DrawSplitAssetTab();
     }
 
-    private static string Singular(string text)
+    private void DrawToolbar()
     {
-        if (text == "Goals") return "Goal";
-        return text.EndsWith("s", StringComparison.Ordinal) ? text.Substring(0, text.Length - 1) : text;
+        EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+        int next = GUILayout.Toolbar((int)tab, Tabs, EditorStyles.toolbarButton);
+        if (next != (int)tab) { tab = (Tab)next; pickingPrereq = false; Object[] list = CurrentCatalog(); if (list.Length > 0 && Array.IndexOf(list, selected) < 0) selected = list[0]; }
+        GUILayout.FlexibleSpace();
+        if (GUILayout.Button("Fix IDs", EditorStyles.toolbarButton, GUILayout.Width(58))) { GaltonSceneBuilder.RepairIds(); Refresh(); }
+        if (GUILayout.Button("Sync All", EditorStyles.toolbarButton, GUILayout.Width(68))) { GaltonSceneBuilder.Sync(); Refresh(); }
+        if (GUILayout.Button("Save", EditorStyles.toolbarButton, GUILayout.Width(48))) AssetDatabase.SaveAssets();
+        EditorGUILayout.EndHorizontal();
     }
 
-    private void DrawSettings()
+    private Object[] CurrentCatalog() => tab switch
     {
-        EditorGUILayout.LabelField("Resources/BouncyBallySettings.asset", EditorStyles.boldLabel);
-        if (settings == null)
+        Tab.Balls => balls, Tab.Skills or Tab.Tree => skills, Tab.Pins => pins, Tab.Effects => effects,
+        Tab.Goals => goals, Tab.Gachas => gachas, Tab.Rewards => rewards, _ => Array.Empty<Object>()
+    };
+
+    private string CurrentFolder() => tab switch
+    {
+        Tab.Balls => "Assets/Balls", Tab.Skills or Tab.Tree => "Assets/Skills", Tab.Pins => "Assets/Modifiers",
+        Tab.Effects => "Assets/Effects", Tab.Goals => "Assets/Goals", Tab.Gachas => "Assets/Gacha", Tab.Rewards => "Assets/Rewards", _ => "Assets"
+    };
+
+    private void DrawSplitAssetTab()
+    {
+        EditorGUILayout.BeginHorizontal();
+        EditorGUILayout.BeginVertical(GUILayout.Width(275));
+        EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+        search = GUILayout.TextField(search, EditorStyles.toolbarSearchField);
+        if (GUILayout.Button("x", EditorStyles.toolbarButton, GUILayout.Width(20))) search = "";
+        EditorGUILayout.EndHorizontal();
+        if (tab == Tab.Skills) DrawBranchPopup();
+        EditorGUILayout.BeginHorizontal();
+        if (GUILayout.Button("+ Create")) CreateCurrentAsset();
+        GUI.enabled = selected != null;
+        if (GUILayout.Button("Duplicate", GUILayout.Width(72))) DuplicateSelected();
+        if (GUILayout.Button("Delete", GUILayout.Width(56)) && EditorUtility.DisplayDialog("Delete Asset", $"Delete '{selected.name}' and clean all references?", "Delete", "Cancel"))
+        { GaltonSceneBuilder.DeleteAsset(selected); selected = null; Refresh(); }
+        GUI.enabled = true;
+        EditorGUILayout.EndHorizontal();
+
+        listScroll = EditorGUILayout.BeginScrollView(listScroll);
+        foreach (Object item in CurrentCatalog())
         {
-            EditorGUILayout.HelpBox("Create the runtime settings asset, then sync the catalogs.", MessageType.Info);
-            if (GUILayout.Button("Create settings and sync catalogs")) SyncCatalogs();
-            return;
+            if (!MatchesFilter(item)) continue;
+            Rect r = EditorGUILayout.BeginHorizontal(item == selected ? EditorStyles.selectionRect : EditorStyles.helpBox);
+            EditorGUI.DrawRect(new Rect(r.x + 2, r.y + 3, 5, r.height - 6), AccentOf(item));
+            GUILayout.Space(8);
+            if (GUILayout.Button($"{LabelOf(item)}\n<size=10><color=#9aa4b2>{SubtitleOf(item)}</color></size>", RichLabelStyle(), GUILayout.ExpandWidth(true))) selected = item;
+            EditorGUILayout.EndHorizontal();
         }
-        using (var scroll = new EditorGUILayout.ScrollViewScope(inspectorScroll))
-        {
-            inspectorScroll = scroll.scrollPosition;
-            DrawSerializedInspector(settings);
-        }
-        EditorGUILayout.HelpBox("Edit balance here. Rewards are assigned inside gachas.", MessageType.Info);
+        EditorGUILayout.EndScrollView();
+        EditorGUILayout.EndVertical();
+
+        EditorGUILayout.BeginVertical();
+        DrawInspectorPanel(selected);
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.EndHorizontal();
     }
 
-    private void DrawAssets(Catalog catalog)
+    private void DrawBranchPopup()
     {
-        if (catalog == null) return;
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            newName = EditorGUILayout.TextField("New name", newName);
-            if (GUILayout.Button("Create " + Singular(Tabs[tab]), GUILayout.Width(145))) CreateAsset(catalog.Type, false);
-            using (new EditorGUI.DisabledScope(selected == null || selected.GetType() != catalog.Type))
-            {
-                if (GUILayout.Button("Duplicate", GUILayout.Width(85))) CreateAsset(catalog.Type, true);
-                if (GUILayout.Button("Delete", GUILayout.Width(70))) DeleteSelected();
-            }
-        }
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            using (new EditorGUILayout.VerticalScope(GUILayout.Width(235)))
-            {
-                search = EditorGUILayout.TextField("Search", search);
-                using (var scroll = new EditorGUILayout.ScrollViewScope(listScroll))
-                {
-                    listScroll = scroll.scrollPosition;
-                    Object[] assets = FindAssets(catalog.Type);
-                    foreach (Object asset in assets)
-                    {
-                        string label = AssetTitle(asset);
-                        if (!string.IsNullOrEmpty(search) && (label + " " + asset.name).IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                        if (GUILayout.Toggle(selected == asset, new GUIContent(label, AssetDatabase.GetAssetPath(asset)), "Button")) Select(asset);
-                    }
-                    if (assets.Length == 0) EditorGUILayout.HelpBox("No assets yet. Use Create.", MessageType.Info);
-                }
-            }
-            using (var scroll = new EditorGUILayout.ScrollViewScope(inspectorScroll))
-            {
-                inspectorScroll = scroll.scrollPosition;
-                if (selected == null || selected.GetType() != catalog.Type)
-                    EditorGUILayout.HelpBox("Select an asset to edit all its fields.", MessageType.Info);
-                else
-                {
-                    DrawAssetHeader(selected);
-                    DrawSerializedInspector(selected);
-                    DrawOptionalScript(selected);
-                }
-            }
-        }
-        EditorGUILayout.HelpBox("Sync catalogs after adding assets. Built-in effects and balance need no scripts.", MessageType.Info);
+        string[] names = new string[balls.Length + 2];
+        names[0] = "All Branches"; names[1] = "Core";
+        for (int i = 0; i < balls.Length; i++) names[i + 2] = balls[i].Title;
+        branchFilter = EditorGUILayout.Popup("Branch", Mathf.Clamp(branchFilter, 0, names.Length - 1), names);
     }
 
-    private void DeleteSelected()
+    private bool MatchesFilter(Object item)
     {
-        FinishDrag();
-        Object target = selected;
-        if (!GaltonAssetDeletion.Delete(target)) return;
-        selected = null;
-        connectChild = null;
+        if (item == null) return false;
+        if (item is SkillDefinition sk && branchFilter > 0)
+        {
+            if (branchFilter == 1 && sk.SectionBall != null) return false;
+            if (branchFilter >= 2 && branchFilter - 2 < balls.Length && sk.SectionBall != balls[branchFilter - 2]) return false;
+        }
+        return string.IsNullOrWhiteSpace(search) || LabelOf(item).IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0 || item.name.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private void DrawInspectorPanel(Object target)
+    {
+        if (target == null) { EditorGUILayout.HelpBox("Select or create an asset from the left panel.", MessageType.Info); return; }
+        EditorGUILayout.BeginHorizontal(EditorStyles.helpBox);
+        EditorGUILayout.LabelField(LabelOf(target), EditorStyles.boldLabel);
+        if (target is SkillDefinition sk)
+        {
+            if (GUILayout.Button("+ Child Skill", GUILayout.Width(92))) CreateSkill(sk, sk.Position + new Vector2(0f, 0.08f));
+            if (GUILayout.Button("Open in Tree", GUILayout.Width(92))) { tab = Tab.Tree; selected = sk; FocusNode(sk); }
+        }
+        else if (target is GachaDefinition gacha && GUILayout.Button("+ New Reward", GUILayout.Width(96))) CreateRewardForGacha(gacha);
+        if (GUILayout.Button("Ping", GUILayout.Width(48))) EditorGUIUtility.PingObject(target);
+        EditorGUILayout.EndHorizontal();
+
+        inspectorScroll = EditorGUILayout.BeginScrollView(inspectorScroll);
+        Editor.CreateCachedEditor(target, null, ref cachedEditor);
+        cachedEditor?.OnInspectorGUI();
+        EditorGUILayout.EndScrollView();
+    }
+
+    private void CreateCurrentAsset()
+    {
+        if (tab == Tab.Balls) CreateBall();
+        else if (tab == Tab.Skills) CreateSkill(null, new Vector2(0.5f, 0.5f));
+        else selected = tab switch
+        {
+            Tab.Pins => CreateAsset<PinModifierDefinition>("New Pin Modifier", m => { m.id = NewId(); m.title = m.name; }),
+            Tab.Effects => CreateAsset<BatchEffectDefinition>("New Batch Effect", e => { e.id = NewId(); e.title = e.name; }),
+            Tab.Goals => CreateAsset<ChallengeDefinition>("New Goal", c => { c.id = NewId(); c.title = c.name; }),
+            Tab.Gachas => CreateAsset<GachaDefinition>("New Gacha", g => { g.id = NewId(); g.title = g.name; }),
+            Tab.Rewards => CreateAsset<RewardDefinition>("New Reward", r => { r.id = NewId(); r.title = r.name; }),
+            _ => selected
+        };
+        GaltonSceneBuilder.Sync();
         Refresh();
-        ShowNotification(new GUIContent("Asset and scene links removed"));
     }
 
-    private static string AssetTitle(Object asset)
+    private void CreateBall()
     {
-        if (asset == null) return "Missing";
-        SerializedProperty title = new SerializedObject(asset).FindProperty("title");
-        return title != null && !string.IsNullOrWhiteSpace(title.stringValue) ? title.stringValue : asset.name;
-    }
-
-    private void Select(Object asset)
-    {
-        if (selected == asset) return;
-        selected = asset;
-        inspectorScroll = Vector2.zero;
-        Selection.activeObject = asset;
-        Repaint();
-    }
-
-    private static void DrawAssetHeader(Object asset)
-    {
-        using (new EditorGUILayout.HorizontalScope())
+        selected = CreateAsset<BallDefinition>("New Ball", b =>
         {
-            EditorGUILayout.LabelField(AssetTitle(asset), EditorStyles.boldLabel);
-            if (GUILayout.Button("Ping", GUILayout.Width(50))) EditorGUIUtility.PingObject(asset);
-        }
-        EditorGUILayout.LabelField(AssetDatabase.GetAssetPath(asset), EditorStyles.miniLabel);
-    }
-
-    // SerializedObject expone también los campos privados y conserva Undo del inspector.
-    private void DrawSerializedInspector(Object asset)
-    {
-        var data = new SerializedObject(asset);
-        data.Update();
-        SerializedProperty property = data.GetIterator();
-        bool enter = true;
-        while (property.NextVisible(enter))
-        {
-            enter = false;
-            using (new EditorGUI.DisabledScope(property.name == "m_Script" || property.name == "id"))
+            BallController basePrefab = AssetDatabase.LoadAssetAtPath<BallController>("Assets/Prefab/Basic.prefab") ?? balls.Select(x => x.Prefab).FirstOrDefault(p => p != null);
+            BallController cloned = null;
+            if (basePrefab != null)
             {
-                if (asset is SkillDefinition skill && property.name == "prerequisite")
-                {
-                    SkillDefinition previous = property.objectReferenceValue as SkillDefinition;
-                    EditorGUILayout.PropertyField(property, true);
-                    SkillDefinition candidate = property.objectReferenceValue as SkillDefinition;
-                    if (candidate != previous)
-                    {
-                        data.FindProperty("prerequisiteLevel").intValue = candidate == null ? 1 :
-                            Mathf.Clamp(data.FindProperty("prerequisiteLevel").intValue, 1, candidate.MaxLevel);
-                    }
-                }
-                else EditorGUILayout.PropertyField(property, true);
+                string prefabPath = AssetDatabase.GenerateUniqueAssetPath($"Assets/Prefab/{b.name}.prefab");
+                if (AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(basePrefab), prefabPath)) cloned = AssetDatabase.LoadAssetAtPath<BallController>(prefabPath);
             }
-        }
-        if (data.ApplyModifiedProperties()) Repaint();
-        SerializedProperty id = data.FindProperty("id");
-        if (id != null && id.propertyType == SerializedPropertyType.String)
+            var so = new SerializedObject(b);
+            so.FindProperty("title").stringValue = b.name;
+            so.FindProperty("symbol").stringValue = b.name.Substring(0, 1).ToUpperInvariant();
+            if (cloned != null) so.FindProperty("prefab").objectReferenceValue = cloned;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        });
+    }
+
+    private void CreateSkill(SkillDefinition parent, Vector2 pos)
+    {
+        selected = CreateAsset<SkillDefinition>(parent != null ? $"{parent.Title} Upgrade" : "New Skill", s =>
         {
-            EditorGUILayout.LabelField("Permanent ID. Duplicate creates a new ID.", EditorStyles.miniLabel);
-            bool invalid = string.IsNullOrWhiteSpace(id.stringValue) || Catalogs.Any(catalog => FindAssets(catalog.Type).Any(other => {
-                if (other == asset) return false;
-                SerializedProperty otherId = new SerializedObject(other).FindProperty("id");
-                return otherId != null && otherId.propertyType == SerializedPropertyType.String && otherId.stringValue == id.stringValue;
-            }));
-            if (invalid && GUILayout.Button("Repair missing or duplicate ID"))
+            var so = new SerializedObject(s);
+            so.FindProperty("title").stringValue = s.name;
+            so.FindProperty("prerequisite").objectReferenceValue = parent;
+            so.FindProperty("position").vector2Value = ClampNorm(pos);
+            if (parent != null)
             {
-                data.Update();
-                data.FindProperty("id").stringValue = NewUniqueId();
-                data.ApplyModifiedProperties();
+                so.FindProperty("firstCost").floatValue = Mathf.Round((float)parent.CostAt(0) * 2.5f);
+                if (parent.SectionBall != null) { SerializedProperty tb = so.FindProperty("targetBalls"); tb.arraySize = 1; tb.GetArrayElementAtIndex(0).objectReferenceValue = parent.SectionBall; }
             }
-        }
-    }
-
-    private static void DrawOptionalScript(Object asset)
-    {
-        if (!(asset is BallDefinition) && !(asset is SkillDefinition)) return;
-        EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Optional custom behavior", EditorStyles.boldLabel);
-        if (asset is BallDefinition ball && ball.CustomBehavior != null)
-        {
-            var editor = UnityEditor.Editor.CreateEditor(ball.CustomBehavior);
-            editor.OnInspectorGUI();
-            Object.DestroyImmediate(editor);
-        }
-
-        using (new EditorGUI.DisabledScope(GaltonScriptTemplates.HasPending))
-            if (GUILayout.Button(asset is BallDefinition ? "Create custom ball script" : "Create custom skill script"))
-                GaltonScriptTemplates.Generate(asset, asset is BallDefinition);
-    }
-
-    private void CreateAsset(Type type, bool duplicate)
-    {
-        Object source = duplicate ? selected : null;
-        if (duplicate && (source == null || source.GetType() != type)) return;
-        string title = duplicate ? AssetTitle(source) + " Copy" : (string.IsNullOrWhiteSpace(newName) ? "New " + type.Name : newName.Trim());
-        string safeName = string.Concat(title.Select(c => Path.GetInvalidFileNameChars().Contains(c) || c == '/' || c == '\\' ? '_' : c));
-        string path = EditorUtility.SaveFilePanelInProject(duplicate ? "Duplicate asset" : "Create asset", safeName, "asset", "Choose a new asset path.");
-        if (string.IsNullOrEmpty(path)) return;
-        path = AssetDatabase.GenerateUniqueAssetPath(path);
-        BallController template = null;
-        if (type == typeof(BallDefinition))
-        {
-            template = duplicate ? (source as BallDefinition).Prefab : FindBasicPrefab();
-            if (template == null || template.GetComponent<BallBase>() == null || string.IsNullOrEmpty(AssetDatabase.GetAssetPath(template)))
-            {
-                EditorUtility.DisplayDialog("Missing Basic prefab", "A ball needs a saved Basic prefab with BallController and BallBase. Repair Basic Ball first.", "OK");
-                return;
-            }
-        }
-        ScriptableObject asset = null;
-        string prefabPath = null;
-        bool assetCreated = false;
-        try
-        {
-            asset = duplicate ? Instantiate((ScriptableObject)source) : ScriptableObject.CreateInstance(type);
-            asset.name = Path.GetFileNameWithoutExtension(path);
-            var data = new SerializedObject(asset);
-            SerializedProperty titleField = data.FindProperty("title");
-            if (titleField != null) titleField.stringValue = title;
-            SerializedProperty id = data.FindProperty("id");
-            if (id != null && id.propertyType == SerializedPropertyType.String) id.stringValue = NewUniqueId();
-            if (template != null)
-            {
-                prefabPath = AssetDatabase.GenerateUniqueAssetPath(Path.ChangeExtension(path, "prefab"));
-                if (!AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(template), prefabPath)) throw new InvalidOperationException("Could not clone the ball prefab.");
-                GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-                BallController controller = prefab != null ? prefab.GetComponent<BallController>() : null;
-                if (controller == null || controller.GetComponent<BallBase>() == null) throw new InvalidOperationException("The cloned prefab is missing BallController or BallBase.");
-                data.FindProperty("prefab").objectReferenceValue = controller;
-                if (!duplicate)
-                {
-                    data.FindProperty("symbol").stringValue = title.Substring(0, 1).ToUpperInvariant();
-                    data.FindProperty("description").stringValue = "Configure this ball's statistics and unlock rule.";
-                }
-            }
-            data.ApplyModifiedPropertiesWithoutUndo();
-            AssetDatabase.CreateAsset(asset, path);
-            assetCreated = true;
-            AssetDatabase.SaveAssets();
-            Refresh();
-            Select(asset);
-            if (!SyncCatalogs())
-            {
-                ShowNotification(new GUIContent("Asset created; catalog sync blocked until scene choices are complete"));
-                return;
-            }
-            if (asset is SkillDefinition skill) GaltonSceneBuilder.CreateSkillNode(skill);
-            if (asset is ChallengeDefinition || asset is GachaDefinition)
-                EditorUtility.DisplayDialog("Scene view required", "The asset was added to the catalog. Create and assign a complete ProgressionUI " +
-                    (asset is ChallengeDefinition ? "goal row" : "gacha row") + " in the scene; catalog registration alone does not create a view.", "OK");
-        }
-        catch (Exception exception)
-        {
-            if (assetCreated) AssetDatabase.DeleteAsset(path);
-            else if (asset != null) DestroyImmediate(asset);
-            if (!string.IsNullOrEmpty(prefabPath)) AssetDatabase.DeleteAsset(prefabPath);
-            Debug.LogException(exception);
-            EditorUtility.DisplayDialog("Asset creation failed", exception.Message, "OK");
-        }
-    }
-
-    private BallController FindBasicPrefab()
-    {
-        // Basic tiene prioridad explícita; una bola nueva no copia la selección actual.
-        BallDefinition basic = FindAssets(typeof(BallDefinition)).Cast<BallDefinition>().FirstOrDefault(ball =>
-            ball.Prefab != null && (string.Equals(ball.name, "Basic Ball", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(AssetTitle(ball), "Basic", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(AssetTitle(ball), "Basic Ball", StringComparison.OrdinalIgnoreCase)));
-        if (basic != null) return basic.Prefab;
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" }).OrderBy(value => value, StringComparer.Ordinal))
-        {
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
-            if (prefab != null && (prefab.name == "Basic" || prefab.name == "Basic Ball" || prefab.name == "Ball") &&
-                prefab.GetComponent<BallBase>() != null && prefab.GetComponent<BallController>() != null) return prefab.GetComponent<BallController>();
-        }
-        return null;
-    }
-
-    private string NewUniqueId()
-    {
-        var ids = new HashSet<string>(StringComparer.Ordinal);
-        foreach (Catalog catalog in Catalogs)
-            foreach (Object asset in FindAssets(catalog.Type))
-            {
-                SerializedProperty id = new SerializedObject(asset).FindProperty("id");
-                if (id != null && id.propertyType == SerializedPropertyType.String) ids.Add(id.stringValue);
-            }
-        string value;
-        do { value = Guid.NewGuid().ToString("N"); } while (ids.Contains(value));
-        return value;
-    }
-
-    private bool EnsureSettings()
-    {
-        if (settings != null) return true;
-        if (AssetDatabase.LoadMainAssetAtPath(SettingsPath) != null)
-        {
-            EditorUtility.DisplayDialog("Invalid settings asset", SettingsPath + " is occupied by another asset type.", "OK");
-            return false;
-        }
-        if (!AssetDatabase.IsValidFolder("Assets/Resources")) AssetDatabase.CreateFolder("Assets", "Resources");
-        settings = ScriptableObject.CreateInstance<BouncyBallySettings>();
-        AssetDatabase.CreateAsset(settings, SettingsPath);
-        return true;
-    }
-
-    private bool SyncCatalogs()
-    {
+            so.ApplyModifiedPropertiesWithoutUndo();
+        });
+        GaltonSceneBuilder.Sync();
         Refresh();
-        if (!EnsureSettings()) return false;
-        BallDefinition[] balls = FindAssets(typeof(BallDefinition)).Cast<BallDefinition>().ToArray();
-        GaltonSceneBuilder.CreateMissingBallChoices(balls);
-
-        var data = new SerializedObject(settings);
-        data.Update();
-        // Todos los arrays de referencias, incluidos futuros catálogos del modelo.
-        SerializedProperty property = data.GetIterator();
-        bool enter = true;
-        while (property.NextVisible(enter))
-        {
-            enter = false;
-            if (!property.isArray || property.propertyType == SerializedPropertyType.String) continue;
-            Type type = CatalogType(property);
-            if (type == null) continue;
-            Object[] assets = FindAssets(type);
-            property.arraySize = assets.Length;
-            for (int i = 0; i < assets.Length; i++) property.GetArrayElementAtIndex(i).objectReferenceValue = assets[i];
-        }
-        data.ApplyModifiedProperties();
-        EditorUtility.SetDirty(settings);
-        AssetDatabase.SaveAssets();
-        ShowNotification(new GUIContent("Catalogs synced"));
-        return true;
     }
 
-    private static Type CatalogType(SerializedProperty array)
+    private void CreateRewardForGacha(GachaDefinition gacha)
     {
-        Catalog known = Catalogs.FirstOrDefault(catalog => catalog.Field == array.name);
-        if (known != null) return known.Type;
-        return TypeCache.GetTypesDerivedFrom<ScriptableObject>().FirstOrDefault(type =>
-            array.arrayElementType == "PPtr<$" + type.Name + ">" || array.arrayElementType == "PPtr<" + type.Name + ">");
+        RewardDefinition reward = CreateAsset<RewardDefinition>($"{gacha.title} Reward", r => { r.id = NewId(); r.title = r.name; });
+        Undo.RecordObject(gacha, "Add Reward");
+        gacha.rewards = (gacha.rewards ?? Array.Empty<RewardDefinition>()).Append(reward).ToArray();
+        EditorUtility.SetDirty(gacha);
+        GaltonSceneBuilder.Sync();
+        Refresh();
     }
 
-    private Object[] Registered(Type type)
+    private void DuplicateSelected()
     {
-        Catalog catalog = Catalogs.FirstOrDefault(item => item.Type == type);
-        if (settings == null || catalog == null) return Array.Empty<Object>();
-        SerializedProperty array = new SerializedObject(settings).FindProperty(catalog.Field);
-        if (array == null || !array.isArray) return Array.Empty<Object>();
-        return Enumerable.Range(0, array.arraySize).Select(i => array.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+        string src = AssetDatabase.GetAssetPath(selected);
+        if (string.IsNullOrEmpty(src)) return;
+        string dst = AssetDatabase.GenerateUniqueAssetPath(src);
+        if (!AssetDatabase.CopyAsset(src, dst)) return;
+        Object copy = AssetDatabase.LoadAssetAtPath<Object>(dst);
+        if (copy is PinModifierDefinition p) p.id = NewId();
+        else if (copy is ChallengeDefinition c) c.id = NewId();
+        else if (copy is GachaDefinition g) g.id = NewId();
+        else if (copy is RewardDefinition r) r.id = NewId();
+        else if (copy is BatchEffectDefinition e) e.id = NewId();
+        if (copy != null) EditorUtility.SetDirty(copy);
+        selected = copy; GaltonSceneBuilder.Sync(); Refresh();
     }
 
-    private List<Node> ReadNodes()
+    private T CreateAsset<T>(string baseName, Action<T> setup) where T : ScriptableObject
     {
-        var nodes = new List<Node>();
-        foreach (SkillDefinition skill in Registered(typeof(SkillDefinition)).OfType<SkillDefinition>().Distinct())
-        {
-            var data = new SerializedObject(skill);
-            SerializedProperty targets = data.FindProperty("targetBalls");
-            BallDefinition[] balls = Enumerable.Range(0, targets.arraySize).Select(i => targets.GetArrayElementAtIndex(i).objectReferenceValue as BallDefinition).ToArray();
-            nodes.Add(new Node {
-                Asset = skill, Key = StableKey(skill), Title = data.FindProperty("title").stringValue,
-                Position = data.FindProperty("position").vector2Value,
-                Prerequisite = data.FindProperty("prerequisite").objectReferenceValue as SkillDefinition,
-                Targets = balls,
-                TargetKey = balls.Length == 0 ? "0:Global" : "1:" + string.Join("|", balls.Select(ball => StableKey(ball)).Distinct().OrderBy(key => key, StringComparer.Ordinal)),
-                Levels = skill.MaxLevel
-            });
-        }
-        return nodes.OrderBy(node => node.Key, StringComparer.Ordinal).ToList();
+        string folder = CurrentFolder();
+        Directory.CreateDirectory(folder);
+        string path = AssetDatabase.GenerateUniqueAssetPath($"{folder}/{baseName}.asset");
+        T asset = CreateInstance<T>();
+        asset.name = Path.GetFileNameWithoutExtension(path);
+        AssetDatabase.CreateAsset(asset, path);
+        setup?.Invoke(asset);
+        EditorUtility.SetDirty(asset); AssetDatabase.SaveAssets();
+        return asset;
     }
 
-    private static string StableKey(Object asset)
+    private void DrawTreeTab()
     {
-        if (asset == null) return "Missing";
-        SerializedProperty id = new SerializedObject(asset).FindProperty("id");
-        string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
-        return id != null && !string.IsNullOrWhiteSpace(id.stringValue) ? id.stringValue + ":" + guid : guid;
+        EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+        DrawBranchPopup();
+        search = GUILayout.TextField(search, EditorStyles.toolbarSearchField, GUILayout.Width(130));
+        treeZoom = GUILayout.HorizontalSlider(treeZoom, 0.35f, 2.2f, GUILayout.Width(85));
+        if (GUILayout.Button("Fit", EditorStyles.toolbarButton, GUILayout.Width(34))) { treeZoom = 1f; treePan = new Vector2(30, 30); }
+        if (GUILayout.Button("Focus", EditorStyles.toolbarButton, GUILayout.Width(46)) && selected is SkillDefinition fs) FocusNode(fs);
+        snapGrid = GUILayout.Toggle(snapGrid, "Snap 2.5%", EditorStyles.toolbarButton, GUILayout.Width(68));
+        if (GUILayout.Button("+ Root", EditorStyles.toolbarButton, GUILayout.Width(52))) CreateSkill(null, new Vector2(0.5f, 0.25f));
+        GUI.enabled = selected is SkillDefinition;
+        if (GUILayout.Button("+ Child", EditorStyles.toolbarButton, GUILayout.Width(52)) && selected is SkillDefinition ps) CreateSkill(ps, ps.Position + new Vector2(0f, 0.08f));
+        if (GUILayout.Button(pickingPrereq ? "Cancel Pick" : "Pick Prereq", EditorStyles.toolbarButton, GUILayout.Width(80))) pickingPrereq = !pickingPrereq;
+        if (GUILayout.Button("Clear Prereq", EditorStyles.toolbarButton, GUILayout.Width(80)) && selected is SkillDefinition cs) SetPrerequisite(cs, null);
+        GUI.enabled = true;
+        EditorGUILayout.EndHorizontal();
+
+        Rect canvas = GUILayoutUtility.GetRect(10, 10000, 10, 10000, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
+        EditorGUI.DrawRect(canvas, new Color(0.08f, 0.1f, 0.14f));
+        GUI.BeginClip(canvas);
+        Vector2 worldSize = new Vector2(1800, 1000) * treeZoom;
+        DrawTreeGrid(worldSize);
+        DrawTreeEdges(worldSize);
+        HandleTreeEvents(new Rect(0, 0, canvas.width, canvas.height), worldSize);
+        DrawTreeNodes(worldSize);
+        GUI.EndClip();
+
+        if (selected is SkillDefinition selSkill) DrawSelectedSkillBar(selSkill);
     }
 
-    private Vector2 GraphSize()
+    private Vector2 ToCanvas(Vector2 norm, Vector2 worldSize) => treePan + new Vector2(norm.x * worldSize.x, (1f - norm.y) * worldSize.y);
+    private Vector2 ToNorm(Vector2 pos, Vector2 worldSize) => ClampNorm(new Vector2((pos.x - treePan.x) / Mathf.Max(1f, worldSize.x), 1f - (pos.y - treePan.y) / Mathf.Max(1f, worldSize.y)));
+    private static Vector2 ClampNorm(Vector2 p) => new Vector2(Mathf.Clamp(p.x, 0.02f, 0.98f), Mathf.Clamp(p.y, 0.02f, 0.98f));
+    private void FocusNode(SkillDefinition s) { Vector2 ws = new Vector2(1800, 1000) * treeZoom; treePan = new Vector2(position.width * 0.45f - s.Position.x * ws.x, position.height * 0.35f - (1f - s.Position.y) * ws.y); }
+
+    private void DrawTreeGrid(Vector2 worldSize)
     {
-        Vector2 size = settings != null ? new SerializedObject(settings).FindProperty("graphSize").vector2Value : new Vector2(4000, 2800);
-        return new Vector2(Finite(size.x) ? Mathf.Max(400, size.x) : 4000, Finite(size.y) ? Mathf.Max(300, size.y) : 2800);
+        Handles.BeginGUI(); Handles.color = new Color(1f, 1f, 1f, 0.06f);
+        for (int i = 0; i <= 10; i++) { float t = i * 0.1f; Handles.DrawLine(ToCanvas(new Vector2(t, 0), worldSize), ToCanvas(new Vector2(t, 1), worldSize)); Handles.DrawLine(ToCanvas(new Vector2(0, t), worldSize), ToCanvas(new Vector2(1, t), worldSize)); }
+        Handles.EndGUI();
     }
 
-    private float NodeSize()
+    private void DrawTreeEdges(Vector2 worldSize)
     {
-        float size = settings != null ? new SerializedObject(settings).FindProperty("nodeSize").floatValue : 170;
-        return Finite(size) ? Mathf.Clamp(size, 80, 500) : 170;
-    }
-
-    private void ZoomLimits(out float minimum, out float maximum)
-    {
-        var data = settings != null ? new SerializedObject(settings) : null;
-        float low = data != null ? data.FindProperty("minimumZoom").floatValue : .22f;
-        float high = data != null ? data.FindProperty("maximumZoom").floatValue : 2f;
-        minimum = Finite(low) ? Mathf.Clamp(low, .05f, 1f) : .22f;
-        maximum = Finite(high) ? Mathf.Clamp(high, Mathf.Max(1f, minimum), 4f) : 2f;
-    }
-
-    private void DrawTree()
-    {
-        if (settings == null)
-        {
-            EditorGUILayout.HelpBox("Sync catalogs to create settings and load all skills.", MessageType.Info);
-            return;
-        }
-        List<Node> nodes = ReadNodes();
-        ZoomLimits(out float minimum, out float maximum);
-        zoom = Mathf.Clamp(Finite(zoom) ? zoom : .75f, minimum, maximum);
-        bool fit = false;
-        using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
-        {
-            GUILayout.Label(nodes.Count + " skills", GUILayout.Width(70));
-            if (GUILayout.Button("Auto Layout", EditorStyles.toolbarButton, GUILayout.Width(90)))
-            {
-                FinishDrag();
-                AutoLayout(nodes);
-                nodes = ReadNodes();
-                fit = true;
-            }
-            if (GUILayout.Button("Fit", EditorStyles.toolbarButton, GUILayout.Width(40))) fit = true;
-            zoom = EditorGUILayout.Slider("Zoom", zoom, minimum, maximum, GUILayout.MinWidth(190), GUILayout.MaxWidth(320));
-            snap = GUILayout.Toggle(snap, "Snap 5%", GUILayout.Width(85));
-            GUILayout.FlexibleSpace();
-        }
-        if (connectChild != null)
-        {
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                EditorGUILayout.HelpBox("Click a prerequisite for " + AssetTitle(connectChild) + ". Escape cancels.", MessageType.Info);
-                if (GUILayout.Button("Cancel", GUILayout.Width(60))) connectChild = null;
-            }
-        }
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            using (new EditorGUILayout.VerticalScope(GUILayout.ExpandWidth(true)))
-            {
-                Rect view = GUILayoutUtility.GetRect(300, 300, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
-                DrawGraph(view, nodes, minimum, maximum, fit);
-            }
-            using (new EditorGUILayout.VerticalScope(GUILayout.Width(300)))
-            using (var scroll = new EditorGUILayout.ScrollViewScope(inspectorScroll))
-            {
-                inspectorScroll = scroll.scrollPosition;
-                if (selected is SkillDefinition skill && nodes.Any(node => node.Asset == skill))
-                {
-                    DrawAssetHeader(skill);
-                    if (GUILayout.Button("Pick prerequisite in graph")) connectChild = skill;
-                    if (GUILayout.Button("Clear prerequisite")) SetPrerequisite(skill, null);
-                    if (GUILayout.Button("Delete skill")) { DeleteSelected(); GUIUtility.ExitGUI(); }
-                    DrawSerializedInspector(skill);
-                    DrawOptionalScript(skill);
-                }
-                else EditorGUILayout.HelpBox("Select a skill. Drag to move; scroll to zoom. All targets share this graph.", MessageType.Info);
-            }
-        }
-        if (nodes.Count == 0) EditorGUILayout.HelpBox("Create skills, then sync catalogs.", MessageType.Info);
-    }
-
-    private void DrawGraph(Rect view, List<Node> nodes, float minimum, float maximum, bool fit)
-    {
-        Vector2 size = GraphSize();
-        float nodeSize = NodeSize(), padding = nodeSize * .6f + 24;
-        Vector2 extent = size + Vector2.one * padding * 2;
-        Event e = Event.current;
-        bool pointerInView = view.Contains(e.mousePosition) && e.mousePosition.x < view.xMax - 16 && e.mousePosition.y < view.yMax - 16;
-        if (fit)
-        {
-            zoom = Mathf.Clamp(Mathf.Min(Mathf.Max(1, view.width - 20) / extent.x, Mathf.Max(1, view.height - 20) / extent.y), minimum, maximum);
-            graphScroll = Vector2.zero;
-        }
-        if (GUI.enabled && e.type == EventType.ScrollWheel && pointerInView)
-        {
-            Vector2 anchor = e.mousePosition - view.position;
-            float oldZoom = zoom;
-            zoom = Mathf.Clamp(zoom * Mathf.Exp(-e.delta.y * .06f), minimum, maximum);
-            graphScroll = Vector2.Max(Vector2.zero, (graphScroll + anchor) * (zoom / oldZoom) - anchor);
-            e.Use();
-            Repaint();
-        }
-        if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
-        {
-            connectChild = null;
-            FinishDrag();
-            e.Use();
-        }
-        Rect content = new Rect(Vector2.zero, extent * zoom);
-        int control = GUIUtility.GetControlID(FocusType.Passive);
-        graphScroll = GUI.BeginScrollView(view, graphScroll, content);
-        EditorGUI.DrawRect(content, new Color(.075f, .085f, .105f));
-        var lookup = nodes.ToDictionary(node => node.Asset);
         Handles.BeginGUI();
-        foreach (Node node in nodes)
+        foreach (SkillDefinition s in skills)
         {
-            if (node.Prerequisite == null || !lookup.TryGetValue(node.Prerequisite, out Node parent)) continue;
-            Vector2 a = GraphPoint(parent.Position, size, padding) + Vector2.up * nodeSize * .23f * zoom;
-            Vector2 b = GraphPoint(node.Position, size, padding) - Vector2.up * nodeSize * .23f * zoom;
-            Color color = HasCycle(node.Asset, node.Prerequisite) ? new Color(1, .3f, .3f) : new Color(.4f, .7f, .6f);
-            float bend = Mathf.Max(30 * zoom, Mathf.Abs(b.y - a.y) * .45f);
-            Handles.DrawBezier(a, b, a + Vector2.up * bend, b - Vector2.up * bend, color, null, 2);
-            Vector3 tip = b;
-            Handles.color = color;
-            Handles.DrawAAPolyLine(2, tip + new Vector3(-5, -8) * zoom, tip, tip + new Vector3(5, -8) * zoom);
+            if (s.Prerequisite == null || !MatchesFilter(s)) continue;
+            bool hi = s == selected || s.Prerequisite == selected;
+            Handles.color = hi ? GaltonTheme.Gold : new Color(0.55f, 0.7f, 0.9f, 0.55f);
+            Handles.DrawAAPolyLine(hi ? 3.5f : 2f, ToCanvas(s.Prerequisite.Position, worldSize), ToCanvas(s.Position, worldSize));
         }
         Handles.EndGUI();
-        if (nodeStyle == null) nodeStyle = new GUIStyle(EditorStyles.whiteLabel) { alignment = TextAnchor.MiddleCenter, wordWrap = true };
-        nodeStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(12 * zoom), 7, 24);
-        foreach (Node node in nodes)
+    }
+
+    private void DrawTreeNodes(Vector2 worldSize)
+    {
+        float w = Mathf.Clamp(116f * treeZoom, 64f, 170f), h = Mathf.Clamp(52f * treeZoom, 32f, 76f);
+        foreach (SkillDefinition s in skills)
         {
-            Rect rect = NodeRect(node, size, padding, nodeSize);
-            EditorGUI.DrawRect(rect, selected == node.Asset ? new Color(.22f, .44f, .36f) : new Color(.16f, .20f, .25f));
-            string targets = node.Targets.Length == 0 ? "Global" : string.Join(", ", node.Targets.Select(ball => AssetTitle(ball)));
-            string label = node.Title + "\n" + targets + " · " + node.Levels + " levels";
-            GUI.Label(rect, new GUIContent(label, label + "\n" + AssetDatabase.GetAssetPath(node.Asset)), nodeStyle);
+            if (!MatchesFilter(s)) continue;
+            Vector2 c = ToCanvas(s.Position, worldSize);
+            Rect r = new Rect(c.x - w * 0.5f, c.y - h * 0.5f, w, h);
+            EditorGUI.DrawRect(r, s == selected ? new Color(0.95f, 0.76f, 0.25f) : new Color(0.16f, 0.2f, 0.27f));
+            EditorGUI.DrawRect(new Rect(r.x + 2, r.y + 2, r.width - 4, r.height - 4), new Color(0.11f, 0.14f, 0.19f));
+            EditorGUI.DrawRect(new Rect(r.x + 2, r.y + 2, 5, r.height - 4), AccentOf(s));
+            GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 14, r.height - 8), $"<b>{s.Title}</b>\n<size=10>{GaltonNumbers.Format(s.CostAt(0))} · Lv{s.MaxLevel}</size>", RichLabelStyle());
         }
-        if (GUI.enabled && pointerInView && e.type == EventType.MouseDown && e.button == 0 && GUIUtility.hotControl == 0)
+    }
+
+    private void HandleTreeEvents(Rect canvas, Vector2 worldSize)
+    {
+        Event e = Event.current;
+        if (!canvas.Contains(e.mousePosition) && draggingNode == null && !panning) return;
+        float w = Mathf.Clamp(116f * treeZoom, 64f, 170f), h = Mathf.Clamp(52f * treeZoom, 32f, 76f);
+        if (e.type == EventType.ScrollWheel) { float old = treeZoom; treeZoom = Mathf.Clamp(treeZoom - e.delta.y * 0.04f, 0.35f, 2.2f); treePan = e.mousePosition - (e.mousePosition - treePan) * (treeZoom / old); e.Use(); Repaint(); }
+        else if (e.type == EventType.MouseDown)
         {
-            Node hit = nodes.LastOrDefault(node => NodeRect(node, size, padding, nodeSize).Contains(e.mousePosition));
-            if (hit != null)
+            SkillDefinition hit = skills.LastOrDefault(s => MatchesFilter(s) && new Rect(ToCanvas(s.Position, worldSize) - new Vector2(w * 0.5f, h * 0.5f), new Vector2(w, h)).Contains(e.mousePosition));
+            if (e.button == 0 && hit != null) { if (pickingPrereq && selected is SkillDefinition ch && ch != hit) { SetPrerequisite(ch, hit); pickingPrereq = false; } else { selected = hit; draggingNode = hit; } e.Use(); Repaint(); }
+            else if (e.button == 2 || (e.button == 0 && hit == null)) { panning = true; e.Use(); }
+        }
+        else if (e.type == EventType.MouseDrag)
+        {
+            if (draggingNode != null)
             {
-                if (connectChild != null)
-                {
-                    if (SetPrerequisite(connectChild, hit.Asset)) connectChild = null;
-                }
-                else
-                {
-                    Select(hit.Asset);
-                    dragging = hit.Asset;
-                    dragOffset = e.mousePosition - GraphPoint(hit.Position, size, padding);
-                    dragControl = control;
-                    GUIUtility.hotControl = control;
-                    GUIUtility.keyboardControl = 0;
-                }
-                e.Use();
+                Vector2 n = ToNorm(e.mousePosition, worldSize);
+                if (snapGrid) n = new Vector2(Mathf.Round(n.x / 0.025f) * 0.025f, Mathf.Round(n.y / 0.025f) * 0.025f);
+                Undo.RecordObject(draggingNode, "Move Skill Node");
+                var so = new SerializedObject(draggingNode); so.FindProperty("position").vector2Value = ClampNorm(n); so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(draggingNode); e.Use(); Repaint();
             }
+            else if (panning) { treePan += e.delta; e.Use(); Repaint(); }
         }
-        if (GUI.enabled && dragging != null && GUIUtility.hotControl == dragControl && e.type == EventType.MouseDrag && e.button == 0)
+        else if (e.type == EventType.MouseUp)
         {
-            if (dragUndoGroup < 0)
+            if (draggingNode != null)
             {
-                Undo.IncrementCurrentGroup();
-                dragUndoGroup = Undo.GetCurrentGroup();
-                Undo.SetCurrentGroupName("Move Bouncy Bally skill");
-                Undo.RegisterCompleteObjectUndo(dragging, "Move Bouncy Bally skill");
+                SkillTreeController tc = GaltonSceneBuilder.FindInScene<SkillTreeController>();
+                SkillNodeUI sn = tc != null ? tc.GetComponentsInChildren<SkillNodeUI>(true).FirstOrDefault(n => n.Skill == draggingNode) : null;
+                if (sn != null) GaltonSceneBuilder.SyncNodeRect(sn, draggingNode, settings);
+                draggingNode = null; e.Use();
             }
-            Vector2 point = (e.mousePosition - dragOffset) / zoom - Vector2.one * padding;
-            Vector2 normalized = new Vector2(Mathf.Clamp01(point.x / size.x), Mathf.Clamp01(1 - point.y / size.y));
-            if (snap) normalized = new Vector2(Mathf.Round(normalized.x * 20) / 20, Mathf.Round(normalized.y * 20) / 20);
-            SetPosition(dragging, normalized);
-            e.Use();
-            Repaint();
+            panning = false;
         }
-        if (dragging != null && (e.rawType == EventType.MouseUp || e.type == EventType.Ignore)) FinishDrag();
-        GUI.EndScrollView();
     }
 
-    private Vector2 GraphPoint(Vector2 normalized, Vector2 size, float padding)
+    private void SetPrerequisite(SkillDefinition child, SkillDefinition parent)
     {
-        // Se sanea solo el dibujo; abrir el árbol nunca reescribe posiciones inválidas.
-        float x = Finite(normalized.x) ? Mathf.Clamp01(normalized.x) : .5f;
-        float y = Finite(normalized.y) ? Mathf.Clamp01(normalized.y) : .5f;
-        return new Vector2(padding + x * size.x, padding + (1 - y) * size.y) * zoom;
+        for (SkillDefinition p = parent; p != null; p = p.Prerequisite) if (p == child) { EditorUtility.DisplayDialog("Cycle Detected", "Cannot assign a prerequisite that creates a loop.", "OK"); return; }
+        Undo.RecordObject(child, "Set Prerequisite");
+        var so = new SerializedObject(child); so.FindProperty("prerequisite").objectReferenceValue = parent; so.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(child);
     }
 
-    private Rect NodeRect(Node node, Vector2 size, float padding, float nodeSize)
+    private void DrawSelectedSkillBar(SkillDefinition s)
     {
-        Vector2 point = GraphPoint(node.Position, size, padding), dimensions = new Vector2(nodeSize, nodeSize * .46f) * zoom;
-        return new Rect(point - dimensions * .5f, dimensions);
+        EditorGUILayout.BeginHorizontal(EditorStyles.helpBox);
+        var so = new SerializedObject(s);
+        EditorGUI.BeginChangeCheck();
+        EditorGUILayout.PropertyField(so.FindProperty("title"), GUIContent.none, GUILayout.Width(160));
+        EditorGUILayout.PropertyField(so.FindProperty("firstCost"), new GUIContent("Cost"), GUILayout.Width(130));
+        EditorGUILayout.PropertyField(so.FindProperty("costGrowth"), new GUIContent("Growth"), GUILayout.Width(115));
+        EditorGUILayout.PropertyField(so.FindProperty("maxLevel"), new GUIContent("Lv"), GUILayout.Width(95));
+        EditorGUILayout.PropertyField(so.FindProperty("prerequisite"), GUIContent.none, GUILayout.Width(140));
+        if (EditorGUI.EndChangeCheck()) { so.ApplyModifiedProperties(); EditorUtility.SetDirty(s); }
+        if (GUILayout.Button("Inspect", GUILayout.Width(64))) tab = Tab.Skills;
+        EditorGUILayout.EndHorizontal();
     }
 
-    private void FinishDrag()
-    {
-        if (dragUndoGroup >= 0) Undo.CollapseUndoOperations(dragUndoGroup);
-        if (dragControl != 0 && GUIUtility.hotControl == dragControl) GUIUtility.hotControl = 0;
-        dragging = null;
-        dragUndoGroup = -1;
-        dragControl = 0;
-    }
+    private string LabelOf(Object o) => o switch { BallDefinition b => b.Title, SkillDefinition s => s.Title, PinModifierDefinition p => p.title, BatchEffectDefinition e => e.title, ChallengeDefinition c => c.title, GachaDefinition g => g.title, RewardDefinition r => r.title, _ => o.name };
+    private string SubtitleOf(Object o) => o switch { BallDefinition b => b.RandomOnly ? "Random Only" : b.name, SkillDefinition s => $"{s.Effect} · {GaltonNumbers.Format(s.CostAt(0))}", PinModifierDefinition p => $"{p.effect} · {p.symbol}", BatchEffectDefinition e => $"{e.effectType}", ChallengeDefinition c => $"{c.metric}", GachaDefinition g => $"{(g.rewards != null ? g.rewards.Length : 0)} rewards", RewardDefinition r => $"{r.effect}", _ => o.GetType().Name };
+    private Color AccentOf(Object o) => o switch { BallDefinition b => b.DisplayColor, SkillDefinition s => GaltonTheme.BranchColor(s, GaltonTheme.Emerald), PinModifierDefinition p => p.color, BatchEffectDefinition e => e.color, GachaDefinition g => g.color, _ => GaltonTheme.Emerald };
+    private static GUIStyle RichLabelStyle() => new GUIStyle(EditorStyles.label) { richText = true, wordWrap = false };
+    private static string NewId() => GUID.Generate().ToString().Substring(0, 8);
+}
 
-    private static void SetPosition(SkillDefinition skill, Vector2 value)
+/// <summary>Inspector personalizado de BallDefinition que muestra inline el ScriptableObject de comportamiento.</summary>
+[CustomEditor(typeof(BallDefinition))]
+public class BallDefinitionInspector : Editor
+{
+    private Editor behaviorEditor;
+    private void OnDisable() { if (behaviorEditor != null) DestroyImmediate(behaviorEditor); }
+    public override void OnInspectorGUI()
     {
-        var data = new SerializedObject(skill);
-        data.FindProperty("position").vector2Value = value;
-        data.ApplyModifiedPropertiesWithoutUndo();
-        EditorUtility.SetDirty(skill);
-    }
-
-    private static SkillDefinition Prerequisite(SkillDefinition skill)
-    {
-        return skill == null ? null : new SerializedObject(skill).FindProperty("prerequisite").objectReferenceValue as SkillDefinition;
-    }
-
-    private static bool HasCycle(SkillDefinition skill, SkillDefinition candidate)
-    {
-        var visited = new HashSet<SkillDefinition> { skill };
-        while (candidate != null)
+        DrawDefaultInspector();
+        SerializedProperty prop = serializedObject.FindProperty("customBehavior");
+        if (prop.objectReferenceValue != null)
         {
-            if (!visited.Add(candidate)) return true;
-            candidate = Prerequisite(candidate);
+            EditorGUILayout.Space(6); EditorGUILayout.LabelField("Ball Behaviour Details", EditorStyles.boldLabel);
+            CreateCachedEditor(prop.objectReferenceValue, null, ref behaviorEditor); behaviorEditor?.OnInspectorGUI();
         }
-        return false;
-    }
-
-    private bool SetPrerequisite(SkillDefinition skill, SkillDefinition candidate)
-    {
-
-        var data = new SerializedObject(skill);
-        data.FindProperty("prerequisite").objectReferenceValue = candidate;
-        var level = data.FindProperty("prerequisiteLevel");
-        level.intValue = candidate == null ? 1 : Mathf.Clamp(level.intValue, 1, candidate.MaxLevel);
-        data.ApplyModifiedProperties();
-        Repaint();
-        return true;
-    }
-
-    private void AutoLayout(List<Node> nodes)
-    {
-        if (nodes.Count == 0) return;
-        var lookup = nodes.ToDictionary(node => node.Asset);
-        if (nodes.Any(node => node.Prerequisite != null && !lookup.ContainsKey(node.Prerequisite)))
+        else if (GUILayout.Button("Create Custom Behaviour Asset"))
         {
-            ShowNotification(new GUIContent("Sync catalogs or fix missing prerequisites before Auto Layout."));
-            return;
-        }
-        var children = nodes.ToDictionary(node => node.Asset, node => new List<Node>());
-        foreach (Node node in nodes) if (node.Prerequisite != null) children[node.Prerequisite].Add(node);
-        var queue = new Queue<Node>(nodes.Where(node => node.Prerequisite == null).OrderBy(node => node.Key, StringComparer.Ordinal));
-        var ordered = new List<Node>();
-        // Kahn detecta ciclos antes de modificar assets, sin recursión ni reparaciones silenciosas.
-        while (queue.Count > 0)
-        {
-            Node node = queue.Dequeue();
-            if (node.Prerequisite == null) { node.Depth = 0; node.RootKey = node.Key; node.Branch = node.Key; }
-            else
-            {
-                Node parent = lookup[node.Prerequisite];
-                node.Depth = parent.Depth + 1;
-                node.RootKey = parent.RootKey;
-                node.Branch = parent.Branch + "/" + node.Key;
-            }
-            ordered.Add(node);
-            foreach (Node child in children[node.Asset].OrderBy(child => child.TargetKey, StringComparer.Ordinal).ThenBy(child => child.Key, StringComparer.Ordinal)) queue.Enqueue(child);
-        }
-        if (ordered.Count != nodes.Count)
-        {
-            ShowNotification(new GUIContent("Fix prerequisite cycles before Auto Layout. No positions changed."));
-            return;
-        }
-        // Carriles por conjunto de destinos y raíz; el orden de requisitos separa las subramas.
-        var lanes = ordered.GroupBy(node => node.TargetKey + ":root:" + node.RootKey).OrderBy(lane => lane.Key, StringComparer.Ordinal).ToList();
-        float cell = NodeSize() + 70, gap = NodeSize() * .7f;
-        float[] widths = lanes.Select(lane => lane.GroupBy(node => node.Depth).Max(row => row.Count()) * cell).ToArray();
-        float totalWidth = widths.Sum() + gap * Mathf.Max(0, lanes.Count - 1);
-        int maxDepth = ordered.Max(node => node.Depth);
-        Vector2 size = GraphSize();
-        size.x = Mathf.Max(size.x, totalWidth + cell);
-        size.y = Mathf.Max(size.y, (maxDepth + 2) * (NodeSize() * .46f + 90));
-        Undo.IncrementCurrentGroup();
-        int group = Undo.GetCurrentGroup();
-        Undo.SetCurrentGroupName("Auto Layout Bouncy Bally skills");
-        Undo.RegisterCompleteObjectUndo(nodes.Select(node => (Object)node.Asset).Concat(new Object[] { settings }).ToArray(), "Auto Layout Bouncy Bally skills");
-        var data = new SerializedObject(settings);
-        data.FindProperty("graphSize").vector2Value = size;
-        data.ApplyModifiedPropertiesWithoutUndo();
-        EditorUtility.SetDirty(settings);
-        float left = (size.x - totalWidth) * .5f;
-        for (int index = 0; index < lanes.Count; index++)
-        {
-            foreach (var row in lanes[index].GroupBy(node => node.Depth).OrderBy(row => row.Key))
-            {
-                Node[] members = row.OrderBy(node => node.Branch, StringComparer.Ordinal).ToArray();
-                for (int column = 0; column < members.Length; column++)
-                {
-                    float x = left + widths[index] * .5f + (column - (members.Length - 1) * .5f) * cell;
-                    float y = 1 - (row.Key + 1f) / (maxDepth + 2f);
-                    SetPosition(members[column].Asset, new Vector2(x / size.x, y));
-                }
-            }
-            left += widths[index] + gap;
-        }
-        Undo.CollapseUndoOperations(group);
-        Repaint();
-    }
-
-    private void DrawScene()
-    {
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            if (GUILayout.Button("Sync catalogs")) SyncCatalogs();
-            if (GUILayout.Button("Sync scene")) SyncScene();
-            if (GUILayout.Button("Save scene and assets")) { AssetDatabase.SaveAssets(); EditorSceneManager.SaveOpenScenes(); }
-        }
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            using (var scroll = new EditorGUILayout.ScrollViewScope(listScroll, GUILayout.Width(255)))
-            {
-                listScroll = scroll.scrollPosition;
-                foreach (Type type in SceneTypes)
-                {
-                    EditorGUILayout.LabelField(type.Name, EditorStyles.boldLabel);
-                    Component[] components = SceneComponents(type);
-                    foreach (Component component in components)
-                    {
-                        string label = component.gameObject.scene.name + "/" + component.gameObject.name;
-                        if (GUILayout.Toggle(selected == component, new GUIContent(label, HierarchyPath(component.transform)), "Button")) Select(component);
-                    }
-                    if (components.Length == 0) EditorGUILayout.LabelField("Not found in loaded scenes", EditorStyles.miniLabel);
-                }
-            }
-            using (var scroll = new EditorGUILayout.ScrollViewScope(inspectorScroll))
-            {
-                inspectorScroll = scroll.scrollPosition;
-                Component target = selected as Component;
-                if (target == null || !SceneTypes.Contains(target.GetType()) || !IsSceneComponent(target))
-                    EditorGUILayout.HelpBox("Select an existing component to edit its configuration.", MessageType.Info);
-                else
-                {
-                    EditorGUILayout.ObjectField("Component", target, target.GetType(), true);
-                    UnityEditor.Editor.CreateCachedEditor(target, null, ref sceneInspector);
-                    EditorGUI.BeginChangeCheck();
-                    sceneInspector.OnInspectorGUI();
-                    if (EditorGUI.EndChangeCheck())
-                    {
-                        PrefabUtility.RecordPrefabInstancePropertyModifications(target);
-                        EditorSceneManager.MarkSceneDirty(target.gameObject.scene);
-                    }
-                }
-            }
-        }
-        EditorGUILayout.HelpBox("Sync scene calls GaltonSceneBuilder.Sync. Graph edits are saved to assets and do not trigger a scene rebuild.", MessageType.Info);
-    }
-
-    private static Component[] SceneComponents(Type type)
-    {
-        return Object.FindObjectsByType(type, FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<Component>().Where(IsSceneComponent)
-            .OrderBy(component => component.gameObject.scene.path, StringComparer.Ordinal)
-            .ThenBy(component => HierarchyPath(component.transform), StringComparer.Ordinal).ToArray();
-    }
-
-    private static bool IsSceneComponent(Component component)
-    {
-        return component != null && !EditorUtility.IsPersistent(component) && component.gameObject.scene.IsValid() &&
-            component.gameObject.scene.isLoaded && !EditorSceneManager.IsPreviewScene(component.gameObject.scene);
-    }
-
-    private static string HierarchyPath(Transform transform)
-    {
-        string path = transform.name;
-        while (transform.parent != null) { transform = transform.parent; path = transform.name + "/" + path; }
-        return path;
-    }
-
-    private void SyncScene()
-    {
-        FinishDrag();
-        if (!SyncCatalogs()) return;
-        if (settings == null) return;
-        // Protege las posiciones mientras el builder externo migra al catálogo.
-        var positions = FindAssets(typeof(SkillDefinition)).Cast<SkillDefinition>()
-            .ToDictionary(skill => skill, skill => new SerializedObject(skill).FindProperty("position").vector2Value);
-        try { GaltonSceneBuilder.Sync(); }
-        finally
-        {
-            foreach (var pair in positions)
-                if (pair.Key != null && new SerializedObject(pair.Key).FindProperty("position").vector2Value != pair.Value) SetPosition(pair.Key, pair.Value);
-            AssetDatabase.SaveAssets();
-            Refresh();
+            string path = AssetDatabase.GenerateUniqueAssetPath($"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(target))}/{target.name}_Behaviour.asset");
+            BallBehaviour bh = CreateInstance<BallBehaviour>(); AssetDatabase.CreateAsset(bh, path);
+            serializedObject.Update(); prop.objectReferenceValue = bh; serializedObject.ApplyModifiedProperties(); AssetDatabase.SaveAssets();
         }
     }
-
-    private static bool Finite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
 }

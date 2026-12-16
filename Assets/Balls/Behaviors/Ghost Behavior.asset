@@ -12,19 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ff2c21c3f4844c4b866d19ed6ef4a0e, type: 3}
   m_Name: Ghost Behavior
   m_EditorClassIdentifier: Assembly-CSharp::BallBehaviour
-  ability: 0
-  speedFactor: 2
-  sizeFactor: 0.6
-  bounceFactor: 1
-  contacts: 1
+  specialKind: 3
+  speedFactor: 1.75
+  sizeFactor: 0.65
+  bounceFactor: 0.9
   flatPinBonus: 0
   pinBonusFactor: 1
   rewardFactor: 0.5
-  speedVariation: 0
-  firstBounceRight: 1
-  chemicalEveryContacts: 3
-  chemicalBonus: 0.5
-  raceWinnerFactor: 2
-  plansPerLanding: 1
   randomOnly: 0
   appearanceChance: 0
+  firstBounceRight: 1
+  contacts: 3
+  chemicalEveryContacts: 3
+  plansPerLanding: 1
+  repeatContactChance: 0.3
+  speedVariation: 0.6
+  raceWinnerFactor: 2
+  chemicalBonus: 0.5

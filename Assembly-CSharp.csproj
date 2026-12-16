@@ -47,64 +47,51 @@
     <Analyzer Include="/home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.SourceGenerators.dll" />
     <Analyzer Include="/home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="/home/usuari-mati/Unity/Hub/Editor/6000.3.24f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll" />
+    <Analyzer Include="/home/usuari-mati/Unity/Projects/BouncyBally/Library/PackageCache/com.unity.pipeline@5d81101b7228/Runtime/Analyzers/IlInterpreterAnalyzer.dll" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets/Scripts/Balls/BallController.cs" />
     <Compile Include="Assets/Scripts/Progression/BouncyBallySettings.cs" />
     <Compile Include="Assets/Scripts/Skills/SkillDefinition.cs" />
     <Compile Include="Assets/Scripts/UI/DistributionChart.cs" />
-    <Compile Include="Assets/Scripts/Economy/GaltonNumbers.cs" />
     <Compile Include="Assets/Scripts/UI/ProgressionUI.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallGhost.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallChemical.cs" />
     <Compile Include="Assets/Scripts/Economy/GameManager.cs" />
+    <Compile Include="Assets/Scripts/Economy/SaveSystem.cs" />
+    <Compile Include="Assets/Scripts/UI/RouletteWheel.cs" />
     <Compile Include="Assets/Scripts/Board/PinModuleInventory.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallGolden.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallGambler.cs" />
     <Compile Include="Assets/Scripts/Progression/ChallengeDefinition.cs" />
-    <Compile Include="Assets/Scripts/UI/RowUpgradeUI.cs" />
     <Compile Include="Assets/Scripts/UI/BatchConfigurationUI.cs" />
     <Compile Include="Assets/Scripts/Balls/BallDefinition.cs" />
-    <Compile Include="Assets/Scripts/UI/SkillSectionUI.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallBeach.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallConstructor.cs" />
     <Compile Include="Assets/Scripts/UI/GaltonTheme.cs" />
     <Compile Include="Assets/Scripts/UI/UIDragArea.cs" />
     <Compile Include="Assets/Scripts/UI/SkillNodeUI.cs" />
     <Compile Include="Assets/Scripts/Visuals/BallVisualEffects.cs" />
     <Compile Include="Assets/Scripts/UI/SkillTreeLines.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallBasket.cs" />
     <Compile Include="Assets/Scripts/Balls/BallBase.cs" />
+    <Compile Include="Assets/Scripts/UI/UIHoldRepeater.cs" />
     <Compile Include="Assets/Scripts/Balls/BallSpawner.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallSteel.cs" />
     <Compile Include="Assets/Scripts/UI/GamePresentation.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallSticky.cs" />
+    <Compile Include="Assets/Scripts/UI/GamblingPanel.cs" />
     <Compile Include="Assets/Scripts/Progression/PinModifierDefinition.cs" />
-    <Compile Include="Assets/Scripts/Balls/BallBatchState.cs" />
-    <Compile Include="Assets/Scripts/Board/PinTuning.cs" />
     <Compile Include="Assets/Scripts/Progression/GachaDefinition.cs" />
+    <Compile Include="Assets/Scripts/Audio/MusicFolderPlayer.cs" />
+    <Compile Include="Assets/Scripts/Progression/BatchEffectDefinition.cs" />
+    <Compile Include="Assets/Scripts/UI/OptionsUI.cs" />
     <Compile Include="Assets/Scripts/Visuals/GaltonColors.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallSpecial.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallTypeSelector.cs" />
     <Compile Include="Assets/Scripts/Board/GaltonBoard.cs" />
-    <Compile Include="Assets/Scripts/UI/UIPanel.cs" />
-    <Compile Include="Assets/Scripts/UI/RowUpgradeButton.cs" />
     <Compile Include="Assets/Scripts/UI/BallBatchCard.cs" />
     <Compile Include="Assets/Scripts/Board/Pin.cs" />
     <Compile Include="Assets/Scripts/Skills/SkillAction.cs" />
     <Compile Include="Assets/Scripts/Progression/RewardDefinition.cs" />
     <Compile Include="Assets/Scripts/Progression/RewardCollection.cs" />
+    <Compile Include="Assets/Scripts/Balls/BallBehaviour.cs" />
     <Compile Include="Assets/Scripts/UI/UIButtonMotion.cs" />
     <Compile Include="Assets/Scripts/UI/PinWorkshopUI.cs" />
-    <Compile Include="Assets/Scripts/UI/PinUpgradePanel.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallPlans.cs" />
-    <Compile Include="Assets/Scripts/UI/PinPanelUI.cs" />
+    <Compile Include="Assets/Scripts/UI/UIListRow.cs" />
     <Compile Include="Assets/Scripts/Board/SlotView.cs" />
+    <Compile Include="Assets/Scripts/Audio/SoundManager.cs" />
     <Compile Include="Assets/Scripts/Progression/ProgressionSystem.cs" />
     <Compile Include="Assets/Scripts/Skills/SkillTreeController.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallMarble.cs" />
-    <Compile Include="Assets/Scripts/Balls/Types/BallTrick.cs" />
-    <Compile Include="Assets/Scripts/Balls/BallLucky.cs" />
     <Compile Include="Assets/Scripts/Visuals/GaltonEffects.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -667,8 +654,32 @@
       <HintPath>Library/PackageCache/com.unity.ext.nunit@ec2d0043d6fc/net40/unity-custom/nunit.framework.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
+      <HintPath>Library/PackageCache/com.unity.pipeline@5d81101b7228/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.CSharp">
+      <HintPath>Library/PackageCache/com.unity.pipeline@5d81101b7228/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Reflection.Metadata">
+      <HintPath>Library/PackageCache/com.unity.pipeline@5d81101b7228/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Reflection.Metadata.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Collections.Immutable">
+      <HintPath>Library/PackageCache/com.unity.pipeline@5d81101b7228/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Collections.Immutable.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Mono.Cecil">
       <HintPath>Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library/PackageCache/com.unity.pipeline@5d81101b7228/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="netstandard">
@@ -1227,6 +1238,10 @@
       <HintPath>Library/ScriptAssemblies/Unity.Timeline.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.Pipeline.IlInterpreter">
+      <HintPath>Library/ScriptAssemblies/Unity.Pipeline.IlInterpreter.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="PPv2URPConverters">
       <HintPath>Library/ScriptAssemblies/PPv2URPConverters.dll</HintPath>
       <Private>False</Private>
@@ -1271,6 +1286,14 @@
       <HintPath>Library/ScriptAssemblies/Unity.2D.Aseprite.Common.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.Pipeline.Attributes">
+      <HintPath>Library/ScriptAssemblies/Unity.Pipeline.Attributes.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Pipeline.Editor">
+      <HintPath>Library/ScriptAssemblies/Unity.Pipeline.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Rider.Editor">
       <HintPath>Library/ScriptAssemblies/Unity.Rider.Editor.dll</HintPath>
       <Private>False</Private>
@@ -1285,6 +1308,10 @@
     </Reference>
     <Reference Include="Unity.RenderPipelines.Core.Runtime">
       <HintPath>Library/ScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Pipeline">
+      <HintPath>Library/ScriptAssemblies/Unity.Pipeline.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary">
@@ -1333,6 +1360,10 @@
     </Reference>
     <Reference Include="Unity.RenderPipelines.GPUDriven.Runtime">
       <HintPath>Library/ScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Pipeline.ScenePreview">
+      <HintPath>Library/ScriptAssemblies/Unity.Pipeline.ScenePreview.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Timeline.Editor">

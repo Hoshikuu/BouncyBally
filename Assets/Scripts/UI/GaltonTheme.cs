@@ -1,119 +1,43 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Colores, estilo de botones y dos formas compartidas por la interfaz y el tablero.</summary>
+/// <summary>Paleta visual del juego, utilidades de contraste y ayuda para estilizar botones.</summary>
 public static class GaltonTheme
 {
-    public static readonly Color Background = new Color(.035f, .025f, .10f);
-    public static readonly Color Surface = new Color(.16f, .105f, .30f);
-    public static readonly Color Ink = new Color(0.94f, 0.96f, 0.95f);
-    public static readonly Color Muted = new Color(0.69f, 0.76f, 0.74f);
-    public static readonly Color Accent = new Color(.25f, .95f, .91f);
-    public static readonly Color SoftAccent = new Color(.18f, .38f, .48f);
-    public static readonly Color Peach = new Color(.51f, .26f, .16f);
-    public static readonly Color Line = new Color(.39f, .29f, .64f);
-    public static readonly Color Locked = new Color(.10f, .075f, .18f);
+    public static readonly Color Background = new Color(0.0549f, 0.0510f, 0.0471f), Surface = new Color(0.0902f, 0.0784f, 0.0706f);
+    public static readonly Color SurfaceDeep = new Color(0.0667f, 0.0588f, 0.0510f), CardSurface = new Color(0.1412f, 0.1216f, 0.1059f);
+    public static readonly Color Locked = new Color(0.4196f, 0.1020f, 0.1255f), LockedText = new Color(1.0000f, 0.5608f, 0.5804f);
+    public static readonly Color Ink = new Color(0.9608f, 0.9373f, 0.9020f), Muted = new Color(0.7216f, 0.6784f, 0.6275f);
+    public static readonly Color Accent = new Color(0.9490f, 0.5490f, 0.1569f), SoftAccent = new Color(0.4314f, 0.2078f, 0.0706f);
+    public static readonly Color Gold = new Color(0.9412f, 0.7490f, 0.2275f), Emerald = new Color(0.0824f, 0.4314f, 0.2941f);
+    public static readonly Color EmeraldGlow = new Color(0.1333f, 0.7882f, 0.5176f), Danger = new Color(0.9098f, 0.3294f, 0.3451f);
+    public static readonly Color UnaffordableText = new Color(1.0000f, 0.4392f, 0.4588f), SkillLocked = new Color(0.1804f, 0.0902f, 0.1020f);
+    public static readonly Color SkillLockedText = new Color(0.6588f, 0.3922f, 0.4078f), Violet = new Color(0.4588f, 0.1961f, 0.3608f), Line = new Color(0.3686f, 0.3255f, 0.2863f);
 
-    /// <summary>Unifica los colores de reposo, selección, pulsación y desactivación.</summary>
-    public static void StyleButton(Button button)
-    {
-        ColorBlock colors = button.colors;
-        colors.normalColor = Color.white;
-        colors.highlightedColor = new Color(0.88f, 0.98f, 0.93f);
-        colors.pressedColor = new Color(0.72f, 0.87f, 0.77f);
-        colors.selectedColor = colors.highlightedColor;
-        colors.disabledColor = new Color(0.62f, 0.68f, 0.65f, 0.7f);
-        button.colors = colors;
-    }
     private static TMP_FontAsset font;
-    public static TMP_FontAsset Font => font != null ? font : (font =
-        Resources.Load<TMP_FontAsset>("Fonts & Materials/Roboto-Bold SDF") ?? TMP_Settings.defaultFontAsset);
+    public static TMP_FontAsset Font => font != null ? font : (font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Roboto-Bold SDF") ?? TMP_Settings.defaultFontAsset);
+    public static Sprite Disc => BouncyBallySettings.Current != null ? BouncyBallySettings.Current.discSprite : null;
+    public static Sprite Glow => BouncyBallySettings.Current != null ? BouncyBallySettings.Current.glowSprite : null;
 
-    // Las formas se generan una vez y se comparten entre todos los objetos.
-    private static Sprite disc;
-    private static Sprite card;
-    private static Sprite glow;
-
-    /// <summary>Halo radial suave para separar el tablero del fondo.</summary>
-    public static Sprite Glow
+    public static void StyleButton(Button btn, TMP_Text lbl, string text, Color bg, Color fg, bool interactable)
     {
-        get {
-            if (glow != null) return glow;
-            const int size = 128;
-            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            texture.wrapMode = TextureWrapMode.Clamp;
-            Color[] pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float radius = Vector2.Distance(new Vector2(x + .5f, y + .5f), Vector2.one * size * .5f) / (size * .5f);
-                    pixels[y * size + x] = new Color(1f, 1f, 1f, Mathf.Pow(Mathf.Clamp01(1f - radius), 2f));
-                }
-            texture.SetPixels(pixels);
-            texture.Apply(false, true);
-            glow = Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * .5f, size);
-            return glow;
-        }
+        if (btn != null) { btn.interactable = interactable; Graphic g = btn.image != null ? btn.image : btn.targetGraphic; if (g != null) g.color = bg; }
+        if (lbl != null) { lbl.text = text; lbl.color = fg; }
     }
 
-    public static Sprite Disc
+    public static Color TextColorFor(Color bg, float mult = 0.87f) => Luminance(bg * mult) > 0.175f ? Background : Ink;
+    public static Color ReadableTint(Color tint, float minLum = 0.28f) => Luminance(tint) is float l && l < minLum ? Color.Lerp(tint, Ink, Mathf.Max(0.35f, Mathf.Clamp01((minLum - l) / Mathf.Max(0.01f, 0.85f - l)))) : tint;
+    public static Color BranchColor(SkillDefinition s) => BranchColor(s, EmeraldGlow);
+
+    public static Color BranchColor(SkillDefinition s, Color fb)
     {
-        get {
-            if (disc == null)
-            {
-                disc = CreateShape(64, 64, 32f, 64f, Vector4.zero);
-            }
-            return disc;
-        }
+        if (s == null) return fb; if (s.RelatedEffect != null) return s.RelatedEffect.color;
+        if (s.IsAutoBatchSkill || s.Effect == SkillEffect.AutoLaunch) return Accent;
+        if (s.Effect == SkillEffect.UnlockBall && s.UnlockBall != null) return s.UnlockBall.DisplayColor;
+        if (s.SectionBall != null) return s.SectionBall.DisplayColor;
+        return s.IsBoardSkill || s.Effect == SkillEffect.Workshop || s.Effect == SkillEffect.PinTweaker ? Gold : fb;
     }
 
-    public static Sprite Card
-    {
-        get {
-            if (card == null)
-            {
-                card = CreateShape(64, 64, 8f, 100f, new Vector4(10f, 10f, 10f, 10f));
-            }
-            return card;
-        }
-    }
-
-    /// <summary>Genera una textura pequeña con bordes suaves para reutilizarla como sprite.</summary>
-    private static Sprite CreateShape(
-        int width, int height, float radius, float pixelsPerUnit, Vector4 border)
-    {
-        Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
-        texture.name = "Galton simple shape";
-        texture.wrapMode = TextureWrapMode.Clamp;
-        texture.filterMode = FilterMode.Bilinear;
-        Color[] pixels = new Color[width * height];
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                float dx = Mathf.Max(Mathf.Abs(x + 0.5f - width * 0.5f) - (width * 0.5f - radius), 0f);
-                float dy = Mathf.Max(Mathf.Abs(y + 0.5f - height * 0.5f) - (height * 0.5f - radius), 0f);
-                float alpha = Mathf.Clamp01(radius - Mathf.Sqrt(dx * dx + dy * dy));
-                // Relieve, brillo superior y grano determinista sin imágenes externas.
-                float heightLight = .72f + .25f * y / height;
-                float grain = ((x * 13 + y * 7) % 9) * .003f;
-                float shine = border == Vector4.zero
-                    ? Mathf.Pow(Mathf.Clamp01(1f - Vector2.Distance(new Vector2(x, y), new Vector2(width * .34f, height * .7f)) / (width * .65f)), 3f) * .4f
-                    : (y > height - 5 ? .14f : 0f);
-                float value = Mathf.Clamp01(heightLight + shine + grain);
-                pixels[y * width + x] = new Color(value, value, value, alpha * alpha);
-            }
-        }
-        texture.SetPixels(pixels);
-        texture.Apply(false, true);
-        Sprite sprite = Sprite.Create(texture,
-                                      new Rect(0f, 0f, width, height),
-                                      new Vector2(0.5f, 0.5f),
-                                      pixelsPerUnit,
-                                      0,
-                                      SpriteMeshType.FullRect,
-                                      border);
-        return sprite;
-    }
+    private static float Luminance(Color c) { Color l = c.linear; return 0.2126f * l.r + 0.7152f * l.g + 0.0722f * l.b; }
 }

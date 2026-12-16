@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa78802186964edda196d842e0fc4b8a, type: 3}
+  m_Name: Nova
+  m_EditorClassIdentifier: Assembly-CSharp::PinModifierDefinition
+  id: nova
+  title: Nova
+  symbol: '*'
+  description: Charges a solar burst every 4th hit in a batch for +3.6 bonus.
+  icon: {fileID: 0}
+  color: {r: 1, g: 0.52, b: 0.15, a: 1}
+  effect: 11
+  amount: 3.6
+  chance: 0.2
+  hitThreshold: 4
+  biasSynergy: 0.3

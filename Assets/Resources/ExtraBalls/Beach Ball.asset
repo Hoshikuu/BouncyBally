@@ -12,16 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85cb207d87b94bf5a5d77ade5e6cfd2c, type: 3}
   m_Name: Beach Ball
   m_EditorClassIdentifier: Assembly-CSharp::BallDefinition
+  customBehavior: {fileID: 11400000, guid: 18df80bde6c0459786ef94f09d66b632, type: 2}
   rule: 0
   ruleAmount: 0.25
   title: Beach Ball
-  description: Beach ball behaviour.
-  prefab: {fileID: 5264840048297102225, guid: 18350b938ef342e4b1e6b44f78f5a04d, type: 3}
+  description: 'Large floaty ball: drops slowly for x2 final payout and higher base
+    value.'
+  prefab: {fileID: 5264840048297102225, guid: c2000000000000000000000000000002, type: 3}
   startsUnlocked: 0
-  startingValue: 1
-  startingCount: 1
-  startingSpeed: 1
-  batchCooldown: 3.25
+  startingValue: 4.5
+  startingCount: 3
+  startingSpeed: 0.9
+  batchCooldown: 2.6
   displayColor: {r: 1, g: 0.45, b: 0.3, a: 1}
   symbol: B
-  customBehavior: {fileID: 11400000, guid: 18df80bde6c0459786ef94f09d66b632, type: 2}

@@ -1,144 +1,44 @@
 using System;
 using UnityEngine;
 
-/// <summary>Paleta configurable: pins por nivel, bola por valor, estela por ciclos y slots por multiplicador.</summary>
+/// <summary>Paleta de colores ScriptableObject para pines por nivel, bolas por valor y ranuras por multiplicador.</summary>
 public class GaltonColors : ScriptableObject
 {
-    [Header("Pins: color según nivel")]
+    [Header("Pines por nivel")]
     [Min(1)] [SerializeField] private int pinLevelAtWhite = 30;
-    [SerializeField] private Gradient pinColors = DefaultRgbGradient();
-
-    [Header("Ciclos de la bola y de la estela")]
-    [Tooltip("Valor visual en el que la bola vuelve a blanco y la estela avanza.")]
+    [SerializeField] private Gradient pinColors = MakeGradient((new Color(0.28f, 0.58f, 0.40f), 0f), (new Color(0.24f, 0.61f, 0.66f), 1f / 3f), (new Color(0.91f, 0.57f, 0.31f), 2f / 3f), (new Color(0.76f, 0.39f, 0.43f), 1f));
+    [Header("Ciclos de bola y estela")]
     [Min(1f)] [SerializeField] private float ballCycleValue = 1000000f;
-    [Tooltip("Colores dentro de un ciclo. La posición usa una escala logarítmica.")]
-    [SerializeField] private Gradient ballColors = DefaultBallGradient();
-    [Tooltip("Ciclos completos necesarios para alcanzar el último color de la estela.")]
+    [SerializeField] private Gradient ballColors = MakeGradient((Color.white, 0f), (Color.red, 0.5f), (Color.blue, 2f / 3f), (Color.green, 5f / 6f), (Color.black, 1f));
     [Min(1)] [SerializeField] private int trailStepsToEnd = 4;
-    [Tooltip("Colores de la estela según los ciclos completados.")]
-    [SerializeField] private Gradient trailColors = DefaultTrailGradient();
+    [SerializeField] private Gradient trailColors = MakeGradient((Color.white, 0f), (Color.red, 0.25f), (Color.blue, 0.5f), (Color.green, 0.75f), (Color.black, 1f));
 
-    [Header("Slots: color según multiplicador")]
-    [Min(2)] [SerializeField] private int slotMultiplierAtWhite = 32;
-    [SerializeField] private Gradient slotColors = DefaultSlotGradient();
+    private static readonly Color[] SlotTiers = {
+        new Color(0.42f, 0.50f, 0.62f), new Color(0.10f, 0.64f, 0.68f), new Color(0.16f, 0.78f, 0.45f), new Color(0.56f, 0.88f, 0.18f),
+        new Color(0.98f, 0.78f, 0.16f), new Color(1.00f, 0.46f, 0.12f), new Color(0.94f, 0.20f, 0.24f), new Color(0.96f, 0.22f, 0.66f),
+        new Color(0.62f, 0.28f, 0.96f), new Color(0.32f, 0.36f, 1.00f), new Color(0.18f, 0.82f, 1.00f), new Color(0.30f, 1.00f, 0.72f),
+        new Color(1.00f, 0.60f, 0.48f), new Color(1.00f, 0.44f, 0.44f), new Color(0.88f, 0.48f, 1.00f), new Color(0.42f, 0.96f, 0.94f)
+    };
 
-    /// <summary>Obtiene el color por nivel, limitado al recorrido del gradiente.</summary>
-    public Color ForPin(int level)
-    {
-        return VisiblePinColor(pinColors.Evaluate(Mathf.Clamp01(level / (float)Mathf.Max(1, pinLevelAtWhite))));
-    }
+    public Color ForPin(int level) => VisiblePinColor(pinColors.Evaluate(Mathf.Clamp01(level / (float)Mathf.Max(1, pinLevelAtWhite))));
+    public Color ForBall(double value) => ballColors.Evaluate((float)(Math.Log10(GaltonNumbers.NonNegative(value) % Math.Max(1d, ballCycleValue) + 1d) / Math.Log10(Math.Max(1d, ballCycleValue) + 1d)));
+    public Color ForTrail(double value) => trailColors.Evaluate((float)Math.Min(1d, Math.Floor(GaltonNumbers.NonNegative(value) / Math.Max(1d, ballCycleValue)) / Math.Max(1, trailStepsToEnd)));
+    public Color ForSlot(double multiplier) => FallbackColor(multiplier);
+    private static Color TierColor(int tier) => tier <= 0 ? SlotTiers[0] : tier < SlotTiers.Length ? SlotTiers[tier] : Color.HSVToRGB(Mathf.Repeat(0.52f + (tier - 15) * 0.381966f, 1f), 0.82f, 0.98f);
+    public static Color VisiblePinColor(Color c) { Color.RGBToHSV(c, out float h, out float s, out float v); return Color.Lerp(Color.HSVToRGB(h, Mathf.Max(0.42f, s), Mathf.Max(0.88f, v)), Color.white, 0.16f); }
 
-    /// <summary>Representa el valor dentro de su ciclo con una escala logarítmica.</summary>
-    public Color ForBall(double value)
-    {
-        double safeValue = GaltonNumbers.NonNegative(value);
-        double cycle = Math.Max(1d, ballCycleValue);
-        double withinCycle = safeValue % cycle;
-
-        // La escala logarítmica diferencia 1k, 10k y 100k dentro del mismo ciclo de 1M.
-        double progress = Math.Log10(withinCycle + 1d) / Math.Log10(cycle + 1d);
-        return ballColors.Evaluate((float)progress);
-    }
-
-    /// <summary>Avanza el gradiente por cada ciclo completo del valor de la bola.</summary>
-    public Color ForTrail(double value)
-    {
-        double safeValue = GaltonNumbers.NonNegative(value);
-        double completedCycles = Math.Floor(safeValue / Math.Max(1d, ballCycleValue));
-        double progress = Math.Min(1d, completedCycles / Math.Max(1, trailStepsToEnd));
-        return trailColors.Evaluate((float)progress);
-    }
-
-    /// <summary>Obtiene el color del multiplicador del slot.</summary>
-    public Color ForSlot(double multiplier)
-    {
-        float t = (float)(Math.Log(Math.Max(1d, multiplier), 2d) / Math.Log(Math.Max(2, slotMultiplierAtWhite), 2d));
-        return slotColors.Evaluate(Mathf.Clamp01(t));
-    }
-
-    /// <summary>Conserva el tono dinámico y garantiza luminosidad también sin iluminación adicional.</summary>
-    public static Color VisiblePinColor(Color color)
-    {
-        Color.RGBToHSV(color, out float hue, out float saturation, out float value);
-        return Color.Lerp(Color.HSVToRGB(hue, Mathf.Max(.42f, saturation), Mathf.Max(.88f, value)), Color.white, .16f);
-    }
-    private static Gradient DefaultSlotGradient()
-    {
-        Gradient result = new Gradient();
-        result.SetKeys(new[] {
-            new GradientColorKey(new Color(.48f,.61f,.74f), 0f),
-            new GradientColorKey(new Color(.25f,.58f,1f), .2f),
-            new GradientColorKey(new Color(.25f,.86f,.51f), .4f),
-            new GradientColorKey(new Color(.72f,.43f,1f), .6f),
-            new GradientColorKey(new Color(1f,.55f,.24f), .8f),
-            new GradientColorKey(new Color(1f,.83f,.28f), 1f)
-        }, new[] { new GradientAlphaKey(1f,0f), new GradientAlphaKey(1f,1f) });
-        return result;
-    }
-    private static Gradient DefaultRgbGradient()
-    {
-        Gradient result = new Gradient();
-        result.SetKeys(
-            new[] {
-                new GradientColorKey(new Color(0.28f, 0.58f, 0.40f), 0f),      // Verde
-                new GradientColorKey(new Color(0.24f, 0.61f, 0.66f), 1f / 3f), // Turquesa
-                new GradientColorKey(new Color(0.91f, 0.57f, 0.31f), 2f / 3f), // Naranja
-                new GradientColorKey(new Color(0.76f, 0.39f, 0.43f), 1f)       // Coral
-            },
-            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-        return result;
-    }
-
-    private static Gradient DefaultBallGradient()
-    {
-        Gradient gradient = new Gradient();
-        gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f),
-                                 new GradientColorKey(Color.red, 0.5f),
-                                 new GradientColorKey(Color.blue, 2f / 3f),
-                                 new GradientColorKey(Color.green, 5f / 6f),
-                                 new GradientColorKey(Color.black, 1f) },
-                         new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-        return gradient;
-    }
-
-    private static Gradient DefaultTrailGradient()
-    {
-        Gradient gradient = new Gradient();
-        gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f),
-                                 new GradientColorKey(Color.red, 0.25f),
-                                 new GradientColorKey(Color.blue, 0.5f),
-                                 new GradientColorKey(Color.green, 0.75f),
-                                 new GradientColorKey(Color.black, 1f) },
-                         new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-        return gradient;
-    }
-    /// <summary>Colores de reserva cuando un objeto no tiene una paleta asignada.</summary>
     public static Color FallbackColor(double multiplier)
     {
-        if (multiplier < 1.001d)
-        {
-            return new Color(0.78f, 0.83f, 0.88f);
-        } // x1
-        if (multiplier < 1.5d)
-        {
-            return new Color(0.38f, 0.88f, 0.69f);
-        } // Bonus pequeño
-        if (multiplier < 2d)
-        {
-            return new Color(0.30f, 0.82f, 0.96f);
-        }
-        if (multiplier < 4d)
-        {
-            return new Color(0.36f, 0.64f, 1.00f);
-        } // x2
-        if (multiplier < 8d)
-        {
-            return new Color(0.76f, 0.49f, 0.98f);
-        } // x4
-        if (multiplier < 16d)
-        {
-            return new Color(1.00f, 0.75f, 0.34f);
-        } // x8
-        return new Color(1.00f, 0.42f, 0.69f);
+        double tier = Math.Log(Math.Max(1d, multiplier), 2d);
+        if (double.IsNaN(tier) || double.IsInfinity(tier) || tier <= 0d) return SlotTiers[0];
+        int low = (int)Math.Floor(tier); float frac = (float)(tier - low);
+        return frac <= 0.0001f ? TierColor(low) : Color.Lerp(TierColor(low), TierColor(low + 1), frac);
+    }
+
+    private static Gradient MakeGradient(params (Color c, float t)[] stops)
+    {
+        var g = new Gradient(); var keys = new GradientColorKey[stops.Length];
+        for (int i = 0; i < stops.Length; i++) keys[i] = new GradientColorKey(stops[i].c, stops[i].t);
+        g.SetKeys(keys, new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) }); return g;
     }
 }

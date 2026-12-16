@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b0f314a0ae408a85bd62915014b089, type: 3}
+  m_Name: Goal_12_BatchValue500
+  m_EditorClassIdentifier: Assembly-CSharp::ChallengeDefinition
+  id: goal_12
+  title: "High Roller Batch"
+  description: "Score $500 or more from a single batch."
+  metric: 1
+  target: 500
+  minimumSamples: 0
+  tickets: 2
+  requiredSkill: {fileID: 0}

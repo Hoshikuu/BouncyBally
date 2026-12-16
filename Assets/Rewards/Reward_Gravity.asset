@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ade5b753144de2b1362d06ad0037c0, type: 3}
+  m_Name: Reward_Gravity
+  m_EditorClassIdentifier: Assembly-CSharp::RewardDefinition
+  id: mod_gravity
+  title: Gravity Pin
+  description: Unlocks the Gravity pin module (slows balls slightly for heavy depth-scaled
+    bonus).
+  effect: 0
+  modifier: {fileID: 11400000, guid: b2000000000000000000000000000007, type: 2}
+  ball: {fileID: 0}
+  amount: 1
+  weight: 2.5
