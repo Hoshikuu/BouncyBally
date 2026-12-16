@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a33409b81c4cc7bf5fb0d1e8e4dd31, type: 3}
+  m_Name: Global Value I
+  m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
+  icon: {fileID: 0}
+  title: Global Value I
+  description: Increases base value of every ball type across the board by +$90 per
+    level.
+  effect: 0
+  targetBalls: []
+  unlockBall: {fileID: 0}
+  customAction: {fileID: 0}
+  targetEffect: {fileID: 0}
+  unlockEffect: {fileID: 0}
+  amountPerLevel: 90
+  firstCost: 1.2e+10
+  costGrowth: 2.45
+  maxLevel: 5
+  position: {x: 0.65999997, y: 0.64}
+  prerequisite: {fileID: 11400000, guid: 73207530de9c64322945bcc745e81584, type: 2}
+  prerequisiteLevel: 1

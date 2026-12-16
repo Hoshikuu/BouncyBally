@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using UnityEngine;
 
-/// <summary>Sorteo ponderado sin reemplazo; todas las gachas comparten los IDs obtenidos.</summary>
+/// <summary>Sistema de cápsulas gacha sin repetición ponderado por suerte del jugador.</summary>
 public class RewardCollection : MonoBehaviour
 {
     private GameManager game;
@@ -12,163 +11,73 @@ public class RewardCollection : MonoBehaviour
     private BouncyBallySettings config;
     private readonly HashSet<string> claimed = new HashSet<string>(StringComparer.Ordinal);
     private readonly List<string> claimedOrder = new List<string>();
-    private ReadOnlyCollection<string> claimedView;
     private bool opening;
 
-    public event Action<RewardDefinition> Opened;
     public event Action Changed;
-    public IReadOnlyCollection<string> ClaimedIds => claimedView ?? (claimedView = claimedOrder.AsReadOnly());
+    private bool Ready => game != null && inventory != null && progress != null && config != null && progress.IsInitializedFor(game, inventory, config);
 
-    public void Initialize(GameManager game, PinModuleInventory inventory, ProgressionSystem progress,
-        BouncyBallySettings config)
-    {
-        if (opening) return;
-        this.game = game;
-        this.inventory = inventory;
-        this.progress = progress;
-        this.config = config;
-    }
-
-    private bool Ready => game != null && inventory != null && progress != null && config != null &&
-        progress.IsInitializedFor(game, inventory, config);
-
-    public int Remaining(GachaDefinition gacha)
-    {
-        return Pool(gacha).Count;
-    }
+    public void Initialize(GameManager gm, PinModuleInventory inv, ProgressionSystem prog, BouncyBallySettings cfg) { if (!opening) { game = gm; inventory = inv; progress = prog; config = cfg; } }
+    public int Remaining(GachaDefinition g) => Pool(g).Count;
+    public bool CanAffordWithTickets(GachaDefinition g) => ValidGacha(g) && g.ticketCost > 0 && progress.Tickets >= g.ticketCost;
+    public bool CanOpen(GachaDefinition g) => CanPay(g) && Pool(g).Count > 0;
+    public void FillRemainingTitles(GachaDefinition g, List<string> titles) { if (titles == null) return; titles.Clear(); foreach (var r in Pool(g)) if (!string.IsNullOrEmpty(r?.title)) titles.Add(r.title); }
+    public void ExportSaveState(GameSaveData d) { if (d != null) d.claimedRewards = new List<string>(claimedOrder); }
+    public void ResetAll() { claimed.Clear(); claimedOrder.Clear(); ProgressionCatalog.InvokeSafe(Changed); }
 
     public float Chance(GachaDefinition gacha, RewardDefinition reward)
     {
-        List<RewardDefinition> pool = Pool(gacha);
-        double total = 0d;
-        double weight = 0d;
-        foreach (RewardDefinition item in pool)
-        {
-            total += item.weight;
-            if (item == reward) weight = item.weight;
-        }
-        // Probabilidad normalizada 0..1 para el mismo conjunto que usa TryOpen.
-        return total > 0d ? (float)(weight / total) : 0f;
-    }
-
-    public bool CanOpen(GachaDefinition gacha)
-    {
-        // La consulta refleja el estado final para el HUD; TryOpen bloquea la reentrada.
-        return CanPay(gacha) && Pool(gacha).Count > 0;
+        List<RewardDefinition> pool = Pool(gacha); if (pool.Count == 0) return 0f;
+        double maxW = MaxWeight(pool), total = 0d, targetW = 0d;
+        foreach (RewardDefinition item in pool) { double w = EffectiveWeight(item, maxW); total += w; if (item == reward) targetW = w; }
+        return total > 0d ? (float)(targetW / total) : 0f;
     }
 
     public bool TryOpen(GachaDefinition gacha, out RewardDefinition reward)
     {
-        reward = null;
-        if (opening) return false;
-        opening = true;
+        reward = null; if (opening) return false; opening = true;
         try
         {
             if (!CanPay(gacha)) return false;
-            List<RewardDefinition> pool = Pool(gacha);
-            if (pool.Count == 0) return false;
-            double total = 0d;
-            foreach (RewardDefinition item in pool) total += item.weight;
+            List<RewardDefinition> pool = Pool(gacha); if (pool.Count == 0) return false;
+            for (int i = pool.Count - 1; i > 0; i--) { int j = UnityEngine.Random.Range(0, i + 1); (pool[i], pool[j]) = (pool[j], pool[i]); }
+            double maxW = MaxWeight(pool), total = 0d, cumulative = 0d;
+            foreach (var item in pool) total += EffectiveWeight(item, maxW);
             double roll = UnityEngine.Random.value * total;
             RewardDefinition selected = pool[pool.Count - 1];
-            foreach (RewardDefinition item in pool)
-            {
-                roll -= item.weight;
-                if (roll < 0d) { selected = item; break; }
-            }
-
-            // Reserva antes de gastar: los callbacks ya ven el premio retirado del pool.
-            string id = selected.id;
-            int cost = gacha.ticketCost;
-            claimed.Add(id);
-            claimedOrder.Add(id);
-            if (!progress.TrySpendTickets(cost))
-            {
-                claimed.Remove(id);
-                claimedOrder.Remove(id);
-                return false;
-            }
-            // GameManager es el único propietario de la concesión, incluido inventory.Grant.
-            game.ApplyCollectionReward(selected);
-            reward = selected;
-            RaiseOpened(selected);
-            RaiseChanged();
-            return true;
+            foreach (var item in pool) if ((cumulative += EffectiveWeight(item, maxW)) > roll) { selected = item; break; }
+            claimed.Add(selected.id); claimedOrder.Add(selected.id);
+            if (!progress.TrySpendTickets(gacha.ticketCost)) { claimed.Remove(selected.id); claimedOrder.Remove(selected.id); return false; }
+            game.ApplyCollectionReward(selected); reward = selected; ProgressionCatalog.InvokeSafe(Changed); return true;
         }
         finally { opening = false; }
     }
 
-    private bool CanPay(GachaDefinition gacha)
-    {
-        return ValidGacha(gacha) && game.WorkshopUnlocked &&
-            ProgressionCatalog.HasSkill(game, config, gacha.requiredSkill) &&
-            gacha.ticketCost > 0 && progress.Tickets >= gacha.ticketCost;
-    }
-
-    private bool ValidGacha(GachaDefinition gacha)
-    {
-        return Ready && ProgressionCatalog.Unique(gacha, config.gachas, item => item.id);
-    }
+    private static double MaxWeight(List<RewardDefinition> pool) { double m = 0d; foreach (var r in pool) m = Math.Max(m, r.weight); return m; }
+    private double EffectiveWeight(RewardDefinition item, double maxW) { float luck = game != null ? game.GetLuck() : 0f; return luck <= 0f || maxW <= 0d || item.weight >= maxW ? item.weight : item.weight * (1d + luck * (1d - item.weight / maxW)); }
+    private bool CanPay(GachaDefinition g) => ValidGacha(g) && game.WorkshopUnlocked && ProgressionCatalog.HasSkill(game, config, g.requiredSkill) && CanAffordWithTickets(g);
+    private bool ValidGacha(GachaDefinition g) => Ready && ProgressionCatalog.Unique(g, config.gachas, i => i.id);
 
     private List<RewardDefinition> Pool(GachaDefinition gacha)
     {
-        var pool = new List<RewardDefinition>();
-        if (!ValidGacha(gacha) || gacha.rewards == null) return pool;
+        var pool = new List<RewardDefinition>(); if (!ValidGacha(gacha) || gacha.rewards == null) return pool;
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        foreach (RewardDefinition item in gacha.rewards)
-        {
-            if (ValidReward(item) && !claimed.Contains(item.id) && seen.Add(item.id) &&
-                game.CanGrantCollectionReward(item)) pool.Add(item);
-        }
+        foreach (var item in gacha.rewards) if (ValidReward(item) && !claimed.Contains(item.id) && seen.Add(item.id) && game.CanGrantCollectionReward(item)) pool.Add(item);
         return pool;
     }
 
-    private bool ValidReward(RewardDefinition reward)
+    private bool ValidReward(RewardDefinition r)
     {
-        if (reward == null || string.IsNullOrWhiteSpace(reward.id) ||
-            !ProgressionCatalog.Finite(reward.weight) || reward.weight <= 0f ||
-            !ProgressionCatalog.Finite(reward.amount) || reward.amount <= 0d) return false;
-
-        // Compartir el mismo asset es válido; dos assets con un ID igual son ambiguos.
-        foreach (GachaDefinition gacha in config.gachas)
-        {
-            if (gacha == null || gacha.rewards == null) continue;
-            foreach (RewardDefinition item in gacha.rewards)
-                if (item != null && item != reward &&
-                    string.Equals(item.id, reward.id, StringComparison.Ordinal)) return false;
-        }
-        switch (reward.effect)
-        {
-            case CollectionRewardEffect.Modifier:
-                return ProgressionCatalog.Unique(reward.modifier, config.modifiers, item => item.id);
-            case CollectionRewardEffect.UnlockBall:
-                return ProgressionCatalog.Contains(reward.ball, config.balls);
-            case CollectionRewardEffect.BallValue:
-            case CollectionRewardEffect.RewardFactor:
-            case CollectionRewardEffect.PinBonus:
-            case CollectionRewardEffect.SlotBonus:
-                return ReferenceEquals(reward.ball, null) || ProgressionCatalog.Contains(reward.ball, config.balls);
-            default: return false;
-        }
+        if (r == null || string.IsNullOrWhiteSpace(r.id) || !ProgressionCatalog.Finite(r.weight) || r.weight <= 0f || !ProgressionCatalog.Finite(r.amount) || r.amount <= 0d) return false;
+        foreach (GachaDefinition g in config.gachas) if (g?.rewards != null) foreach (RewardDefinition o in g.rewards) if (o != null && o != r && string.Equals(o.id, r.id, StringComparison.Ordinal)) return false;
+        if (r.effect == CollectionRewardEffect.Modifier) return ProgressionCatalog.Unique(r.modifier, config.modifiers, i => i.id);
+        if (r.effect == CollectionRewardEffect.UnlockBall) return ProgressionCatalog.Contains(r.ball, config.balls);
+        return r.effect >= CollectionRewardEffect.BallValue && r.effect <= CollectionRewardEffect.BonusPlans && (ReferenceEquals(r.ball, null) || ProgressionCatalog.Contains(r.ball, config.balls));
     }
 
-    private void RaiseOpened(RewardDefinition reward)
+    public void ImportSaveState(GameSaveData data)
     {
-        if (Opened == null) return;
-        foreach (Action<RewardDefinition> listener in Opened.GetInvocationList())
-        {
-            try { listener(reward); }
-            catch (Exception error) { Debug.LogException(error); }
-        }
-    }
-
-    private void RaiseChanged()
-    {
-        if (Changed == null) return;
-        foreach (Action listener in Changed.GetInvocationList())
-        {
-            try { listener(); }
-            catch (Exception error) { Debug.LogException(error); }
-        }
+        if (data == null) return; claimed.Clear(); claimedOrder.Clear();
+        if (data.claimedRewards != null) foreach (string id in data.claimedRewards) if (!string.IsNullOrWhiteSpace(id) && claimed.Add(id)) claimedOrder.Add(id);
+        ProgressionCatalog.InvokeSafe(Changed);
     }
 }

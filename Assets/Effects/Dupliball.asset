@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1000000000000000000000000000001, type: 3}
+  m_Name: Dupliball
+  m_EditorClassIdentifier: Assembly-CSharp::BatchEffectDefinition
+  id: effect_dupliball
+  title: Dupliball
+  symbol: DUP
+  description: "Chance on each pin hit to duplicate the ball. The duplicate takes the other path, keeps the multiplier the original had, gains less multiplier and can duplicate again."
+  icon: {fileID: 0}
+  color: {r: 0.45, g: 0.85, b: 1, a: 1}
+  effectType: 0
+  startsUnlocked: 0
+  baseChance: 0.08
+  pityGainPerSecond: 0
+  maxEffectiveChance: 0.45
+  duration: 0
+  extraBounces: 0
+  extraBounceTriggerBoost: 1
+  duplicateGainFactor: 0.5
+  duplicateAlpha: 0.55
+  overclockSpeedMultiplier: 1
+  overclockRechargeMultiplier: 1

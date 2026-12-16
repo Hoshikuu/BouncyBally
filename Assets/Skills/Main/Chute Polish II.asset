@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a33409b81c4cc7bf5fb0d1e8e4dd31, type: 3}
+  m_Name: Chute Polish II
+  m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
+  icon: {fileID: 0}
+  title: Chute Polish II
+  description: Adds +3.5 flat bonus multiplier per level to every bottom landing
+    slot.
+  effect: 4
+  targetBalls: []
+  unlockBall: {fileID: 0}
+  customAction: {fileID: 0}
+  targetEffect: {fileID: 0}
+  unlockEffect: {fileID: 0}
+  amountPerLevel: 3.5
+  firstCost: 1.4e+10
+  costGrowth: 2.45
+  maxLevel: 5
+  position: {x: 0.7, y: 0.71999997}
+  prerequisite: {fileID: 11400000, guid: 73207530de9c64322945bcc745e81584, type: 2}
+  prerequisiteLevel: 1

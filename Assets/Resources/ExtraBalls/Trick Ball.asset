@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85cb207d87b94bf5a5d77ade5e6cfd2c, type: 3}
   m_Name: Trick Ball
   m_EditorClassIdentifier: Assembly-CSharp::BallDefinition
+  customBehavior: {fileID: 11400000, guid: 3f3b35a8a42944d699b8cb766bc8f3ea, type: 2}
   rule: 0
   ruleAmount: 0.25
   title: Trick Ball
-  description: Trick ball behaviour.
-  prefab: {fileID: 5264840048297102225, guid: 2adb777f0ece47e88f57489e81a3bd69, type: 3}
+  description: 'Controlled opener: always bounces to the right on the top pin.'
+  prefab: {fileID: 5264840048297102225, guid: c200000000000000000000000000000b, type: 3}
   startsUnlocked: 0
-  startingValue: 1
-  startingCount: 1
-  startingSpeed: 1
-  batchCooldown: 3.25
+  startingValue: 440
+  startingCount: 5
+  startingSpeed: 1.2
+  batchCooldown: 2
   displayColor: {r: 0.6, g: 0.2, b: 1, a: 1}
   symbol: B
-  customBehavior: {fileID: 11400000, guid: 3f3b35a8a42944d699b8cb766bc8f3ea, type: 2}

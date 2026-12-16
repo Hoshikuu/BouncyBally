@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ade5b753144de2b1362d06ad0037c0, type: 3}
+  m_Name: Reward_Amplifier
+  m_EditorClassIdentifier: Assembly-CSharp::RewardDefinition
+  id: rw_mod_amplifier
+  title: Amplifier Module
+  description: Unlocks the Amplifier pin module (+0.35 bonus on every hit).
+  effect: 0
+  modifier: {fileID: 11400000, guid: e419ea9c6b274271abd4e9772dffe3a7, type: 2}
+  ball: {fileID: 0}
+  amount: 1
+  weight: 3

@@ -1,233 +1,98 @@
-using UnityEngine.Serialization;
-using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-/// <summary>Taller conectado exclusivamente a los componentes ya guardados en la escena.</summary>
+/// <summary>Panel del Taller de Pines: selección, ajuste direccional, mejoras por lote, módulos y mejora con Planos.</summary>
 public class PinWorkshopUI : MonoBehaviour
 {
+    public enum UpgradeMode { SmartFive, SinglePin, WholeRow, MaxBoard }
+
     [SerializeField] private GameManager game;
     [SerializeField] private GamePresentation presentation;
     [SerializeField] private PinModuleInventory inventory;
     [SerializeField] private GameObject root;
-    [SerializeField] private TMP_Text detail;
-    [SerializeField] private TMP_Text leftText;
-    [SerializeField] private TMP_Text rightText;
-    [SerializeField] private TMP_Text upgradeText;
-    [SerializeField] private Button left;
-    [SerializeField] private Button right;
-    [SerializeField] private Button upgrade;
-    [SerializeField] private Button closeButton;
+    [SerializeField] private TMP_Text detail, leftText, rightText, upgradeText, emptyText, modeLabel, plansText, upgradeModuleText;
+    [SerializeField] private Button left, right, upgrade, closeButton, removeButton, cancelButton, modeButton, upgradeModuleButton;
     [FormerlySerializedAs("capsulesButton")] [SerializeField] private Button gachaButton;
-    [SerializeField] private Button removeButton;
-    [SerializeField] private Button cancelButton;
+    [SerializeField] private UIListRow moduleRowPrefab;
+    [SerializeField] private Transform moduleListContent;
+    [SerializeField] private UIHoldRepeater upgradeHoldRepeater;
 
-    [Serializable]
-    public sealed class ModuleRow
-    {
-        public PinModifierDefinition modifier;
-        public Button button;
-        public Image preview;
-        public TMP_Text label;
-    }
-
-    [SerializeField] private ModuleRow[] moduleRows;
-    [SerializeField] private TMP_Text emptyText;
-
-    private Pin selected;
-    private PinModifierDefinition armed;
-    private bool placing;
-    private bool initialized;
-    private GameManager subscribedGame;
-    private GaltonBoard subscribedBoard;
-    private PinModuleInventory subscribedInventory;
-    private Action refreshCallback;
-    private Button[] listenerButtons;
-    private UnityAction[] listenerCallbacks;
-
+    private readonly List<(PinModifierDefinition mod, UIListRow view)> moduleRows = new List<(PinModifierDefinition, UIListRow)>();
+    private Pin selected; private PinModifierDefinition armed; private bool placing, initialized; private UpgradeMode mode = UpgradeMode.SmartFive;
     public bool IsOpen => root != null && root.activeSelf;
+    private bool GateWorkshop => initialized && game != null && inventory != null && game.WorkshopUnlocked;
 
-    /// <summary>Valida todo antes de enlazar; repetir la llamada no duplica suscripciones.</summary>
     public bool Initialize()
     {
         if (initialized) return true;
-        if (!HasValidReferences()) return false;
+        if (game == null || game.Board == null || presentation == null || inventory == null || root == null) return false;
 
-        subscribedGame = game;
-        subscribedBoard = game.Board;
-        subscribedInventory = inventory;
-        refreshCallback = Refresh;
-        listenerButtons = new Button[7 + moduleRows.Length];
-        listenerCallbacks = new UnityAction[listenerButtons.Length];
-        CacheListener(0, left, TuneLeft);
-        CacheListener(1, right, TuneRight);
-        CacheListener(2, upgrade, UpgradeSelected);
-        CacheListener(3, closeButton, Close);
-        // El delegado pertenece al taller, nunca a otro componente que pueda destruirse antes.
-        CacheListener(4, gachaButton, OpenGacha);
-        CacheListener(5, removeButton, ArmRemoval);
-        CacheListener(6, cancelButton, CancelPlacement);
-        for (int i = 0; i < moduleRows.Length; i++)
-        {
-            PinModifierDefinition modifier = moduleRows[i].modifier;
-            CacheListener(7 + i, moduleRows[i].button, () => Arm(modifier));
-            moduleRows[i].button.gameObject.SetActive(false);
-        }
-
-        for (int i = 0; i < listenerButtons.Length; i++)
-            listenerButtons[i].onClick.AddListener(listenerCallbacks[i]);
-        subscribedGame.MoneyChanged += refreshCallback;
-        subscribedGame.ProgressChanged += refreshCallback;
-        subscribedBoard.Changed += refreshCallback;
-        subscribedInventory.Changed += refreshCallback;
-        initialized = true;
-        Close();
-        Refresh();
-        return true;
-    }
-
-    private bool HasValidReferences()
-    {
-        if (game == null || game.Board == null || presentation == null || inventory == null ||
-            root == null || detail == null || leftText == null || rightText == null ||
-            upgradeText == null || emptyText == null || left == null || right == null ||
-            upgrade == null || closeButton == null || gachaButton == null ||
-            removeButton == null || cancelButton == null || moduleRows == null || moduleRows.Length == 0)
-            return false;
-
-        Button[] controls = { left, right, upgrade, closeButton, gachaButton, removeButton, cancelButton };
-        for (int i = 0; i < controls.Length; i++)
-            for (int j = 0; j < i; j++)
-                if (controls[i] == controls[j]) return false;
-        if (detail == leftText || detail == rightText || detail == upgradeText || detail == emptyText ||
-            leftText == rightText || leftText == upgradeText || leftText == emptyText ||
-            rightText == upgradeText || rightText == emptyText || upgradeText == emptyText)
-            return false;
-
-        for (int i = 0; i < moduleRows.Length; i++)
-        {
-            ModuleRow row = moduleRows[i];
-            if (row == null || row.modifier == null || row.button == null ||
-                row.preview == null || row.label == null) return false;
-            foreach (Button control in controls)
-                if (row.button == control) return false;
-            if (row.label == detail || row.label == leftText || row.label == rightText ||
-                row.label == upgradeText || row.label == emptyText) return false;
-            for (int j = 0; j < i; j++)
+        if (moduleRowPrefab != null && moduleListContent != null && game.Settings?.modifiers != null)
+            foreach (PinModifierDefinition mod in game.Settings.modifiers) if (mod != null)
             {
-                ModuleRow previous = moduleRows[j];
-                if (row.modifier == previous.modifier || row.modifier.id == previous.modifier.id ||
-                    row.button == previous.button || row.preview == previous.preview || row.label == previous.label)
-                    return false;
+                UIListRow view = Instantiate(moduleRowPrefab, moduleListContent); view.name = string.IsNullOrWhiteSpace(mod.title) ? mod.name : mod.title;
+                view.button?.onClick.AddListener(() => { if (GateWorkshop && IsOpen && inventory.Available(mod) > 0) { armed = mod; placing = true; RefreshDetail(); } });
+                view.gameObject.SetActive(false); moduleRows.Add((mod, view));
             }
-        }
-        return true;
+
+        left?.onClick.AddListener(() => Tune(-1)); right?.onClick.AddListener(() => Tune(1));
+        upgrade?.onClick.AddListener(ExecuteUpgrade); closeButton?.onClick.AddListener(Close);
+        gachaButton?.onClick.AddListener(() => { if (GateWorkshop && IsOpen) presentation.OpenGacha(); });
+        removeButton?.onClick.AddListener(() => { if (GateWorkshop && IsOpen) { armed = null; placing = true; RefreshDetail(); } });
+        cancelButton?.onClick.AddListener(CancelPlacement);
+        modeButton?.onClick.AddListener(() => { mode = (UpgradeMode)(((int)mode + 1) % 4); RefreshDetail(); });
+        upgradeModuleButton?.onClick.AddListener(UpgradeSelectedModule);
+
+        if (upgradeHoldRepeater != null) upgradeHoldRepeater.onRepeat = ExecuteUpgrade;
+        game.MoneyChanged += Refresh; game.ProgressChanged += Refresh; game.Board.Changed += Refresh; inventory.Changed += Refresh; BallPlans.Changed += Refresh;
+        initialized = true; Close(); Refresh(); return true;
     }
 
-    private void CacheListener(int index, Button button, UnityAction callback)
-    {
-        listenerButtons[index] = button;
-        listenerCallbacks[index] = callback;
-    }
-
-    private bool GateWorkshop() => initialized && game != null && inventory != null && game.WorkshopUnlocked;
-
-    public void Open()
-    {
-        if (!Initialize() || !GateWorkshop()) return;
-        root.SetActive(true);
-        root.transform.SetAsLastSibling();
-        Refresh();
-    }
-
-    public void Close()
-    {
-        // OnPointerExit borra también el brillo de hover aunque el panel tape el pin.
-        if (selected != null)
-        {
-            selected.SetSelected(false);
-            selected.OnPointerExit(null);
-        }
-        selected = null;
-        CancelPlacement();
-        if (root != null) root.SetActive(false);
-    }
-
-    public void CancelPlacement()
-    {
-        placing = false;
-        armed = null;
-        if (initialized) RefreshDetail();
-    }
-
-    private void Arm(PinModifierDefinition modifier)
-    {
-        if (!GateWorkshop() || !IsOpen || modifier == null || inventory.Available(modifier) <= 0) return;
-        armed = modifier;
-        placing = true;
-        RefreshDetail();
-    }
-
-    private void ArmRemoval()
-    {
-        if (!GateWorkshop() || !IsOpen) return;
-        armed = null;
-        placing = true;
-        RefreshDetail();
-    }
-
-    private void OpenGacha()
-    {
-        if (GateWorkshop() && IsOpen && presentation != null) presentation.OpenGacha();
-    }
+    public void Open() { if (Initialize() && GateWorkshop) { root.SetActive(true); root.transform.SetAsLastSibling(); Refresh(); } }
+    public void Close() { if (selected != null) { selected.SetSelected(false); selected.OnPointerExit(null); } selected = null; CancelPlacement(); if (root != null) root.SetActive(false); }
+    public void CancelPlacement() { placing = false; armed = null; if (initialized) RefreshDetail(); }
 
     public bool Select(Pin pin)
     {
-        if (!GateWorkshop() || !IsOpen || pin == null) return false;
-        // Se consume el clic de colocación incluso si Equip rechaza la operación.
-        // Pin usa este resultado para impedir mejoras accidentales durante el doble clic.
-        bool placementAction = placing;
-        if (selected != null) selected.SetSelected(false);
-        selected = pin;
-        selected.SetSelected(true);
-        if (placementAction)
+        if (!GateWorkshop || !IsOpen || pin == null) return false; bool placed = placing;
+        if (selected != null) selected.SetSelected(false); selected = pin; selected.SetSelected(true);
+        if (placed) { PinModifierDefinition mod = armed; CancelPlacement(); if (inventory.Equip(pin, mod)) SoundManager.PlayPinUpgrade(); }
+        Refresh(); return placed;
+    }
+
+    private void ExecuteUpgrade()
+    {
+        if (!GateWorkshop || !IsOpen || game.Board == null) return;
+        switch (mode)
         {
-            PinModifierDefinition modifier = armed;
-            CancelPlacement();
-            inventory.Equip(pin, modifier);
+            case UpgradeMode.SinglePin: if (selected != null) selected.TryUpgrade(); else game.Board.TryUpgradeSmart(1); break;
+            case UpgradeMode.SmartFive: int bought = 0; if (selected != null && selected.CanUpgrade) for (int i = 0; i < 5 && selected.CanUpgrade; i++) if (selected.TryUpgrade()) bought++; if (bought == 0) game.Board.TryUpgradeSmart(5); break;
+            case UpgradeMode.WholeRow: int row = selected != null ? game.Board.GetPinRow(selected) : game.Board.GetCheapestUpgradableRow(); if (row >= 0) game.Board.TryUpgradeRow(row); break;
+            case UpgradeMode.MaxBoard: game.Board.TryUpgradeMaxAffordable(); break;
         }
         Refresh();
-        return placementAction;
     }
 
-    private void UpgradeSelected()
+    private PinModifierDefinition ResolveUpgradeModuleTarget()
     {
-        if (!GateWorkshop() || !IsOpen || selected == null) return;
-        selected.TryUpgrade();
-        Refresh();
+        if (inventory == null) return null; if (selected?.Modifier != null && inventory.Owns(selected.Modifier)) return selected.Modifier;
+        PinModifierDefinition best = null; int bestCost = int.MaxValue;
+        foreach (PinModifierDefinition mod in inventory.OwnedModules) if (mod != null && inventory.GetUpgradePlanCost(mod) is int c && c < bestCost) { bestCost = c; best = mod; }
+        return best;
     }
 
-    private void TuneLeft() => Tune(-1);
-    private void TuneRight() => Tune(1);
-
-    private void Tune(int direction)
-    {
-        if (!GateWorkshop() || !IsOpen || selected == null) return;
-        selected.TryTune(direction);
-        Refresh();
-    }
+    private void UpgradeSelectedModule() { if (GateWorkshop && IsOpen && ResolveUpgradeModuleTarget() is PinModifierDefinition t && inventory.TryUpgradeModule(t)) { SoundManager.PlaySkillBuy(); Refresh(); } }
+    private void Tune(int dir) { if (GateWorkshop && IsOpen && selected != null) { selected.TryTune(dir); Refresh(); } }
 
     public void Refresh()
     {
         if (!initialized || root == null) return;
-        bool unlocked = GateWorkshop();
-        if (!unlocked) Close();
-        RefreshInventory(unlocked);
-        RefreshDetail();
-        removeButton.interactable = unlocked;
-        cancelButton.interactable = unlocked && placing;
+        bool unlocked = GateWorkshop; if (!unlocked) Close();
+        RefreshInventory(unlocked); RefreshDetail();
+        removeButton.interactable = unlocked; cancelButton.interactable = unlocked && placing;
         gachaButton.gameObject.SetActive(game.Settings.gachas != null && game.Settings.gachas.Length > 0);
         gachaButton.interactable = unlocked && presentation != null;
     }
@@ -235,74 +100,56 @@ public class PinWorkshopUI : MonoBehaviour
     private void RefreshInventory(bool unlocked)
     {
         bool any = false;
-        int visible = 0;
-        RectTransform content = null;
-        foreach (ModuleRow row in moduleRows)
+        foreach (var (mod, view) in moduleRows)
         {
-            // Las filas conservan sus componentes de escena; solo se compacta su posición.
-            bool owned = false;
-            if (inventory != null && row.modifier != null)
-                foreach (PinModifierDefinition modifier in inventory.OwnedModules)
-                    if (modifier == row.modifier) { owned = true; break; }
-            row.button.gameObject.SetActive(owned);
-            row.button.interactable = owned && unlocked && inventory.Available(row.modifier) > 0;
-            if (!owned) continue;
-            any = true;
-            RectTransform rect = row.button.transform as RectTransform;
-            if (rect != null) { rect.anchoredPosition = new Vector2(0f,-74f*visible++); content = rect.parent as RectTransform; }
-            row.label.text = row.modifier.symbol + "  " + row.modifier.title +
-                (inventory.Available(row.modifier) > 0 ? "" : " - USED");
-            row.preview.sprite = row.modifier.icon;
-            row.preview.preserveAspect = true;
-            row.preview.enabled = row.modifier.icon != null;
-            if (row.button.image != null)
-                row.button.image.color = Color.Lerp(GaltonTheme.Surface, row.modifier.color, .4f);
+            bool owned = inventory != null && mod != null && inventory.Owns(mod); view.gameObject.SetActive(owned); if (!owned) continue; any = true;
+            bool avail = inventory.Available(mod) > 0; view.button.interactable = unlocked && avail; int lv = inventory.GetModuleUpgradeLevel(mod);
+            if (view.icon != null) view.icon.color = avail ? mod.color : Color.Lerp(mod.color, GaltonTheme.SurfaceDeep, 0.55f);
+            if (view.titleText != null) { view.titleText.text = $"{mod.symbol}  {mod.title}{(lv > 0 ? " +Lv " + lv : "")}{(avail ? "" : " - EQUIPPED")}"; view.titleText.color = avail ? GaltonTheme.Ink : GaltonTheme.Muted; }
         }
-        if (content != null) content.sizeDelta = new Vector2(content.sizeDelta.x,Mathf.Max(80f,visible*74f));
-        emptyText.text = "OPEN A GACHA";
         emptyText.gameObject.SetActive(!any);
     }
 
     private void RefreshDetail()
     {
-        if (!initialized) return;
-        bool unlocked = GateWorkshop();
-        bool has = selected != null;
-        detail.text = placing ? (armed != null ? armed.description : "SELECT A PIN TO REMOVE MODULE") :
-            has ? "L " + (selected.LeftChance * 100).ToString("0") + "%   R " +
-                (selected.RightChance * 100).ToString("0") + "%\n+" +
-                GaltonNumbers.Format(selected.MultiplierBonus) +
-                (selected.Modifier != null ? " - " + selected.Modifier.title : "") : "SELECT A PIN";
-        upgrade.interactable = unlocked && has && selected.CanUpgrade;
-        upgradeText.text = has ? "UPGRADE $" + GaltonNumbers.Format(selected.UpgradeCost) : "UPGRADE";
-        bool tuningUnlocked = unlocked && game.PinTweakerUnlocked;
-        left.interactable = tuningUnlocked && has && selected.CanTune(-1);
-        right.interactable = tuningUnlocked && has && selected.CanTune(1);
-        leftText.text = "LEFT\n" + (!tuningUnlocked ? "LOCKED" : has ? Cost(-1) : "");
-        rightText.text = "RIGHT\n" + (!tuningUnlocked ? "LOCKED" : has ? Cost(1) : "");
-        cancelButton.interactable = unlocked && placing;
-    }
+        if (!initialized) return; bool unlocked = GateWorkshop, has = selected != null; GaltonBoard board = game?.Board;
+        if (placing) detail.text = armed != null ? armed.description : "CLICK A PIN TO REMOVE ITS MODULE";
+        else if (has) { int lv = selected.Modifier != null && inventory != null ? inventory.GetModuleUpgradeLevel(selected.Modifier) : 0; detail.text = $"Lv {selected.Level} | L {selected.LeftChance * 100f:0}%  R {selected.RightChance * 100f:0}%\nBonus +{GaltonNumbers.Format(selected.MultiplierBonus)}{(selected.Modifier != null ? $" | {selected.Modifier.title}{(lv > 0 ? " +Lv " + lv : "")}" : "")}\n<size=14>Shift+Click: Row | Ctrl+Click: Max All</size>"; }
+        else { Pin cheap = board?.GetCheapestUpgradablePin(); detail.text = $"BULK UPGRADE READY\n{(cheap != null ? $"Next lowest pin: Lv {cheap.Level} (${GaltonNumbers.Format(cheap.UpgradeCost)})\n" : "")}<size=14>Click or Hold UPGRADE | Shift+Click pin: Row</size>"; }
 
-    private string Cost(int step)
-    {
-        double value = selected.TuningCost(step);
-        return double.IsInfinity(value) ? "MAX" : "$" + GaltonNumbers.Format(value);
-    }
-
-    private void OnDestroy()
-    {
-        if (!initialized) return;
-        initialized = false;
-        // Solo se retiran los delegados guardados, sin consultar singletons ni formar callbacks de pares.
-        if (subscribedInventory != null) subscribedInventory.Changed -= refreshCallback;
-        if (subscribedGame != null)
+        if (modeLabel != null) modeLabel.text = mode == UpgradeMode.SinglePin ? "x1 PIN" : mode == UpgradeMode.SmartFive ? "UPGRADE x5" : mode == UpgradeMode.WholeRow ? "ROW" : "MAX ALL";
+        bool canAct = false; string actLabel = "UPGRADE";
+        if (unlocked && board != null)
         {
-            subscribedGame.MoneyChanged -= refreshCallback;
-            subscribedGame.ProgressChanged -= refreshCallback;
+            Pin cheapest = board.GetCheapestUpgradablePin();
+            switch (mode)
+            {
+                case UpgradeMode.SinglePin: Pin t = has ? selected : cheapest; canAct = t != null && t.CanUpgrade; actLabel = t != null ? "UPGRADE $" + GaltonNumbers.Format(t.UpgradeCost) : "UPGRADE"; break;
+                case UpgradeMode.SmartFive: Pin s = has && selected.CanUpgrade ? selected : cheapest; canAct = s != null && s.CanUpgrade; actLabel = s != null ? $"UPGRADE x5 (${GaltonNumbers.Format(s.UpgradeCost)}+)" : "UPGRADE x5"; break;
+                case UpgradeMode.WholeRow: int row = has ? board.GetPinRow(selected) : board.GetCheapestUpgradableRow(); canAct = row >= 0 && board.CanUpgradeRow(row); actLabel = row >= 0 ? $"ROW {row + 1} ${GaltonNumbers.Format(board.GetRowCost(row))}" : "ROW"; break;
+                case UpgradeMode.MaxBoard: canAct = cheapest != null && cheapest.CanUpgrade; actLabel = canAct ? $"MAX ALL (${GaltonNumbers.Format(cheapest.UpgradeCost)}+)" : "MAX ALL"; break;
+            }
         }
-        if (subscribedBoard != null) subscribedBoard.Changed -= refreshCallback;
-        for (int i = 0; i < listenerButtons.Length; i++)
-            if (listenerButtons[i] != null) listenerButtons[i].onClick.RemoveListener(listenerCallbacks[i]);
-        Close();
+        GaltonTheme.StyleButton(upgrade, upgradeText, actLabel, canAct ? GaltonTheme.Emerald : GaltonTheme.CardSurface, canAct ? GaltonTheme.Ink : GaltonTheme.Muted, canAct);
+        bool tuneUnlocked = unlocked && game.PinTweakerUnlocked;
+        ApplyTuneButton(left, leftText, "LEFT", -1, tuneUnlocked, has); ApplyTuneButton(right, rightText, "RIGHT", 1, tuneUnlocked, has);
+        cancelButton.interactable = unlocked && placing;
+        if (plansText != null) plansText.text = "PLANS: " + BallPlans.Count;
+        if (upgradeModuleButton != null && upgradeModuleText != null)
+        {
+            PinModifierDefinition mod = inventory != null ? ResolveUpgradeModuleTarget() : null; bool canMod = unlocked && mod != null && inventory.CanUpgradeModule(mod);
+            int cost = mod != null ? inventory.GetUpgradePlanCost(mod) : 0, lv = mod != null ? inventory.GetModuleUpgradeLevel(mod) : 0;
+            GaltonTheme.StyleButton(upgradeModuleButton, upgradeModuleText, mod != null ? $"UPGRADE {mod.symbol} +Lv{lv + 1} ({cost} {(cost == 1 ? "PLAN" : "PLANS")})" : "NO MODULES OWNED",
+                canMod ? GaltonTheme.Emerald : GaltonTheme.CardSurface, canMod ? GaltonTheme.Ink : GaltonTheme.Muted, canMod);
+        }
     }
+
+    private void ApplyTuneButton(Button btn, TMP_Text lbl, string dirName, int dir, bool tuneUnlocked, bool has)
+    {
+        bool can = tuneUnlocked && has && selected.CanTune(dir); double cost = tuneUnlocked && has ? selected.TuningCost(dir) : 0d; bool isMax = tuneUnlocked && has && double.IsInfinity(cost);
+        GaltonTheme.StyleButton(btn, lbl, $"{dirName}\n{(!tuneUnlocked ? "LOCKED" : has ? (isMax ? "MAX" : "$" + GaltonNumbers.Format(cost)) : "")}",
+            isMax ? GaltonTheme.Gold : !tuneUnlocked ? GaltonTheme.Locked : GaltonTheme.CardSurface, isMax ? GaltonTheme.Background : !tuneUnlocked ? GaltonTheme.LockedText : can ? GaltonTheme.Ink : GaltonTheme.Muted, can);
+    }
+
+    private void OnDestroy() { if (!initialized) return; initialized = false; if (inventory != null) inventory.Changed -= Refresh; BallPlans.Changed -= Refresh; if (game != null) { game.MoneyChanged -= Refresh; game.ProgressChanged -= Refresh; if (game.Board != null) game.Board.Changed -= Refresh; } Close(); }
 }

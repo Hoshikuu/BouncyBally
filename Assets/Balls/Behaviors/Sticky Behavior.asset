@@ -12,20 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ff2c21c3f4844c4b866d19ed6ef4a0e, type: 3}
   m_Name: Sticky Behavior
   m_EditorClassIdentifier: Assembly-CSharp::BallBehaviour
-  ability: 0
-  speedFactor: 0.8
-  sizeFactor: 1
-  bounceFactor: 1
-  contacts: 3
-  repeatContactChance: 0.3
-  flatPinBonus: 0
-  pinBonusFactor: 1
-  rewardFactor: 1
-  speedVariation: 0
-  firstBounceRight: 1
-  chemicalEveryContacts: 3
-  chemicalBonus: 0.5
-  raceWinnerFactor: 2
-  plansPerLanding: 1
+  specialKind: 8
+  speedFactor: 0.85
+  sizeFactor: 1.05
+  bounceFactor: 0.75
+  flatPinBonus: 0.25
+  pinBonusFactor: 1.2
+  rewardFactor: 1.65
   randomOnly: 0
   appearanceChance: 0
+  firstBounceRight: 1
+  contacts: 3
+  chemicalEveryContacts: 3
+  plansPerLanding: 1
+  repeatContactChance: 0.35
+  speedVariation: 0.6
+  raceWinnerFactor: 2
+  chemicalBonus: 0.5
